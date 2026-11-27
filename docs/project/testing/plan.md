@@ -45,37 +45,22 @@ Current status: `../README.md` "Now".
 ## 4. Test plan per use case
 Each line is one test (or a small group). Missing parts of these use cases are listed in §4.11, not tested yet.
 
+Once a requirement has a brief (`briefs/`), the brief is the only list of its cases: its section here keeps a pointer
+to it and only the lines no brief covers yet. Briefs with no section here: `GRQ-003.md`, `GRQ-010.md`,
+`PROD-CONFIG.md`.
+
 ### 4.1 Browsing (Guest / User)
-**UC-002 View editions**
-- Guest sees announced (`ACTIVE`) editions.
-- Guest sees published editions, listed apart from ongoing ones (`general.md`, edition states).
-- Guest sees `CLOSED` editions, listed together with the ongoing ones (`UC-002.md`).
-- Guest does not see not-announced editions.
-- With no announced edition, guest gets an empty list.
+**UC-002 View editions**: briefed, `briefs/UC-002.md`.
 
-**UC-003 Edition details**
-- Guest gets the full description of an announced edition.
-- Published edition: details include its catalogue (UC-003, `general.md`).
-- Every non-planned edition: details include a summary of its published fruits only (`UC-003.md`, D-041).
-- Guest cannot see the details of a not-announced edition.
-- Staff get the details of a not-announced edition (`UC-003.md`).
+**UC-003 Edition details**: briefed, `briefs/UC-003.md`.
 
-**UC-004 View hackathons**
-- Guest sees announced hackathons, incoming and past.
-- Guest does not see not-announced hackathons.
-- With none, empty list.
-- Authenticated user: hackathons they are enrolled in or participated in are marked as such; others are not.
-- Private hackathons: staff only. Staff see not-announced ones too. No filter in the list; `closest` and `active` go with hackathon details (`UC-004.md`).
+**UC-004 View hackathons**: briefed, `briefs/UC-004.md`.
 
-**UC-006 Explore products / UC-007 Product details** (+ BRU-018)
-- Guest lists the seeds, flowers and fruits of an edition; only publicly visible (published) products appear.
-- An unpublished seed never appears to a guest or a plain participant (BRU-018).
-- Guest gets the details of a published seed, flower and fruit.
-- Guest cannot get the details of an unpublished product.
+**UC-006 Explore products / UC-007 Product details** (+ BRU-018): briefed, `briefs/UC-006.md` and
+`briefs/UC-007.md`.
 
 ### 4.2 Accounts, authentication, profile
-**FRQ-001 Authentication**
-- Valid email + password logs in and returns a working session (real local Supabase Auth).
+**FRQ-001 Authentication**: sessions briefed, `briefs/FRQ-001.md`. Still to brief:
 - Wrong password / unknown email is rejected.
 - Every restricted operation in §4 rejects a guest (`401`).
 
@@ -99,12 +84,10 @@ Each line is one test (or a small group). Missing parts of these use cases are l
 - Inspiring scientist role is per edition: scientist of E1 cannot create seeds in E2 (also BRU-034).
 
 ### 4.3 Hackathon enrolment
-**UC-005 Join a hackathon** (+ IRQ-007, FRQ-005)
-- Participant joins an announced, upcoming hackathon giving roles and reasons → enrolled; roles and reason stored and
-  readable.
+**UC-005 Join a hackathon** (+ IRQ-007, FRQ-005): who may enrol whom briefed, `briefs/UC-005.md`. Still to brief:
+- Joining with roles and reasons stores them, readable afterwards.
 - Joining a hackathon that is not announced, closed, ongoing or ended is rejected.
 - Joining twice doesn't create a second enrolment.
-- After joining, UC-004 marks that hackathon as enrolled for the user.
 
 **UC-042 View enrolled users**
 - Facilitator gets the list of enrolled participants; empty list when none.
@@ -181,8 +164,8 @@ Each line is one test (or a small group). Missing parts of these use cases are l
 - An online / hybrid hackathon can be created without a meet link (it's only required before start, `general.md`).
 - Participant rejected.
 
-**UC-038 Modify hackathon** (+ BRU-012, BRU-038, BRU-039)
-- Facilitator modifies information → persisted.
+**UC-038 Modify hackathon** (+ BRU-012, BRU-038, BRU-039): who may modify briefed, `briefs/UC-038.md`. Still to
+brief:
 - After announcement, changes to dates, type and edition are reversed (BRU-038).
 - Before start, evaluators and seeds can be changed; after start the change is reversed (BRU-012, BRU-038).
 - Seeds must be published and from the parent edition; otherwise rejected (BRU-039).

@@ -33,14 +33,14 @@
       "kind": "Test",
       "status": "In progress",
       "ref": "Phase 1a",
-      "commits": "e626a1e",
+      "commits": "e626a1e, e318b76",
       "labels": [
         "test"
       ],
       "milestone": "v1.0.0",
       "issueNumber": 165,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCq8LM",
-      "synced": "0ddb277629a3784b"
+      "synced": "4a130da64185de3a"
     },
     {
       "key": "P2",
