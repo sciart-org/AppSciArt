@@ -38,22 +38,35 @@ Doubts in your report. If a case needs a fixture that `HELPERS.md` doesn't offer
 workaround. Leave that case out and report what fixture it needs.
 
 ## Writing the file
-- Write one file: the path the brief names, under `backend/tests/acceptance/`.
+Write one file: the path the brief names, under `backend/tests/acceptance/`.
+
+### Which tests
 - Each case gets one or more tests. Write no test that isn't backed by a case.
+- One cause per test: if a case checks two independent rules, write two tests.
 - Test names (`describe` and `it`) start with requirement IDs, e.g. `UC-041 · BRU-010 · announcing … is
   cancelled`. Names must be unique in the file.
-- One cause per test: if a case checks two independent rules, write two tests.
-- Arrange with fixtures, act and assert only through the API (`asGuest()`, `await as(user)`) and sockets. Separate
-  arrange / act / assert with blank lines.
+- Name each test after its expected outcome and assert exactly what the name claims.
+
+### Arrange, act, assert
+- Arrange with fixtures, so a broken step (e.g. announcing) doesn't turn every later test red. Respect the fixture
+  consistency rules in `HELPERS.md`.
+- Act as the case's actor, with that user's client (`asGuest()`, `await as(user)`) or socket.
+- Assert only through the API and sockets, e.g. "the guest can now see it in the list". Use the Drive and email
+  fakes (`drive.*`, `sentEmails()`) only to check what went to those services.
+- Database state is reset per file, not per test. Assert on the rows you created. Empty-list cases go first, in
+  their own `describe`, before anything is created.
+- Never rely on order unless the brief requires one. Compare ids with containment, exclusion, or sorted lists.
+
+### Assertions
 - Response shapes are checked exactly. Use allowed-field constants and a `fieldsOutsideAllowed` helper, like
   `editionsList.test.js`, plus separate checks that the required fields are present.
 - Failures show the difference: a red test's message names what is wrong and shows expected vs received. Compare a
   list of missing or extra fields with `[]`, or `{ [field]: body[field] }` with the expected object. Never assert in
   a way that fails with a bare `expected null not to be null` or `expected false to be true`.
-- Never rely on order unless the brief requires one. Compare ids with containment, exclusion, or sorted lists.
-- Database state is reset per file, not per test. Assert on the rows you created. Empty-list cases go first, in
-  their own `describe`, before anything is created.
-- Respect the fixture consistency rules in `HELPERS.md`.
+
+### Style
+- Named actors (`const notAssisting = () => participant(4)`), not bare numbers.
+- Blank lines between arrange, act and assert.
 - No comments, no `skip`, `it.fails` or `todo`. ESLint `standard` style: no semicolons, space before function
   parens.
 

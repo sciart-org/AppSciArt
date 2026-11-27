@@ -37,10 +37,9 @@ red and unlisted, so CI can stay green while open findings exist (D-055).
 - Test names must be unique within a file; the script refuses duplicates.
 
 ## Rules
-- **Arrange** with the fixtures below, **act** and **assert** only through the API (`as`, `asGuest`, …) and sockets.
-  Use `sentEmails()`, `undeliveredEmails()` and `drive.*` only to check what went to the email and Drive services.
-- Name every test after the requirements it checks, e.g. `UC-041 · BRU-010 · announcing … is cancelled`.
-- A failing test is a finding. Never `skip` it or mark it `it.fails`.
+How a test file is written: the `acceptance-test-writer` agent (`.claude/agents/acceptance-test-writer.md`). For
+the helpers below: fixtures only arrange; `sentEmails()`, `undeliveredEmails()` and `drive.*` only check what went
+to the email and Drive services.
 
 ## Actors (base users)
 Plain functions (no `await`). Each returns `{ id, authId, email, password, name, surname }` (`id` is the user
