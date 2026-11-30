@@ -2,6 +2,8 @@
 
 One brief per acceptance test file. The main session writes it, and the `acceptance-test-writer` agent
 (`.claude/agents/acceptance-test-writer.md`) is launched with only its path. The brief is exactly what the agent got.
+When the test file already exists, the launch adds one line asking it to keep the existing tests and their names
+(`test-requirement` skill, step 8).
 The agent's fixed rules (allowed sources, style, run and report) live in the agent file, not here.
 
 ## Files
