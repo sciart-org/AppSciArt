@@ -1,8 +1,11 @@
 # Product owner clarifications
 
-The product owner's answers where the SRS is silent or ambiguous. Each file holds the **current** answers for one
-use case (`general.md`: rules shared by several), and is edited in place when an answer changes. The history of
-each answer, with dates, is in `../decisions.md`; every section names the decisions behind it.
+The answers where the SRS is silent or ambiguous: the product owner's, or the user's where the product owner hasn't
+answered. Each file holds the **current** answers for one use case (`general.md`: rules shared by several), and is
+edited in place when an answer changes (D-081).
+- Every section names its source: the decisions behind it, or who answered and when (e.g. `User, 2026-11-24`).
+- An answer's history is the file's git history (`git log -p`). Answers that forced a design choice also have a row
+  in `../decisions.md`.
 
 Tests and implementation take their expectations from the SRS plus these files, never from the code. A question the
 SRS and these files don't settle goes to the product owner before any test or code relies on it.

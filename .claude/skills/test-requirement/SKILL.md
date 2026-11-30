@@ -16,7 +16,7 @@ One requirement at a time. Rules: `.claude/rules/acceptance-tests.md`. Plan and 
 | 1 | Name the requirement | Quote its SRS text (`.claude/private/srs/srs-export.txt`), any `pending` row for it in `srs-changes.md`, and its plan lines (`plan.md` §4). |
 | 2 | Check for existing answers | `decision` skill, step 1. Cite what exists. |
 | 3 | Ask what's left | What the SRS and the clarifications don't settle, **including the exact allowed response fields per role** (the YAML validation is incomplete; never use it). **Stop.** |
-| 4 | Record new answers | Each one with the `decision` skill (row, clarification, SRS change, check), before the brief. |
+| 4 | Record new answers | Each one with the `decision` skill (clarification naming who answered; a row only if it forces a design choice, D-081; SRS change; check), before the brief. |
 | 5 | Private expectations | If `.claude/private/testing-expectations.md` has rows for this requirement, ask the user how to brief them: public briefs can't name them. **Stop.** |
 | 6 | Add missing fixtures | Propose (files, why, infra tests). **Stop.** Build, document in `backend/tests/HELPERS.md`, separate commit. A new state-consistency rule goes into `docs/project/testing/consistency.md` (source, check, infra test). |
 | 7 | Write the brief | `docs/project/testing/briefs/<ID>.md` from the template in `briefs/README.md`: SRS text, link to the clarification file, vocabulary, numbered cases `**B<n>**`, fixture notes. |
