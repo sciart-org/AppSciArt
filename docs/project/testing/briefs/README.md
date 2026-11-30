@@ -40,6 +40,9 @@ Socket use cases: only the events and payloads of this use case. The conventions
 Fixtures that matter, consistency rules to respect.
 ```
 
+A brief whose use case has a restricted operation includes a guest case and a wrong-role case for it, with the roles
+from the use case's actor column (D-082). There is no separate access matrix.
+
 Case IDs are written in bold (`**B1**`); `check_brief_coverage.py` reads them. A withdrawn case is struck
 through without bold (`~~B17~~`) and stays in the brief with the reason.
 

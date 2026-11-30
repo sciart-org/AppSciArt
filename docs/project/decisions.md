@@ -96,6 +96,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-079 | 2026-11-27 | Priority | The staff seeder (#279) moves after the first production deploy: the user creates the staff accounts in production by hand, and the production env check confirms no sample account is there. Done before the next hackathon, with its next-edition block. | D-078 (before-deploy list) | in force |
 | D-080 | 2026-11-27 | Architecture | Conceptual maps and flowers store the hackathon they belong to (`hackathonId`). Every lookup by hackathon filters on it instead of going through the seed, which can be in several hackathons (D-063). Done after the first deploy, before two hackathons share a seed. ([details](#d-080)) | — | in force |
 | D-081 | 2026-11-30 | Docs | Answers about requirements (who may, when, what a response holds) go only into `clarifications/`, each section naming who answered and when; their history is git. Only answers that force a design choice costly to reverse also get a row. ([details](#d-081)) | the product owner answer part of D-068 | in force |
+| D-082 | 2026-11-30 | Testing | Access rules are tested only in each use case's brief (a guest case and a wrong-role case per restricted operation); no separate RBAC matrix. Plan §4.10 becomes a checklist that every restricted operation has both cases in some brief. ([details](#d-082)) | — | in force |
 
 ## Details
 
@@ -641,3 +642,18 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
     not records themselves.
   - Specification by Example (Gojko Adzic, 2011; background): the specification is living documentation, kept
     current in one place.
+
+### D-082
+- Why: the per-use-case tests already check 401/403 from their briefs (6 test files). A matrix would test the same
+  rules twice, so one bug shows red twice and a rule change means editing two places. The use case's actor column is
+  where access is defined, so its brief is the natural home.
+- Rule: plan §4.10 (checklist) and the briefs README (every brief with a restricted operation has a guest case and a
+  wrong-role case). Replaces the FRQ-001 plan line "every restricted operation rejects a guest (401)".
+- Not adopted:
+  - A matrix replacing the per-use-case access tests: access cases would leave the briefs that define the actors.
+  - A matrix only for operations no brief tests: its scope shrinks as briefs grow and is hard to see.
+- Sources:
+  - [Long Live the Test Pyramid](https://www.smashingmagazine.com/2023/09/long-live-test-pyramid/) (Smashing
+    Magazine, 2023): don't test the same behaviour at several levels; each check has one home.
+  - [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) (Ham Vocke, 2018;
+    background, confirmed by the 2023 source): avoid test duplication across suites.
