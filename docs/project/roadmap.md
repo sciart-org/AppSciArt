@@ -28,6 +28,10 @@ Before the deploy:
   - After the deploy: open and close the issue listing the released security fixes (D-060)
 
 After the deploy, each before its deadline (D-078):
+- [ ] 3.15 First testers' guide: check in production that every feature it describes works and can be used
+  there, then write the guide and an email with it: right after the deploy
+- [ ] 3.16 Legal documents the app needs (which ones and how they're shown: decided when the task starts): before
+  the testers' email is sent
 - [ ] Journey test #218, CLOSED / PREPARING → FINISHED (`testing/plan.md` §4.9b): before the next release
 - [ ] DB backup #237 (D-077): before real participants' data reaches production
 - [ ] Seeder #279 in `seeders/production/` (D-079): staff (data in a gitignored file, idempotent) and the
