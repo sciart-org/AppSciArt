@@ -17,7 +17,8 @@ import {
   anEndedHackathon,
   anEvaluatorOf,
   aTeam,
-  aFruit
+  aFruit,
+  fieldsOutsideAllowed
 } from '../support/index.js'
 
 const ALLOWED_SEED_ITEM_FIELDS = ['id', 'state', 'title', 'mainImage', 'branchesOfKnowledge', 'authors']
@@ -64,9 +65,6 @@ const STAFF_ACTORS = [
 ]
 
 const EVERY_ACTOR = [...NON_STAFF_ACTORS, ...STAFF_ACTORS]
-
-const fieldsOutsideAllowed = (item, allowed) =>
-  Object.keys(item).filter((key) => !allowed.includes(key))
 
 const missingRequiredFields = (item, required) =>
   required.filter((key) => !Object.hasOwn(item, key))

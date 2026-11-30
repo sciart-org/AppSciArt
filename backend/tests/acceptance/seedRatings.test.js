@@ -7,24 +7,16 @@ import {
   anOngoingHackathonAt,
   aGroup,
   socketAs,
-  nextEvent,
-  noEventArrives,
-  serverCrashes
+  emit,
+  serverCrashes,
+  arrivalOf,
+  absenceOf,
+  NOT_RECEIVED
 } from '../support/index.js'
-
-const ANSWER_TIMEOUT_MS = 2000
-
-const ABSENCE_WAIT_MS = 1000
 
 const RATING = 0.8
 
 const CHANGED_RATING = 0.3
-
-const REFUSAL = { errorMessage: 'string' }
-
-const RECEIVED = 'received'
-
-const NOT_RECEIVED = 'not received'
 
 const assistingInNoGroup = () => participant(1)
 
@@ -48,17 +40,6 @@ const EVALUATORS = {
   submittingUnrecorded: () => participant(9)
 }
 
-const emit = (socket, event, ...args) =>
-  socket.timeout(ANSWER_TIMEOUT_MS).emitWithAck(event, ...args).catch(() => undefined)
-
-const detailOf = (error) =>
-  ['string', 'number'].includes(typeof error?.description) ? ` (${error.description})` : ''
-
-const connectAs = (user, options) =>
-  socketAs(user, options).catch((error) => {
-    throw new Error(`real-time connection refused, expected it accepted: ${error?.message ?? error}${detailOf(error)}`)
-  })
-
 const aRatingsHackathon = async ({ evaluator } = {}) => {
   const edition = await anAnnouncedEdition()
   const firstSeed = await aPublishedSeed({ edition })
@@ -81,16 +62,10 @@ const bySeed = (list) =>
   Array.isArray(list) ? [...list].sort((a, b) => String(a?.seedId).localeCompare(String(b?.seedId))) : list
 
 const openRatings = async (hackathon) => {
-  const socket = await connectAs(facilitatorOpeningRatings(), { hackathon })
+  const socket = await socketAs(facilitatorOpeningRatings(), { hackathon })
   await emit(socket, 'enable_ratings_submission')
   return socket
 }
-
-const arrivalOf = (socket, event) =>
-  nextEvent(socket, event).then((payload) => payload, () => NOT_RECEIVED)
-
-const absenceOf = (socket, event) =>
-  noEventArrives(socket, event, ABSENCE_WAIT_MS).then((absent) => (absent ? NOT_RECEIVED : RECEIVED))
 
 const entryOf = (payload, user) =>
   payload === NOT_RECEIVED ? NOT_RECEIVED : { [user.id]: bySeed(payload?.[user.id]) }
@@ -120,16 +95,10 @@ const ratingsReadBy = async (reader, user) => {
 }
 
 const ratingsOf = async (hackathon, user) =>
-  ratingsReadBy(await connectAs(staffReader(), { hackathon }), user)
-
-const errorMessageTypeOn = async (socket, send) => {
-  const errorMessage = nextEvent(socket, 'error_message').then((message) => message, () => undefined)
-  await send(socket)
-  return { errorMessage: typeof (await errorMessage) }
-}
+  ratingsReadBy(await socketAs(staffReader(), { hackathon }), user)
 
 const submittedBy = async (hackathon, user, list) => {
-  const socket = await connectAs(user, { hackathon })
+  const socket = await socketAs(user, { hackathon })
   await submit(socket, list)
   return socket
 }
@@ -137,9 +106,9 @@ const submittedBy = async (hackathon, user, list) => {
 describe('UC-052 · a participant submits their seed ratings', () => {
   it('UC-052 · UC-050 · the joined facilitator receives the ratings a participant submitted for every group\'s seed', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
     const list = ratingsFor(seeds)
 
     const outcome = await ratingsReceivedBy(receiver, sender, assistingInNoGroup(), list)
@@ -150,9 +119,9 @@ describe('UC-052 · a participant submits their seed ratings', () => {
   it('UC-052 · BRU-025 · the joined evaluator receives the ratings a participant submitted', async () => {
     const evaluator = EVALUATORS.receiving()
     const { hackathon, seeds } = await aRatingsHackathon({ evaluator })
-    const receiver = await connectAs(evaluator, { hackathon })
+    const receiver = await socketAs(evaluator, { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
     const list = ratingsFor(seeds)
 
     const outcome = await ratingsReceivedBy(receiver, sender, assistingInNoGroup(), list)
@@ -162,9 +131,9 @@ describe('UC-052 · a participant submits their seed ratings', () => {
 
   it('UC-052 · UC-057 · an enrolled participant who is not assisting submits their ratings', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(notAssisting(), { hackathon })
+    const sender = await socketAs(notAssisting(), { hackathon })
     const list = ratingsFor(seeds)
 
     const outcome = await ratingsReceivedBy(receiver, sender, notAssisting(), list)
@@ -174,9 +143,9 @@ describe('UC-052 · a participant submits their seed ratings', () => {
 
   it('UC-052 · BRU-023 · a participant submits a rating for their own group\'s seed', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(firstGroupMember(), { hackathon })
+    const sender = await socketAs(firstGroupMember(), { hackathon })
     const list = ratingsFor(seeds)
 
     const outcome = await ratingsReceivedBy(receiver, sender, firstGroupMember(), list)
@@ -191,7 +160,7 @@ describe('UC-052 · reading submitted ratings', () => {
     await openRatings(hackathon)
     const list = ratingsFor(seeds)
     await submittedBy(hackathon, assistingInNoGroup(), list)
-    const reader = await connectAs(staffReader(), { hackathon })
+    const reader = await socketAs(staffReader(), { hackathon })
 
     const outcome = await ratingsReadBy(reader, assistingInNoGroup())
 
@@ -204,7 +173,7 @@ describe('UC-052 · reading submitted ratings', () => {
     await openRatings(hackathon)
     const list = ratingsFor(seeds)
     await submittedBy(hackathon, assistingInNoGroup(), list)
-    const reader = await connectAs(evaluator, { hackathon })
+    const reader = await socketAs(evaluator, { hackathon })
 
     const outcome = await ratingsReadBy(reader, assistingInNoGroup())
 
@@ -216,26 +185,26 @@ describe('UC-052 · reading submitted ratings', () => {
     await openRatings(hackathon)
     const socket = await submittedBy(hackathon, assistingInNoGroup(), ratingsFor(seeds))
 
-    const outcome = await errorMessageTypeOn(socket, (s) => emit(s, 'get_ratings'))
+    const outcome = await emit(socket, 'get_ratings')
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 })
 
 describe('UC-052 · a submission before ratings open is refused', () => {
   it('UC-052 · a submission before ratings open gets an error message', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const socket = await connectAs(assistingInNoGroup(), { hackathon })
+    const socket = await socketAs(assistingInNoGroup(), { hackathon })
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, ratingsFor(seeds)))
+    const outcome = await submit(socket, ratingsFor(seeds))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-052 · a submission before ratings open reaches no staff member', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
 
     const outcome = await ratingsMissedBy(receiver, sender, ratingsFor(seeds))
 
@@ -256,18 +225,18 @@ describe('UC-052 · a submission without a rating for every group\'s seed is ref
   it('UC-052 · a submission missing a group\'s seed gets an error message', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
     await openRatings(hackathon)
-    const socket = await connectAs(assistingInNoGroup(), { hackathon })
+    const socket = await socketAs(assistingInNoGroup(), { hackathon })
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, ratingsFor([seeds[0]])))
+    const outcome = await submit(socket, ratingsFor([seeds[0]]))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-052 · a submission missing a group\'s seed reaches no staff member', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
 
     const outcome = await ratingsMissedBy(receiver, sender, ratingsFor([seeds[0]]))
 
@@ -291,16 +260,16 @@ describe('UC-052 · BRU-042 · a second submission is refused', () => {
     await openRatings(hackathon)
     const socket = await submittedBy(hackathon, assistingInNoGroup(), ratingsFor(seeds))
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, ratingsFor(seeds, CHANGED_RATING)))
+    const outcome = await submit(socket, ratingsFor(seeds, CHANGED_RATING))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-052 · BRU-042 · a second submission reaches no staff member', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
     await ratingsReceivedBy(receiver, sender, assistingInNoGroup(), ratingsFor(seeds))
 
     const outcome = await ratingsMissedBy(receiver, sender, ratingsFor(seeds, CHANGED_RATING))
@@ -326,19 +295,19 @@ describe('UC-052 · BRU-025 · an evaluator\'s submission is refused', () => {
     const evaluator = EVALUATORS.submittingRefused()
     const { hackathon, seeds } = await aRatingsHackathon({ evaluator })
     await openRatings(hackathon)
-    const socket = await connectAs(evaluator, { hackathon })
+    const socket = await socketAs(evaluator, { hackathon })
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, ratingsFor(seeds)))
+    const outcome = await submit(socket, ratingsFor(seeds))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-052 · BRU-025 · an evaluator\'s submission reaches no staff member', async () => {
     const evaluator = EVALUATORS.submittingUnheard()
     const { hackathon, seeds } = await aRatingsHackathon({ evaluator })
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(evaluator, { hackathon })
+    const sender = await socketAs(evaluator, { hackathon })
 
     const outcome = await ratingsMissedBy(receiver, sender, ratingsFor(seeds))
 
@@ -362,14 +331,14 @@ describe('UC-052 · a facilitator\'s submission is refused', () => {
     const { hackathon, seeds } = await aRatingsHackathon()
     const socket = await openRatings(hackathon)
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, ratingsFor(seeds)))
+    const outcome = await submit(socket, ratingsFor(seeds))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-052 · a facilitator\'s submission reaches no other staff member', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     const sender = await openRatings(hackathon)
 
     const outcome = await ratingsMissedBy(receiver, sender, ratingsFor(seeds))
@@ -396,18 +365,18 @@ describe('UC-052 · a submission that repeats a group\'s seed in place of anothe
   it('UC-052 · a submission repeating a group\'s seed in place of another\'s gets an error message', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
     await openRatings(hackathon)
-    const socket = await connectAs(assistingInNoGroup(), { hackathon })
+    const socket = await socketAs(assistingInNoGroup(), { hackathon })
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, repeatingFirstSeed(seeds)))
+    const outcome = await submit(socket, repeatingFirstSeed(seeds))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-052 · a submission repeating a group\'s seed in place of another\'s reaches no staff member', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
 
     const outcome = await ratingsMissedBy(receiver, sender, repeatingFirstSeed(seeds))
 
@@ -430,19 +399,19 @@ describe('UC-052 · a submission that replaces a group\'s seed with a seed outsi
     const { hackathon, seeds } = await aRatingsHackathon()
     const outsideSeed = await aPublishedSeed()
     await openRatings(hackathon)
-    const socket = await connectAs(assistingInNoGroup(), { hackathon })
+    const socket = await socketAs(assistingInNoGroup(), { hackathon })
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, replacingSecondSeedWith(seeds, outsideSeed)))
+    const outcome = await submit(socket, replacingSecondSeedWith(seeds, outsideSeed))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-052 · a submission replacing a group\'s seed with a seed outside the hackathon reaches no staff member', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
     const outsideSeed = await aPublishedSeed()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
 
     const outcome = await ratingsMissedBy(receiver, sender, replacingSecondSeedWith(seeds, outsideSeed))
 
@@ -476,17 +445,17 @@ describe('UC-052 · bad rating requests', () => {
   it.each(MALFORMED_SUBMISSIONS)('UC-052 · a submission with %s gets an error message', async (_value, malformed) => {
     const { hackathon, seeds } = await aRatingsHackathon()
     await openRatings(hackathon)
-    const socket = await connectAs(assistingInNoGroup(), { hackathon })
+    const socket = await socketAs(assistingInNoGroup(), { hackathon })
 
-    const outcome = await errorMessageTypeOn(socket, (s) => submit(s, malformed(seeds)))
+    const outcome = await submit(socket, malformed(seeds))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it.each(MALFORMED_SUBMISSIONS)('UC-052 · a submission with %s does not crash the server', async (_value, malformed) => {
     const { hackathon, seeds } = await aRatingsHackathon()
     await openRatings(hackathon)
-    const socket = await connectAs(assistingInNoGroup(), { hackathon })
+    const socket = await socketAs(assistingInNoGroup(), { hackathon })
 
     await submit(socket, malformed(seeds))
 
@@ -495,9 +464,9 @@ describe('UC-052 · bad rating requests', () => {
 
   it.each(MALFORMED_SUBMISSIONS)('UC-052 · a submission with %s reaches no staff member', async (_value, malformed) => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
 
     const outcome = await ratingsMissedBy(receiver, sender, malformed(seeds))
 
@@ -516,9 +485,9 @@ describe('UC-052 · bad rating requests', () => {
 
   it('UC-052 · submit_ratings from a socket that joined no hackathon reaches no staff member', async () => {
     const { hackathon, seeds } = await aRatingsHackathon()
-    const receiver = await connectAs(staffObserver(), { hackathon })
+    const receiver = await socketAs(staffObserver(), { hackathon })
     await openRatings(hackathon)
-    const sender = await connectAs(assistingInNoGroup())
+    const sender = await socketAs(assistingInNoGroup())
 
     const outcome = await ratingsMissedBy(receiver, sender, ratingsFor(seeds))
 
@@ -527,16 +496,16 @@ describe('UC-052 · bad rating requests', () => {
 
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-052 · %s from a socket that joined no hackathon gets an error message', async (_event, user, send) => {
     const { seeds } = await aRatingsHackathon()
-    const socket = await connectAs(user())
+    const socket = await socketAs(user())
 
-    const outcome = await errorMessageTypeOn(socket, (s) => send(s, seeds))
+    const outcome = await send(socket, seeds)
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-052 · %s from a socket that joined no hackathon does not crash the server', async (_event, user, send) => {
     const { seeds } = await aRatingsHackathon()
-    const socket = await connectAs(user())
+    const socket = await socketAs(user())
 
     await send(socket, seeds)
 

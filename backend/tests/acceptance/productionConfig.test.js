@@ -8,7 +8,8 @@ import {
   productionStartup,
   corsHeadersOf,
   forgedTokens,
-  tokenOfUserWithoutProfile
+  tokenOfUserWithoutProfile,
+  fieldsOutsideAllowed
 } from '../support/index.js'
 
 const FRONTEND_URL = 'https://sciart.example.org'
@@ -51,9 +52,6 @@ const HELPER_START_LINE_PREFIX = 'productionApp:'
 
 const serverLinesOf = (output) =>
   output.split('\n').filter((line) => line.trim() !== '' && !line.startsWith(HELPER_START_LINE_PREFIX))
-
-const fieldsOutsideAllowed = (item, allowed = ALLOWED_ERROR_FIELDS) =>
-  Object.keys(item).filter((key) => !allowed.includes(key))
 
 const preflight = (client, origin) =>
   client.options(PUBLIC_PATH)
@@ -386,7 +384,7 @@ describe('PROD-CONFIG · unexpected errors in production', () => {
 
     const res = await app.asGuest().get(PUBLIC_PATH)
 
-    expect(fieldsOutsideAllowed(res.body)).toEqual([])
+    expect(fieldsOutsideAllowed(res.body, ALLOWED_ERROR_FIELDS)).toEqual([])
   })
 
   it('PROD-CONFIG · an unexpected error body has the fixed message and a non-empty error ID', async () => {
@@ -655,7 +653,7 @@ describe('PROD-CONFIG · a change whose commit fails in production', () => {
 
     const res = await quickRegister(app, email)
 
-    expect(fieldsOutsideAllowed(res.body)).toEqual([])
+    expect(fieldsOutsideAllowed(res.body, ALLOWED_ERROR_FIELDS)).toEqual([])
   })
 
   it('PROD-CONFIG · a quick registration whose commit fails has the fixed message and a non-empty error ID in its body', async () => {

@@ -11,7 +11,8 @@ import {
   anAnnouncedEdition,
   aClosedEdition,
   aPublishedEdition,
-  aFruit
+  aFruit,
+  fieldsOutsideAllowed
 } from '../support/index.js'
 
 const LINK = /^https?:\/\/\S+$/
@@ -36,9 +37,6 @@ const REQUIRED_EDITION_DETAILS = {
 }
 
 const UNPUBLISHED_FRUIT_STATES = ['IN_BLANK', 'IN_PROGRESS', 'IN_REVIEW']
-
-const fieldsOutsideAllowed = (item, allowed = ALLOWED_EDITION_DETAILS_FIELDS) =>
-  Object.keys(item).filter((key) => !allowed.includes(key))
 
 const fruitIdsOf = (details) => (details.fruits ?? []).map((fruit) => fruit.id)
 
@@ -193,7 +191,7 @@ describe('UC-003 · edition details', () => {
     it.each(EDITION_STATES)('UC-003 · IRQ-005 · guest details of an edition that is %s have no field outside the public set', async (label) => {
       const details = await detailsOf(asGuest(), editions[label])
 
-      expect(fieldsOutsideAllowed(details)).toEqual([])
+      expect(fieldsOutsideAllowed(details, ALLOWED_EDITION_DETAILS_FIELDS)).toEqual([])
     })
 
     it.each(EDITION_STATES)('UC-003 · IRQ-005 · guest details of an edition that is %s show its full description', async (label) => {
@@ -215,7 +213,7 @@ describe('UC-003 · edition details', () => {
 
       const details = await detailsOf(api, editions.announced)
 
-      expect(fieldsOutsideAllowed(details)).toEqual([])
+      expect(fieldsOutsideAllowed(details, ALLOWED_EDITION_DETAILS_FIELDS)).toEqual([])
     })
 
     it('UC-003 · IRQ-005 · participant details have no Drive link', async () => {
