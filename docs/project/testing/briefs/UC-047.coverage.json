@@ -36,7 +36,10 @@
     "UC-047 · a join with a number gets an error message",
     "UC-047 · a join with a value that is not an id does not crash the server",
     "UC-047 · a join with no value does not crash the server",
-    "UC-047 · a join with a number does not crash the server"
+    "UC-047 · a join with a number does not crash the server",
+    "UC-047 · a socket that sends a join with a value that is not an id receives no participant updates",
+    "UC-047 · a socket that sends a join with no value receives no participant updates",
+    "UC-047 · a socket that sends a join with a number receives no participant updates"
   ],
   "B12": ["UC-047 · after a malformed join, the same socket joins the hackathon and receives its participant updates"],
   "B13": ["UC-047 · a join with the id of a hackathon that does not exist gets an error message"],

@@ -13,7 +13,8 @@ import {
   aPublishedSeed,
   anEndedHackathon,
   aTeam,
-  aFruit
+  aFruit,
+  fieldsOutsideAllowed
 } from '../support/index.js'
 
 const SEED_REQUIRED_FIELDS = ['id', 'title', 'state', 'branchesOfKnowledge', 'seedPDF', 'mainImage', 'authors']
@@ -126,9 +127,6 @@ const PUBLISHED_KEY_BY_TYPE = {
   flower: 'publishedFlower',
   fruit: 'publishedFruit'
 }
-
-const fieldsOutsideAllowed = (item, allowed) =>
-  Object.keys(item).filter((key) => !allowed.includes(key))
 
 const missingFields = (item, required) =>
   required.filter((field) => item[field] === undefined || item[field] === null)

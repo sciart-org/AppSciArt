@@ -37,10 +37,22 @@ red and unlisted, so CI can stay green while open findings exist (D-055).
 - Test names must be unique within a file; the script refuses duplicates.
 
 ## Rules
-- **Arrange** with the fixtures below, **act** and **assert** only through the API (`as`, `asGuest`, …) and sockets.
-  Use `sentEmails()`, `undeliveredEmails()` and `drive.*` only to check what went to the email and Drive services.
-- Name every test after the requirements it checks, e.g. `UC-041 · BRU-010 · announcing … is cancelled`.
-- A failing test is a finding. Never `skip` it or mark it `it.fails`.
+How a test file is written: the `acceptance-test-writer` agent (`.claude/agents/acceptance-test-writer.md`). For
+the helpers below: fixtures only arrange; `sentEmails()`, `undeliveredEmails()` and `drive.*` only check what went
+to the email and Drive services.
+
+### Where helpers live
+| Kind | Lives in | Examples |
+|---|---|---|
+| Plumbing: protocol or timing knowledge that must be the same in every file | `tests/support/`, documented here, tested in `tests/infra/` | `emit`, `toBeRefused`, `socketAs`, `arrivalOf`, `absenceOf`, `fieldsOutsideAllowed` |
+| Expectations and actors from the brief | the test file, even when another file repeats them | allowed-field constants, expected messages, actor lists |
+| One-line helpers that read at a glance | the test file, even when another file repeats them | `idsOf`, `sortedKeysOf` |
+| Domain helpers of one use case | the test file | fixture combinations, senders like `submit(socket, ratings)` built on `emit` |
+
+- A test file never defines its own copy of plumbing. If a file needs plumbing that isn't here, it's added to
+  `support/` with an infra test and a line in this file, and every file uses that one copy.
+- The test for plumbing: changing it should mean changing it in one place (a wait, a protocol detail, a failure
+  message). If it only saves typing, it stays in the file.
 
 ## Actors (base users)
 Plain functions (no `await`). Each returns `{ id, authId, email, password, name, surname }` (`id` is the user
@@ -78,6 +90,15 @@ const res = await api.post('/editions').send({ name: 'E1', year: 2026 })
 ```
 
 Every client also has `options(path)`. Set any request header with `.set(name, value)` before awaiting.
+
+### Response shapes
+- `fieldsOutsideAllowed(item, allowed)` → the keys of `item` that aren't in `allowed`.
+  - Compare it with `[]`, so a red test lists the extra fields.
+  - Keep each response's allowed set as a named constant in the test file, e.g. `ALLOWED_EDITION_LIST_FIELDS`.
+
+```js
+expect(fieldsOutsideAllowed(res.body, ALLOWED_EDITION_DETAILS_FIELDS)).toEqual([])
+```
 
 ### CORS
 - Send an origin with `.set('Origin', origin)`. For a preflight, use `options(path)` and also set
@@ -118,11 +139,53 @@ The token helpers below are plain functions (no `await`).
   - `hackathon` makes it emit `join_hackathon_rooms` with the hackathon's id and wait for the server's answer, so
     the socket is in the hackathon's rooms when the promise resolves. A join the server refuses still resolves:
     check it through the events.
-  - If the connection is refused, the promise rejects.
+  - If the connection is refused, the promise rejects with `real-time connection refused: <reason> (<detail>)`, so
+    a test that expected to connect fails with the server's reason. Don't wrap it.
   - Sockets are closed after each test.
 - `await nextEvent(socket, event, timeout = 2000)` → the payload of the next `event` (an array if there is more than
   one argument). Rejects on timeout.
 - `await noEventArrives(socket, event, timeout = 500)` → `true` if `event` did **not** arrive in time.
+- `await arrivalOf(socket, event)` → the payload of the next `event`, or `NOT_RECEIVED` if none comes within 2 s.
+- `await absenceOf(socket, event)` → `NOT_RECEIVED` if `event` doesn't arrive within 1 s, `RECEIVED` if it does.
+  Use it for "X doesn't receive it", so every file waits the same time before concluding absence.
+- `RECEIVED` and `NOT_RECEIVED` are the outcome values (`'received'`, `'not received'`). Compare outcomes with them,
+  so a red test shows which one came instead.
+
+```js
+const absence = absenceOf(outsiderSocket, 'new_presenting_group')
+await emit(facilitatorSocket, 'set_presenting_group', SECOND_GROUP)
+
+expect(await absence).toBe(NOT_RECEIVED)
+```
+- `await emit(socket, event, ...args)` sends an event and waits up to 2 s for the server's answer. It resolves to
+  `{ event, answer, errorMessage }`:
+  - `answer`: what the server answered, `undefined` if nothing came in time.
+  - `errorMessage`: the `error_message` the server sent the sender for this event, if any.
+- `expect(await emit(…)).toBeRefused()` passes when the server sent `error_message`. Its failure names the event and
+  what the server answered instead; `.not.toBeRefused()` quotes the `error_message`.
+
+```js
+const outcome = await emit(socket, 'watch_group', group.id)
+
+expect(outcome).toBeRefused()
+```
+
+### How the server answers
+- **Every event is answered** once the server has handled it, refused or not. Send it with `emit`.
+- **A refusal** sends `error_message` (a text) to the sender and changes nothing.
+  - It arrives before the answer, so `emit` has it when it resolves: check it with `toBeRefused()`.
+- **Broadcasts skip the sender**: the others who joined receive them, the sender doesn't.
+- **Rooms**: joining a hackathon puts a participant in its participants room; staff and the hackathon's evaluators
+  join its management room too.
+
+### Refused safely
+The standard case for a bad request (a malformed value, or an event from a socket that joined no hackathon).
+Briefs cite it by name. An event is refused safely when:
+- the sender gets `error_message` (`toBeRefused()`),
+- nobody else receives the event's broadcast,
+- what the event would change is unchanged when read back, where the brief says how to read it. A socket that
+  joined no hackathon has nothing to read back,
+- the server keeps running: `serverCrashes()` is empty.
 
 ## Production instance
 The app every file gets runs as `testing`. To check how the app behaves when deployed, start a second instance
@@ -239,6 +302,8 @@ meetLink, isPrivate, logo, seeds, evaluators, participants, assisting })`
 
 - `seeds`: seeds assigned to the hackathon.
 - `evaluators`: users made evaluators of this hackathon.
+  - For now a user can be evaluator of only one hackathon, here or with `anEvaluatorOf` (#228): use a different
+    participant as evaluator for each hackathon.
 - `participants`: users enrolled, not marked as assisting.
 - `assisting`: users enrolled and marked as assisting.
 - If `edition` is omitted, a new announced edition is created.
@@ -356,6 +421,7 @@ Some work runs after the system has answered the request: emails and socket broa
 
 ## How it works
 - `npm test` runs Vitest with `NODE_ENV=testing`; `vitest.config.js` loads `tests/support/setup.js` first.
+  Setup also registers the custom matchers in `tests/support/matchers.js` (`toBeRefused`) with `expect.extend`.
 - Setup refuses to run unless `DATABASE_URL` and `SUPABASE_URL` point at `127.0.0.1` or `localhost`, then
   replaces the Google and Resend credentials with fake values.
 - The app is started in-process with `createApp()` (`src/app.js`) on a free local port.
@@ -384,8 +450,8 @@ Some work runs after the system has answered the request: emails and socket broa
 - `settle()` knows what the app is doing by counting the app Sequelize's running queries (setup wraps
   `sequelize.query`) and the fake email client's running sends. After-commit work starts right when the
   `COMMIT` query ends, so a few idle turns in a row mean it is done.
-- `tests/infra/` checks this tooling itself (users, tokens, fixtures, fakes, sockets, clean state, production
-  instances, CORS helpers). It tests no requirement.
+- `tests/infra/` checks this tooling itself (users, tokens, fixtures, fakes, sockets, matchers, response shapes,
+  clean state, production instances, CORS helpers). It tests no requirement.
 
 ## Coverage
 Run `npm run test:coverage`. It prints a table and writes an HTML report to `coverage/index.html` (gitignored);

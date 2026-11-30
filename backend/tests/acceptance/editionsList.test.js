@@ -9,7 +9,8 @@ import {
   aNotAnnouncedEdition,
   anAnnouncedEdition,
   aClosedEdition,
-  aPublishedEdition
+  aPublishedEdition,
+  fieldsOutsideAllowed
 } from '../support/index.js'
 
 const ALLOWED_EDITION_LIST_FIELDS = ['id', 'state', 'name', 'year', 'shortDescription', 'logo', 'fruitLogo']
@@ -23,9 +24,6 @@ const REQUIRED_STAFF_FIELDS_OF_ANY_EDITION = ['id', 'state', 'name', 'year', 'dr
 const REQUIRED_STAFF_FIELDS_OF_ANNOUNCED_EDITION = [...REQUIRED_STAFF_FIELDS_OF_ANY_EDITION, 'shortDescription', 'logo']
 
 const LINK = /^https?:\/\/\S+$/
-
-const fieldsOutsideAllowed = (item, allowed = ALLOWED_EDITION_LIST_FIELDS) =>
-  Object.keys(item).filter((key) => !allowed.includes(key))
 
 const missingRequiredFields = (item, required) =>
   required.filter((key) => item[key] === undefined || item[key] === null)
@@ -162,7 +160,7 @@ describe('UC-002 · when editions in every state exist', () => {
       expect(res.status).toBe(200)
       expect(res.body.length).toBeGreaterThan(0)
       for (const item of res.body) {
-        expect(fieldsOutsideAllowed(item)).toEqual([])
+        expect(fieldsOutsideAllowed(item, ALLOWED_EDITION_LIST_FIELDS)).toEqual([])
       }
     })
 
@@ -184,7 +182,7 @@ describe('UC-002 · when editions in every state exist', () => {
       expect(res.status).toBe(200)
       expect(res.body.length).toBeGreaterThan(0)
       for (const item of res.body) {
-        expect(fieldsOutsideAllowed(item)).toEqual([])
+        expect(fieldsOutsideAllowed(item, ALLOWED_EDITION_LIST_FIELDS)).toEqual([])
       }
     })
 

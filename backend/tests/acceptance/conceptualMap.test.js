@@ -8,22 +8,16 @@ import {
   anOngoingHackathonAt,
   aGroup,
   socketAs,
+  emit,
   nextEvent,
-  noEventArrives,
-  serverCrashes
+  serverCrashes,
+  absenceOf,
+  NOT_RECEIVED
 } from '../support/index.js'
-
-const ANSWER_TIMEOUT_MS = 2000
-
-const ABSENCE_WAIT_MS = 1000
 
 const STORE_WAIT_MS = 5000
 
 const POLL_INTERVAL_MS = 200
-
-const REFUSAL = { errorMessage: 'string' }
-
-const NOT_RECEIVED = 'not received'
 
 const nodesLabelled = (...labels) =>
   labels.map((label, index) => ({ id: `n${index + 1}`, position: { x: index * 100, y: 0 }, data: { label } }))
@@ -77,19 +71,8 @@ const receivedList = (payload, key) => {
 const sortedById = (list) =>
   Array.isArray(list) ? [...list].sort((a, b) => String(a?.id).localeCompare(String(b?.id))) : list
 
-const emit = (socket, event, ...args) =>
-  socket.timeout(ANSWER_TIMEOUT_MS).emitWithAck(event, ...args).catch(() => undefined)
-
-const detailOf = (error) =>
-  ['string', 'number'].includes(typeof error?.description) ? ` (${error.description})` : ''
-
-const connectAs = (user, options) =>
-  socketAs(user, options).catch((error) => {
-    throw new Error(`real-time connection refused, expected it accepted: ${error?.message ?? error}${detailOf(error)}`)
-  })
-
 const watching = async (user, hackathon, group) => {
-  const socket = await connectAs(user, { hackathon })
+  const socket = await socketAs(user, { hackathon })
   await emit(socket, 'watch_group', group.id)
   return socket
 }
@@ -98,7 +81,7 @@ const listArrival = (socket, event, key) =>
   nextEvent(socket, event).then((payload) => sortedById(receivedList(payload, key)), () => NOT_RECEIVED)
 
 const listAbsence = (socket, event) =>
-  noEventArrives(socket, event, ABSENCE_WAIT_MS).then((absent) => (absent ? NOT_RECEIVED : 'received'))
+  absenceOf(socket, event)
 
 const nodesReceivedBy = async (receiver, sender, nodes) => {
   const arrival = listArrival(receiver, 'new_nodes', 'nodes')
@@ -122,12 +105,6 @@ const initialNodesOf = async (socket) => {
   const arrival = listArrival(socket, 'initial_state', 'nodes')
   await emit(socket, 'get_initial_state')
   return { initialNodes: await arrival }
-}
-
-const errorMessageTypeOn = async (socket, send) => {
-  const errorMessage = nextEvent(socket, 'error_message').then((message) => message, () => undefined)
-  await send(socket)
-  return { errorMessage: typeof (await errorMessage) }
 }
 
 const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b)
@@ -165,8 +142,8 @@ describe('UC-048 · FRQ-017 · members edit their group map together', () => {
   it('UC-048 · FRQ-017 · a member\'s node update reaches another member of the group with the same nodes', async () => {
     const [author, teammate] = [participant(1), participant(2)]
     const { hackathon } = await aGroupWorkHackathon({ members: [author, teammate] })
-    const authorSocket = await connectAs(author, { hackathon })
-    const teammateSocket = await connectAs(teammate, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
+    const teammateSocket = await socketAs(teammate, { hackathon })
     const nodes = nodesLabelled('Light', 'Shadow')
 
     const outcome = await nodesReceivedBy(teammateSocket, authorSocket, nodes)
@@ -177,8 +154,8 @@ describe('UC-048 · FRQ-017 · members edit their group map together', () => {
   it('UC-048 · FRQ-017 · a member\'s edge update reaches another member of the group with the same edges', async () => {
     const [author, teammate] = [participant(1), participant(2)]
     const { hackathon } = await aGroupWorkHackathon({ members: [author, teammate] })
-    const authorSocket = await connectAs(author, { hackathon })
-    const teammateSocket = await connectAs(teammate, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
+    const teammateSocket = await socketAs(teammate, { hackathon })
 
     const outcome = await edgesReceivedBy(teammateSocket, authorSocket, EDGES)
 
@@ -188,8 +165,8 @@ describe('UC-048 · FRQ-017 · members edit their group map together', () => {
   it('UC-048 · FRQ-017 · after a member\'s change, another member\'s initial state has the changed nodes', async () => {
     const [author, teammate] = [participant(1), participant(2)]
     const { hackathon } = await aGroupWorkHackathon({ members: [author, teammate] })
-    const authorSocket = await connectAs(author, { hackathon })
-    const teammateSocket = await connectAs(teammate, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
+    const teammateSocket = await socketAs(teammate, { hackathon })
     const nodes = nodesLabelled('Changed idea', 'Second idea')
     await emit(authorSocket, 'update_nodes', nodes)
 
@@ -203,9 +180,9 @@ describe('UC-048 · FRQ-017 · members edit their group map together', () => {
     const edition = await anAnnouncedEdition()
     const seed = await aPublishedSeed({ edition })
     const hackathon = await anOngoingHackathonAt('GROUP_WORK', { edition, seeds: [seed], participants: [latecomer, author] })
-    const latecomerSocket = await connectAs(latecomer, { hackathon })
+    const latecomerSocket = await socketAs(latecomer, { hackathon })
     await aGroup({ hackathon, seed, members: [author, latecomer] })
-    const authorSocket = await connectAs(author, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
     await emit(latecomerSocket, 'join_hackathon_rooms', hackathon.id)
     const nodes = nodesLabelled('Welcome')
 
@@ -219,8 +196,8 @@ describe('UC-048 · other participants stay out of the group map', () => {
   it('UC-048 · a member of another group does not receive this group\'s node updates', async () => {
     const [author, outsider] = [participant(1), participant(3)]
     const { hackathon } = await aGroupWorkHackathon({ members: [author, participant(2)], others: [outsider] })
-    const authorSocket = await connectAs(author, { hackathon })
-    const outsiderSocket = await connectAs(outsider, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
+    const outsiderSocket = await socketAs(outsider, { hackathon })
 
     const outcome = await nodesMissedBy(outsiderSocket, authorSocket, nodesLabelled('Private idea'))
 
@@ -230,8 +207,8 @@ describe('UC-048 · other participants stay out of the group map', () => {
   it('UC-048 · a member of another group\'s node update does not reach this group\'s members', async () => {
     const [member, outsider] = [participant(1), participant(3)]
     const { hackathon } = await aGroupWorkHackathon({ members: [member, participant(2)], others: [outsider] })
-    const memberSocket = await connectAs(member, { hackathon })
-    const outsiderSocket = await connectAs(outsider, { hackathon })
+    const memberSocket = await socketAs(member, { hackathon })
+    const outsiderSocket = await socketAs(outsider, { hackathon })
 
     const outcome = await nodesMissedBy(memberSocket, outsiderSocket, nodesLabelled('Foreign idea'))
 
@@ -241,41 +218,41 @@ describe('UC-048 · other participants stay out of the group map', () => {
   it('UC-048 · an enrolled participant with no group gets an error message asking for the initial state', async () => {
     const loner = participant(4)
     const { hackathon } = await aGroupWorkHackathon({ members: [participant(1), participant(2)], loners: [loner] })
-    const lonerSocket = await connectAs(loner, { hackathon })
+    const lonerSocket = await socketAs(loner, { hackathon })
 
-    const outcome = await errorMessageTypeOn(lonerSocket, (socket) => emit(socket, 'get_initial_state'))
+    const outcome = await emit(lonerSocket, 'get_initial_state')
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-048 · an enrolled participant with no group gets an error message updating nodes', async () => {
     const loner = participant(4)
     const { hackathon } = await aGroupWorkHackathon({ members: [participant(1), participant(2)], loners: [loner] })
-    const lonerSocket = await connectAs(loner, { hackathon })
+    const lonerSocket = await socketAs(loner, { hackathon })
 
-    const outcome = await errorMessageTypeOn(lonerSocket, (socket) => emit(socket, 'update_nodes', nodesLabelled('Stray idea')))
+    const outcome = await emit(lonerSocket, 'update_nodes', nodesLabelled('Stray idea'))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-048 · a participant gets an error message watching another group', async () => {
     const outsider = participant(3)
     const { hackathon, group } = await aGroupWorkHackathon({ members: [participant(1), participant(2)], others: [outsider] })
-    const outsiderSocket = await connectAs(outsider, { hackathon })
+    const outsiderSocket = await socketAs(outsider, { hackathon })
 
-    const outcome = await errorMessageTypeOn(outsiderSocket, (socket) => emit(socket, 'watch_group', group.id))
+    const outcome = await emit(outsiderSocket, 'watch_group', group.id)
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-048 · a participant gets an error message watching their own group', async () => {
     const member = participant(1)
     const { hackathon, group } = await aGroupWorkHackathon({ members: [member, participant(2)] })
-    const memberSocket = await connectAs(member, { hackathon })
+    const memberSocket = await socketAs(member, { hackathon })
 
-    const outcome = await errorMessageTypeOn(memberSocket, (socket) => emit(socket, 'watch_group', group.id))
+    const outcome = await emit(memberSocket, 'watch_group', group.id)
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 })
 
@@ -283,7 +260,7 @@ describe('UC-048 · BRU-025 · evaluators only watch the group map', () => {
   it('UC-048 · BRU-025 · an evaluator watching the group receives the members\' node updates', async () => {
     const [author, evaluator] = [participant(1), participant(10)]
     const { hackathon, group } = await aGroupWorkHackathon({ members: [author, participant(2)], evaluators: [evaluator] })
-    const authorSocket = await connectAs(author, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
     const evaluatorSocket = await watching(evaluator, hackathon, group)
     const nodes = nodesLabelled('Observed idea')
 
@@ -297,15 +274,15 @@ describe('UC-048 · BRU-025 · evaluators only watch the group map', () => {
     const { hackathon, group } = await aGroupWorkHackathon({ members: [participant(1), participant(2)], evaluators: [evaluator] })
     const evaluatorSocket = await watching(evaluator, hackathon, group)
 
-    const outcome = await errorMessageTypeOn(evaluatorSocket, (socket) => emit(socket, 'update_nodes', nodesLabelled('Evaluator idea')))
+    const outcome = await emit(evaluatorSocket, 'update_nodes', nodesLabelled('Evaluator idea'))
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-048 · BRU-025 · an evaluator\'s node update does not reach the members', async () => {
     const [member, evaluator] = [participant(1), participant(12)]
     const { hackathon, group } = await aGroupWorkHackathon({ members: [member, participant(2)], evaluators: [evaluator] })
-    const memberSocket = await connectAs(member, { hackathon })
+    const memberSocket = await socketAs(member, { hackathon })
     const evaluatorSocket = await watching(evaluator, hackathon, group)
 
     const outcome = await nodesMissedBy(memberSocket, evaluatorSocket, nodesLabelled('Evaluator idea'))
@@ -318,7 +295,7 @@ describe('UC-048 · staff follow and change the group map', () => {
   it('UC-048 · a facilitator watching the group receives the members\' node updates', async () => {
     const author = participant(1)
     const { hackathon, group } = await aGroupWorkHackathon({ members: [author, participant(2)] })
-    const authorSocket = await connectAs(author, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
     const facilitatorSocket = await watching(facilitator(1), hackathon, group)
     const nodes = nodesLabelled('Followed idea')
 
@@ -330,7 +307,7 @@ describe('UC-048 · staff follow and change the group map', () => {
   it('UC-048 · a facilitator\'s node update reaches the members with the same nodes', async () => {
     const member = participant(1)
     const { hackathon, group } = await aGroupWorkHackathon({ members: [member, participant(2)] })
-    const memberSocket = await connectAs(member, { hackathon })
+    const memberSocket = await socketAs(member, { hackathon })
     const facilitatorSocket = await watching(facilitator(1), hackathon, group)
     const nodes = nodesLabelled('Facilitator idea')
 
@@ -342,17 +319,17 @@ describe('UC-048 · staff follow and change the group map', () => {
   it('UC-048 · watching a group of another hackathon gets an error message', async () => {
     const { hackathon } = await aGroupWorkHackathon({ members: [participant(1), participant(2)] })
     const { group: groupElsewhere } = await aGroupWorkHackathon({ members: [participant(3)] })
-    const facilitatorSocket = await connectAs(facilitator(1), { hackathon })
+    const facilitatorSocket = await socketAs(facilitator(1), { hackathon })
 
-    const outcome = await errorMessageTypeOn(facilitatorSocket, (socket) => emit(socket, 'watch_group', groupElsewhere.id))
+    const outcome = await emit(facilitatorSocket, 'watch_group', groupElsewhere.id)
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it('UC-048 · after stopping watching, a facilitator no longer receives the group\'s node updates', async () => {
     const author = participant(1)
     const { hackathon, group } = await aGroupWorkHackathon({ members: [author, participant(2)] })
-    const authorSocket = await connectAs(author, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
     const facilitatorSocket = await watching(facilitator(1), hackathon, group)
     await emit(facilitatorSocket, 'stop_watching_group', group.id)
 
@@ -366,8 +343,8 @@ describe('UC-048 · IRQ-009 · the group map is stored', () => {
   it('UC-048 · IRQ-009 · after every socket leaves, the stored map has the last nodes a member sent', async () => {
     const [author, teammate] = [participant(1), participant(2)]
     const { hackathon, group } = await aGroupWorkHackathon({ members: [author, teammate], map: STARTING_MAP })
-    const authorSocket = await connectAs(author, { hackathon })
-    const teammateSocket = await connectAs(teammate, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
+    const teammateSocket = await socketAs(teammate, { hackathon })
     await emit(authorSocket, 'update_nodes', nodesLabelled('First draft'))
     const lastNodes = nodesLabelled('Final idea', 'Linked idea')
     await emit(authorSocket, 'update_nodes', lastNodes)
@@ -382,7 +359,7 @@ describe('UC-048 · IRQ-009 · the group map is stored', () => {
   it('UC-048 · IRQ-009 · BRU-025 · an evaluator\'s refused change is not stored', async () => {
     const [author, evaluator] = [participant(1), participant(13)]
     const { hackathon, group } = await aGroupWorkHackathon({ members: [author, participant(2)], evaluators: [evaluator], map: STARTING_MAP })
-    const authorSocket = await connectAs(author, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
     const evaluatorSocket = await watching(evaluator, hackathon, group)
     const membersNodes = nodesLabelled('Members idea')
     await emit(authorSocket, 'update_nodes', membersNodes)
@@ -400,28 +377,42 @@ describe('UC-048 · bad map requests', () => {
   it.each(MALFORMED_NODE_UPDATES)('UC-048 · a node update with %s gets an error message', async (_kind, malformed) => {
     const author = participant(1)
     const { hackathon } = await aGroupWorkHackathon({ members: [author, participant(2)] })
-    const authorSocket = await connectAs(author, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
 
-    const outcome = await errorMessageTypeOn(authorSocket, (socket) => emit(socket, 'update_nodes', malformed))
+    const outcome = await emit(authorSocket, 'update_nodes', malformed)
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
   })
 
   it.each(MALFORMED_NODE_UPDATES)('UC-048 · a node update with %s does not reach the other members', async (_kind, malformed) => {
     const [author, teammate] = [participant(1), participant(2)]
     const { hackathon } = await aGroupWorkHackathon({ members: [author, teammate] })
-    const authorSocket = await connectAs(author, { hackathon })
-    const teammateSocket = await connectAs(teammate, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
+    const teammateSocket = await socketAs(teammate, { hackathon })
 
     const outcome = await nodesMissedBy(teammateSocket, authorSocket, malformed)
 
     expect(outcome).toEqual({ newNodes: NOT_RECEIVED })
   })
 
+  it.each(MALFORMED_NODE_UPDATES)('UC-048 · after a node update with %s, another member\'s initial state still has the nodes from before', async (_kind, malformed) => {
+    const [author, teammate] = [participant(1), participant(2)]
+    const { hackathon } = await aGroupWorkHackathon({ members: [author, teammate] })
+    const authorSocket = await socketAs(author, { hackathon })
+    const teammateSocket = await socketAs(teammate, { hackathon })
+    const nodesBefore = nodesLabelled('Kept idea', 'Kept link')
+    await emit(authorSocket, 'update_nodes', nodesBefore)
+    await emit(authorSocket, 'update_nodes', malformed)
+
+    const outcome = await initialNodesOf(teammateSocket)
+
+    expect(outcome).toEqual({ initialNodes: sortedById(nodesBefore) })
+  })
+
   it.each(MALFORMED_NODE_UPDATES)('UC-048 · a node update with %s does not crash the server', async (_kind, malformed) => {
     const author = participant(1)
     const { hackathon } = await aGroupWorkHackathon({ members: [author, participant(2)] })
-    const authorSocket = await connectAs(author, { hackathon })
+    const authorSocket = await socketAs(author, { hackathon })
 
     await emit(authorSocket, 'update_nodes', malformed)
 
@@ -431,17 +422,28 @@ describe('UC-048 · bad map requests', () => {
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-048 · %s from a socket that joined no hackathon gets an error message', async (_event, send) => {
     const member = participant(1)
     await aGroupWorkHackathon({ members: [member, participant(2)] })
-    const socket = await connectAs(member)
+    const socket = await socketAs(member)
 
-    const outcome = await errorMessageTypeOn(socket, send)
+    const outcome = await send(socket)
 
-    expect(outcome).toEqual(REFUSAL)
+    expect(outcome).toBeRefused()
+  })
+
+  it('UC-048 · update_nodes from a socket that joined no hackathon does not reach the group\'s members', async () => {
+    const [member, teammate] = [participant(1), participant(2)]
+    const { hackathon } = await aGroupWorkHackathon({ members: [member, teammate] })
+    const memberSocket = await socketAs(member, { hackathon })
+    const unjoinedSocket = await socketAs(teammate)
+
+    const outcome = await nodesMissedBy(memberSocket, unjoinedSocket, nodesLabelled('Lost idea'))
+
+    expect(outcome).toEqual({ newNodes: NOT_RECEIVED })
   })
 
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-048 · %s from a socket that joined no hackathon does not crash the server', async (_event, send) => {
     const member = participant(1)
     await aGroupWorkHackathon({ members: [member, participant(2)] })
-    const socket = await connectAs(member)
+    const socket = await socketAs(member)
 
     await send(socket)
 

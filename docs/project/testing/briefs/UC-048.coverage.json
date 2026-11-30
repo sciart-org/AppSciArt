@@ -31,6 +31,9 @@
     "UC-048 · a node update with a text instead of a list does not reach the other members",
     "UC-048 · a node update with an object instead of a list does not reach the other members",
     "UC-048 · a node update with nodes without an id does not reach the other members",
+    "UC-048 · after a node update with a text instead of a list, another member's initial state still has the nodes from before",
+    "UC-048 · after a node update with an object instead of a list, another member's initial state still has the nodes from before",
+    "UC-048 · after a node update with nodes without an id, another member's initial state still has the nodes from before",
     "UC-048 · a node update with a text instead of a list does not crash the server",
     "UC-048 · a node update with an object instead of a list does not crash the server",
     "UC-048 · a node update with nodes without an id does not crash the server"
@@ -38,6 +41,7 @@
   "B18": [
     "UC-048 · get_initial_state from a socket that joined no hackathon gets an error message",
     "UC-048 · update_nodes from a socket that joined no hackathon gets an error message",
+    "UC-048 · update_nodes from a socket that joined no hackathon does not reach the group's members",
     "UC-048 · get_initial_state from a socket that joined no hackathon does not crash the server",
     "UC-048 · update_nodes from a socket that joined no hackathon does not crash the server"
   ]

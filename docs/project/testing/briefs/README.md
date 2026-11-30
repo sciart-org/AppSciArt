@@ -2,6 +2,8 @@
 
 One brief per acceptance test file. The main session writes it, and the `acceptance-test-writer` agent
 (`.claude/agents/acceptance-test-writer.md`) is launched with only its path. The brief is exactly what the agent got.
+When the test file already exists, the launch adds one line asking it to keep the existing tests and their names
+(`test-requirement` skill, step 8).
 The agent's fixed rules (allowed sources, style, run and report) live in the agent file, not here.
 
 ## Files
@@ -27,6 +29,8 @@ case-specific note. Link, don't quote: the agent reads the clarification files.
 
 ## Vocabulary
 The SRS-term → API-value mappings that apply (`docs/project/clarifications/general.md`).
+Socket use cases: only the events and payloads of this use case. The conventions (answers, refusals, rooms) are in
+`backend/tests/HELPERS.md` "Sockets"; write bad-request cases as "is refused safely".
 
 ## Test cases
 - **B1** One expected behaviour, with the actor and the expected result.
@@ -40,9 +44,5 @@ Case IDs are written in bold (`**B1**`); `check_brief_coverage.py` reads them. A
 through without bold (`~~B17~~`) and stays in the brief with the reason.
 
 ## Checking a test file against its brief
-1. The agent maps every case to its tests in `<ID>.coverage.json` and adds no test without a case.
-2. Main session runs `python3 -I docs/project/tools/check_brief_coverage.py docs/project/testing/briefs/<ID>.md tests/acceptance/<file>.test.js`.
-   It runs the file and reports cases with no test, mapped tests that don't exist, tests mapped to no case and
-   duplicated names. Exit code 1 on any of them.
-3. Main session reviews each case by hand: do the assertions of its tests express exactly the expected
-   behaviour in the brief (and the SRS)?
+The agent's own check is in its file. The main session's coverage check and review are steps 9–10 of the
+`test-requirement` skill (`.claude/skills/test-requirement/SKILL.md`).

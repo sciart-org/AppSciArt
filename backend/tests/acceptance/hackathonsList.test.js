@@ -12,7 +12,8 @@ import {
   aClosedHackathon,
   anOngoingHackathonAt,
   anEndedHackathon,
-  anEvaluatorOf
+  anEvaluatorOf,
+  fieldsOutsideAllowed
 } from '../support/index.js'
 
 const REQUIRED_HACKATHON_LIST_FIELDS = ['id', 'state', 'phase', 'type', 'startDate', 'endDate', 'shortDescription', 'logo', 'editionName']
@@ -24,9 +25,6 @@ const ALLOWED_PARTICIPANT_HACKATHON_LIST_FIELDS = [...ALLOWED_HACKATHON_LIST_FIE
 const ALLOWED_STAFF_HACKATHON_LIST_FIELDS = [...ALLOWED_PARTICIPANT_HACKATHON_LIST_FIELDS, 'internalName', 'isPrivate', 'driveLink']
 
 const STAFF_ONLY_FIELDS = ['internalName', 'isPrivate', 'driveLink']
-
-const fieldsOutsideAllowed = (item, allowed = ALLOWED_HACKATHON_LIST_FIELDS) =>
-  Object.keys(item).filter((key) => !allowed.includes(key))
 
 const idsOf = (hackathons) => hackathons.map((hackathon) => hackathon.id)
 
@@ -145,7 +143,7 @@ describe('UC-004 · IRQ-006 · list item fields', () => {
     const hackathons = await listedBy(asGuest())
 
     for (const item of hackathons) {
-      expect(fieldsOutsideAllowed(item)).toEqual([])
+      expect(fieldsOutsideAllowed(item, ALLOWED_HACKATHON_LIST_FIELDS)).toEqual([])
     }
   })
 

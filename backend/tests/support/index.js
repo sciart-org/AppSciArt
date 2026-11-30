@@ -1,4 +1,5 @@
-export { asGuest, as, withToken, corsHeadersOf, socketAs, nextEvent, noEventArrives } from './api.js'
+export { asGuest, as, withToken, corsHeadersOf, socketAs, emit, nextEvent, noEventArrives, arrivalOf, absenceOf, RECEIVED, NOT_RECEIVED } from './api.js'
+export { fieldsOutsideAllowed } from './shapes.js'
 export { productionApp, productionStartup } from './production/productionApp.js'
 export { login, tokenOf, legacyTokenOf, forgedTokens, shortLivedTokenOf, tokenOfUserWithoutProfile } from './tokens.js'
 export { administrator, designer, facilitator, participant, participants } from './users.js'

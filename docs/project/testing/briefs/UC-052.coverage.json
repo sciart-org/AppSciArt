@@ -37,13 +37,20 @@
     "UC-052 · a submission with a rating that is not a number gets an error message",
     "UC-052 · a submission with a value that is not a list does not crash the server",
     "UC-052 · a submission with a seedId that is not an id does not crash the server",
-    "UC-052 · a submission with a rating that is not a number does not crash the server"
+    "UC-052 · a submission with a rating that is not a number does not crash the server",
+    "UC-052 · a submission with a value that is not a list reaches no staff member",
+    "UC-052 · a submission with a seedId that is not an id reaches no staff member",
+    "UC-052 · a submission with a rating that is not a number reaches no staff member",
+    "UC-052 · after a submission with a value that is not a list, a facilitator reads no ratings of that participant",
+    "UC-052 · after a submission with a seedId that is not an id, a facilitator reads no ratings of that participant",
+    "UC-052 · after a submission with a rating that is not a number, a facilitator reads no ratings of that participant"
   ],
   "B14": [
     "UC-052 · submit_ratings from a socket that joined no hackathon gets an error message",
     "UC-052 · get_ratings from a socket that joined no hackathon gets an error message",
     "UC-052 · submit_ratings from a socket that joined no hackathon does not crash the server",
-    "UC-052 · get_ratings from a socket that joined no hackathon does not crash the server"
+    "UC-052 · get_ratings from a socket that joined no hackathon does not crash the server",
+    "UC-052 · submit_ratings from a socket that joined no hackathon reaches no staff member"
   ],
   "B15": [
     "UC-052 · a submission repeating a group's seed in place of another's gets an error message",

@@ -13,8 +13,8 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
     `testing/history.md`), `.claude/rules/`, `.claude/skills/`, `.claude/agents/`.
   - `tools/check_decision_citations.py` fails while a living doc cites a fully superseded row, unless the same line
     also cites the row that replaced it.
-- **What gets a row** (D-068): a choice that limits future work, is costly to reverse, or is a product owner answer.
-  Not a fact about how something works (it goes into the doc for that thing, e.g. `backend/tests/HELPERS.md`), nor
+- **What gets a row** (D-068, D-081): a choice that limits future work, is costly to reverse, or an answer that forces
+  a design choice costly to reverse. Other answers go only into `clarifications/` (D-081). Not a fact about how something works (it goes into the doc for that thing, e.g. `backend/tests/HELPERS.md`), nor
   tracking admin (the board), nor a one-off approval (the commit or PR).
 - **Long decisions** get a one-line summary in the table and their full content under [Details](#details): the
   decision, why, and the options not adopted, about 15 lines at most. Steps and plans live in `roadmap.md` or
@@ -22,8 +22,9 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 - **Topic** (D-068): a product owner answer takes its use case ID (`UC-006/007`), or `Product owner` when it spans
   several. Otherwise one of: Repository, Branching, Environments, Hosting, Priority, Testing, Test infrastructure,
   Fixtures, Tracking, Docs, Tooling, CI, Auth, Requirement, Security, Architecture. Add a topic here only when none fits.
-- **Current product owner answers** are in `clarifications/`; this log keeps their history.
-  - An answer goes into `clarifications/` in the same commit as its row, never "later".
+- **Answers in `clarifications/`** (D-081): the current answers live there. This log keeps the history only of the
+  answers that got a row; the others' history is git.
+  - An answer with a row goes into `clarifications/` in the same commit as its row, never "later".
   - `tools/check_clarifications.py` fails while an answer in force is cited in no clarification file.
 - **Missing numbers** are security-related decisions, kept private until the related fixes are released.
 
@@ -86,7 +87,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-062 | 2026-11-13 | Product owner | Seed ratings stay in server memory until team creation and aren't stored in the database until there's a reason to. While rating, a participant can write a private note per seed, kept in server memory like the ratings. ([details](#d-062)) | D-010 (ratings may rely on memory) | in force |
 | D-063 | 2026-11-13 | Product owner | Every seed of an edition has a number, computed by sorting the edition's seeds by creation date. A group or team takes its seed's number; if several in one hackathon ever share a seed, they get 1.1, 1.2… ([details](#d-063)) | — | in force |
 | D-065 | 2026-11-14 | Email | When the email service is down, a request that sends an email still succeeds: the email is lost, recorded as not delivered and logged, and the server keeps running. Retrying lost emails is later work (Phase 5e outbox). | — | in force |
-| D-068 | 2026-11-16 | Docs | Only choices that limit future work, are costly to reverse, or answer the product owner get a row; facts go into the doc they describe. Details stay short (decision, why, options not adopted) and link plans instead of holding them. Topics come from a fixed list in the header. A row is committed with the change it governs. ([details](#d-068)) | — | in force |
+| D-068 | 2026-11-16 | Docs | Only choices that limit future work, are costly to reverse, or answer the product owner get a row; facts go into the doc they describe. Details stay short (decision, why, options not adopted) and link plans instead of holding them. Topics come from a fixed list in the header. A row is committed with the change it governs. ([details](#d-068)) | — | partly superseded by D-081 |
 | D-071 | 2026-11-24 | Docs | A decision is applied in every living doc whose current truth it changes: the doc states the rule and cites the row, while the why stays in this log. A superseding row also updates the docs citing the replaced one, and `tools/check_decision_citations.py` fails while a living doc cites a fully superseded row. ([details](#d-071)) | — | in force |
 | D-072 | 2026-11-24 | Architecture | A request's response reaches the client only after its transaction has committed; if the commit fails, the client gets a `500` instead. Handlers keep calling `res.send`: the controller wrapper holds the finished response until the commit. ([details](#d-072)) | — | in force |
 | D-074 | 2026-11-27 | Architecture | Each ongoing hackathon has three kinds of real-time rooms: a participants room (everyone who entered: participants, evaluators and staff), a management room (evaluators and staff) and one room per exploring group's map (its members, plus staff and evaluators watching it). A socket is in one hackathon's rooms at a time. Cluster rooms are removed. ([details](#d-074)) | — | in force |
@@ -94,6 +95,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-078 | 2026-11-27 | Priority | First production deploy as soon as possible: before it, only the security fixes for the flow, a staff-only production seeder, the walkthrough checklist on pre-production as its gate, and the production env check. The journey test, the database backups, the next-edition seeder block, `.env.example` and the rest of the hardening move after it, each with the point it must be done by. ([details](#d-078)) | D-056 (order, gate) | partly superseded by D-079 (staff seeder) |
 | D-079 | 2026-11-27 | Priority | The staff seeder (#279) moves after the first production deploy: the user creates the staff accounts in production by hand, and the production env check confirms no sample account is there. Done before the next hackathon, with its next-edition block. | D-078 (before-deploy list) | in force |
 | D-080 | 2026-11-27 | Architecture | Conceptual maps and flowers store the hackathon they belong to (`hackathonId`). Every lookup by hackathon filters on it instead of going through the seed, which can be in several hackathons (D-063). Done after the first deploy, before two hackathons share a seed. ([details](#d-080)) | — | in force |
+| D-081 | 2026-11-30 | Docs | Answers about requirements (who may, when, what a response holds) go only into `clarifications/`, each section naming who answered and when; their history is git. Only answers that force a design choice costly to reverse also get a row. ([details](#d-081)) | the product owner answer part of D-068 | in force |
 
 ## Details
 
@@ -623,3 +625,19 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
     [Preventing cross-tenant access](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/preventing-cross-tenant-access.html)
     (2023): each row carries the key that scopes access to its own data.
 - **Timing:** production has one hackathon at first, so the fix waits until after the first deploy.
+
+### D-081
+- Why: each answer was written twice, as a row and as a clarification. Its date and earlier wordings are already in
+  git (`git log -p docs/project/clarifications/`), and the existing-answer check reads `clarifications/` anyway.
+- Rule: the header bullets "What gets a row" and "Answers in `clarifications/`"; `clarifications/README.md`.
+- Kept: a row for an answer that forces a design choice costly to reverse (e.g. D-062, D-074). Existing rows stay,
+  and `check_clarifications.py` still checks they are cited.
+- Not adopted: a row per answer (D-068): two copies of every answer.
+- Sources:
+  - [Architecture Decision Record](https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html) (Martin
+    Fowler, updated 2026): a record captures one significant decision with its context and consequences.
+  - [ADR process](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html)
+    (AWS Prescriptive Guidance, 2022, current): requirements are inputs to architecturally significant decisions,
+    not records themselves.
+  - Specification by Example (Gojko Adzic, 2011; background): the specification is living documentation, kept
+    current in one place.

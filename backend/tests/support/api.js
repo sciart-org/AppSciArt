@@ -46,12 +46,18 @@ const httpClient = (baseUrl, authorizationHeader) => {
 
 const openSockets = new Set()
 
+const detailOf = (error) =>
+  ['string', 'number'].includes(typeof error?.description) ? ` (${error.description})` : ''
+
+const connectionRefusal = (error) =>
+  new Error(`real-time connection refused: ${error?.message ?? error}${detailOf(error)}`)
+
 const waitUntilConnected = (socket) => new Promise((resolve, reject) => {
   socket.once('connect', resolve)
-  socket.once('connect_error', reject)
+  socket.once('connect_error', (error) => reject(connectionRefusal(error)))
 })
 
-const JOIN_TIMEOUT_MS = 2000
+const ANSWER_TIMEOUT_MS = 2000
 
 const openSocket = async (baseUrl, user, { hackathon, token } = {}) => {
   const jwt = token ?? await tokenOf(user)
@@ -63,7 +69,7 @@ const openSocket = async (baseUrl, user, { hackathon, token } = {}) => {
   })
   openSockets.add(socket)
   await waitUntilConnected(socket)
-  if (hackathon) await socket.timeout(JOIN_TIMEOUT_MS).emitWithAck('join_hackathon_rooms', hackathon.id)
+  if (hackathon) await socket.timeout(ANSWER_TIMEOUT_MS).emitWithAck('join_hackathon_rooms', hackathon.id)
   return socket
 }
 
@@ -104,8 +110,32 @@ export const nextEvent = (socket, event, timeoutMs = 2000) => new Promise((resol
   socket.once(event, onEvent)
 })
 
+export const emit = async (socket, event, ...args) => {
+  let errorMessage
+  const recordErrorMessage = (message) => { errorMessage = message }
+  socket.on('error_message', recordErrorMessage)
+  try {
+    const answer = await socket.timeout(ANSWER_TIMEOUT_MS).emitWithAck(event, ...args).catch(() => undefined)
+    return { event, answer, errorMessage }
+  } finally {
+    socket.off('error_message', recordErrorMessage)
+  }
+}
+
 export const noEventArrives = (socket, event, timeoutMs = 500) =>
   nextEvent(socket, event, timeoutMs).then(() => false, () => true)
+
+export const RECEIVED = 'received'
+
+export const NOT_RECEIVED = 'not received'
+
+const ABSENCE_WAIT_MS = 1000
+
+export const arrivalOf = (socket, event) =>
+  nextEvent(socket, event).then((payload) => payload, () => NOT_RECEIVED)
+
+export const absenceOf = (socket, event) =>
+  noEventArrives(socket, event, ABSENCE_WAIT_MS).then((absent) => (absent ? NOT_RECEIVED : RECEIVED))
 
 export const closeSockets = () => {
   for (const socket of openSockets) socket.disconnect()
