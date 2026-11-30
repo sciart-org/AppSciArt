@@ -36,7 +36,7 @@ Current status: `../README.md` "Now".
 | A3 | §4.3 enrolment + §4.4 scientists/seeds |
 | A4 | §4.5 editions + §4.6 hackathons |
 | A5 | §4.7 groups + §4.8 teams/flowers/rubrics (API + sockets) |
-| A6 | §4.9a journey before the hackathon (§4.9b comes first, D-052) + §4.10 RBAC matrix + status report §7 |
+| A6 | §4.9a journey before the hackathon (§4.9b comes first, D-052) + §4.10 access checklist + status report §7 |
 | A7 | CI workflow: merged into roadmap step 3.3 (#235, D-055) |
 | A8 | Playwright §5 |
 | A9 | Baseline: full run, findings logged, report reviewed with the user |
@@ -61,8 +61,8 @@ to it and only the lines no brief covers yet. Briefs with no section here: `GRQ-
 
 ### 4.2 Accounts, authentication, profile
 **FRQ-001 Authentication**: sessions briefed, `briefs/FRQ-001.md`. Still to brief:
-- Wrong password / unknown email is rejected.
-- Every restricted operation in §4 rejects a guest (`401`).
+- `/login` rejects a wrong password and an unknown email with the same answer (status and message: ask when
+  briefing). Whether the password is right is Supabase's check, out of scope; the answer `/login` gives is ours.
 
 **UC-005 registration path** (unregistered user)
 - Giving email + full name pre-registers the user and sends an email (UC-005 postcondition).
@@ -292,9 +292,11 @@ any step is broken, showing the first broken one. Clarifications: `UC-044.md` �
   `TEAM_PRESENTATION` → a rubric per evaluator and delivered flower → teams present → `FINISHED`.
 - Rubric submission (UC-065) is not part of it: ending doesn't need it.
 
-### 4.10 RBAC matrix (NFRQ "Role-based access control")
-One table-driven test: every restricted operation above × {guest, participant, scientist of another edition,
-evaluator, facilitator} → allowed or rejected exactly as the actor column of its UC says.
+### 4.10 Access checklist (NFRQ "Role-based access control")
+Access is tested in each use case's brief, not in a separate matrix (D-082). This checklist only checks coverage:
+every restricted operation above has, in some brief,
+- a guest case (`401`, or a refused connection for sockets),
+- a wrong-role case (`403`, or `error_message` for sockets), with the roles taken from the actor column of its UC.
 
 ### 4.11 Deferred: missing parts of implemented use cases (not tested now)
 Written when the feature is built (Phase 4–5). Kept here so nothing is forgotten.
