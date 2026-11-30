@@ -238,6 +238,8 @@ meetLink, isPrivate, logo, seeds, evaluators, participants, assisting })`
 
 - `seeds`: seeds assigned to the hackathon.
 - `evaluators`: users made evaluators of this hackathon.
+  - For now a user can be evaluator of only one hackathon, here or with `anEvaluatorOf` (#228): use a different
+    participant as evaluator for each hackathon.
 - `participants`: users enrolled, not marked as assisting.
 - `assisting`: users enrolled and marked as assisting.
 - If `edition` is omitted, a new announced edition is created.
