@@ -418,6 +418,20 @@ describe('UC-048 · bad map requests', () => {
     expect(outcome).toEqual({ newNodes: NOT_RECEIVED })
   })
 
+  it.each(MALFORMED_NODE_UPDATES)('UC-048 · after a node update with %s, another member\'s initial state still has the nodes from before', async (_kind, malformed) => {
+    const [author, teammate] = [participant(1), participant(2)]
+    const { hackathon } = await aGroupWorkHackathon({ members: [author, teammate] })
+    const authorSocket = await connectAs(author, { hackathon })
+    const teammateSocket = await connectAs(teammate, { hackathon })
+    const nodesBefore = nodesLabelled('Kept idea', 'Kept link')
+    await emit(authorSocket, 'update_nodes', nodesBefore)
+    await emit(authorSocket, 'update_nodes', malformed)
+
+    const outcome = await initialNodesOf(teammateSocket)
+
+    expect(outcome).toEqual({ initialNodes: sortedById(nodesBefore) })
+  })
+
   it.each(MALFORMED_NODE_UPDATES)('UC-048 · a node update with %s does not crash the server', async (_kind, malformed) => {
     const author = participant(1)
     const { hackathon } = await aGroupWorkHackathon({ members: [author, participant(2)] })
@@ -436,6 +450,17 @@ describe('UC-048 · bad map requests', () => {
     const outcome = await errorMessageTypeOn(socket, send)
 
     expect(outcome).toEqual(REFUSAL)
+  })
+
+  it('UC-048 · update_nodes from a socket that joined no hackathon does not reach the group\'s members', async () => {
+    const [member, teammate] = [participant(1), participant(2)]
+    const { hackathon } = await aGroupWorkHackathon({ members: [member, teammate] })
+    const memberSocket = await connectAs(member, { hackathon })
+    const unjoinedSocket = await connectAs(teammate)
+
+    const outcome = await nodesMissedBy(memberSocket, unjoinedSocket, nodesLabelled('Lost idea'))
+
+    expect(outcome).toEqual({ newNodes: NOT_RECEIVED })
   })
 
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-048 · %s from a socket that joined no hackathon does not crash the server', async (_event, send) => {

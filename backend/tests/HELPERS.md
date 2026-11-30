@@ -123,6 +123,24 @@ The token helpers below are plain functions (no `await`).
   one argument). Rejects on timeout.
 - `await noEventArrives(socket, event, timeout = 500)` → `true` if `event` did **not** arrive in time.
 
+### How the server answers
+- **Every event is answered** once the server has handled it, refused or not. Send it with
+  `await socket.timeout(2000).emitWithAck(event, ...args)`.
+- **A refusal** sends `error_message` (a text) to the sender and changes nothing.
+  - It arrives before the answer: a listener set up before sending has it once `emitWithAck` resolves.
+- **Broadcasts skip the sender**: the others who joined receive them, the sender doesn't.
+- **Rooms**: joining a hackathon puts a participant in its participants room; staff and the hackathon's evaluators
+  join its management room too.
+
+### Refused safely
+The standard case for a bad request (a malformed value, or an event from a socket that joined no hackathon).
+Briefs cite it by name. An event is refused safely when:
+- the sender gets `error_message`,
+- nobody else receives the event's broadcast,
+- what the event would change is unchanged when read back, where the brief says how to read it. A socket that
+  joined no hackathon has nothing to read back,
+- the server keeps running: `serverCrashes()` is empty.
+
 ## Production instance
 The app every file gets runs as `testing`. To check how the app behaves when deployed, start a second instance
 with `NODE_ENV=production`, the way `npm start` runs it.

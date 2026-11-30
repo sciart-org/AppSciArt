@@ -110,11 +110,14 @@ const presentingTeamReceivedBy = async (receiver, sender, teamNumber) => {
   return { newPresentingTeam: await arrival }
 }
 
-const presentingTeamMissedBy = async (receivers, sender, teamNumber) => {
+const presentingTeamMissedAfter = async (receivers, sender, send) => {
   const absences = receivers.map((receiver) => absenceOf(receiver, 'new_presenting_team'))
-  await emit(sender, 'set_presenting_team', teamNumber)
+  await send(sender)
   return { newPresentingTeam: await Promise.all(absences) }
 }
+
+const presentingTeamMissedBy = (receivers, sender, teamNumber) =>
+  presentingTeamMissedAfter(receivers, sender, (socket) => emit(socket, 'set_presenting_team', teamNumber))
 
 const errorMessageTypeOn = async (socket, send) => {
   const errorMessage = nextEvent(socket, 'error_message').then((message) => message, () => undefined)
@@ -281,6 +284,17 @@ describe('UC-063 · bad presentation requests', () => {
     expect(outcome).toEqual(REFUSAL)
   })
 
+  it.each(MALFORMED_TEAM_NUMBERS)('UC-063 · a presenting team change with %s reaches nobody', async (_value, sendMalformed) => {
+    const hackathon = await aPresentationHackathon()
+    const participantSocket = await connectAs(participantInNoTeam(), { hackathon })
+    const staffMember = await connectAs(facilitator(2), { hackathon })
+    const sender = await connectAs(facilitator(1), { hackathon })
+
+    const outcome = await presentingTeamMissedAfter([participantSocket, staffMember], sender, sendMalformed)
+
+    expect(outcome).toEqual({ newPresentingTeam: [NOT_RECEIVED, NOT_RECEIVED] })
+  })
+
   it.each(MALFORMED_TEAM_NUMBERS)('UC-063 · IRQ-006 · after a presenting team change with %s, the presenting team is unchanged', async (_value, sendMalformed) => {
     const hackathon = await aPresentationHackathon()
     const socket = await facilitatorPresenting(hackathon, FIRST_TEAM)
@@ -337,6 +351,17 @@ describe('UC-063 · bad presentation requests', () => {
     const outcome = await errorMessageTypeOn(socket, send)
 
     expect(outcome).toEqual(REFUSAL)
+  })
+
+  it('UC-063 · set_presenting_team from a socket that joined no hackathon reaches nobody', async () => {
+    const hackathon = await aPresentationHackathon()
+    const participantSocket = await connectAs(participantInNoTeam(), { hackathon })
+    const staffMember = await connectAs(facilitator(2), { hackathon })
+    const sender = await connectAs(facilitator(1))
+
+    const outcome = await presentingTeamMissedBy([participantSocket, staffMember], sender, SECOND_TEAM)
+
+    expect(outcome).toEqual({ newPresentingTeam: [NOT_RECEIVED, NOT_RECEIVED] })
   })
 
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-063 · %s from a socket that joined no hackathon does not crash the server', async (_event, send) => {

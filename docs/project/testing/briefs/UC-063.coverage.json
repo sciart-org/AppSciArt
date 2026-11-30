@@ -33,6 +33,10 @@
     "UC-063 · a presenting team change with -1 gets an error message",
     "UC-063 · a presenting team change with the text '2' gets an error message",
     "UC-063 · a presenting team change with no team number gets an error message",
+    "UC-063 · a presenting team change with 0 reaches nobody",
+    "UC-063 · a presenting team change with -1 reaches nobody",
+    "UC-063 · a presenting team change with the text '2' reaches nobody",
+    "UC-063 · a presenting team change with no team number reaches nobody",
     "UC-063 · IRQ-006 · after a presenting team change with 0, the presenting team is unchanged",
     "UC-063 · IRQ-006 · after a presenting team change with -1, the presenting team is unchanged",
     "UC-063 · IRQ-006 · after a presenting team change with the text '2', the presenting team is unchanged",
@@ -45,6 +49,7 @@
   "B9": [
     "UC-063 · set_presenting_team from a socket that joined no hackathon gets an error message",
     "UC-063 · get_team_presenting_state from a socket that joined no hackathon gets an error message",
+    "UC-063 · set_presenting_team from a socket that joined no hackathon reaches nobody",
     "UC-063 · set_presenting_team from a socket that joined no hackathon does not crash the server",
     "UC-063 · get_team_presenting_state from a socket that joined no hackathon does not crash the server"
   ],

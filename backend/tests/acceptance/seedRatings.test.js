@@ -493,6 +493,38 @@ describe('UC-052 · bad rating requests', () => {
     expect(await serverCrashes()).toEqual([])
   })
 
+  it.each(MALFORMED_SUBMISSIONS)('UC-052 · a submission with %s reaches no staff member', async (_value, malformed) => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    const receiver = await connectAs(staffObserver(), { hackathon })
+    await openRatings(hackathon)
+    const sender = await connectAs(assistingInNoGroup(), { hackathon })
+
+    const outcome = await ratingsMissedBy(receiver, sender, malformed(seeds))
+
+    expect(outcome).toEqual({ ratings: NOT_RECEIVED })
+  })
+
+  it.each(MALFORMED_SUBMISSIONS)('UC-052 · after a submission with %s, a facilitator reads no ratings of that participant', async (_value, malformed) => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    await openRatings(hackathon)
+    await submittedBy(hackathon, assistingInNoGroup(), malformed(seeds))
+
+    const outcome = await ratingsOf(hackathon, assistingInNoGroup())
+
+    expect(outcome).toEqual(noEntry(assistingInNoGroup()))
+  })
+
+  it('UC-052 · submit_ratings from a socket that joined no hackathon reaches no staff member', async () => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    const receiver = await connectAs(staffObserver(), { hackathon })
+    await openRatings(hackathon)
+    const sender = await connectAs(assistingInNoGroup())
+
+    const outcome = await ratingsMissedBy(receiver, sender, ratingsFor(seeds))
+
+    expect(outcome).toEqual({ ratings: NOT_RECEIVED })
+  })
+
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-052 · %s from a socket that joined no hackathon gets an error message', async (_event, user, send) => {
     const { seeds } = await aRatingsHackathon()
     const socket = await connectAs(user())

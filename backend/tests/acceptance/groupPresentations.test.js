@@ -71,6 +71,11 @@ const EVENTS_NEEDING_A_HACKATHON = [
   ['get_group_presenting_state', (socket) => emit(socket, 'get_group_presenting_state')]
 ]
 
+const BROADCASTING_EVENTS_NEEDING_A_HACKATHON = [
+  ['set_presenting_group', 'new_presenting_group', (socket) => emit(socket, 'set_presenting_group', SECOND_GROUP)],
+  ['enable_ratings_submission', 'ratings_submission_enabled', (socket) => emit(socket, 'enable_ratings_submission')]
+]
+
 const emit = (socket, event, ...args) =>
   socket.timeout(ANSWER_TIMEOUT_MS).emitWithAck(event, ...args).catch(() => undefined)
 
@@ -129,6 +134,12 @@ const ratingsOpeningMissedBy = async (receivers, sender) => {
   const absences = receivers.map((receiver) => absenceOf(receiver, 'ratings_submission_enabled'))
   await emit(sender, 'enable_ratings_submission')
   return { ratingsSubmissionEnabled: await Promise.all(absences) }
+}
+
+const broadcastMissedBy = async (receivers, broadcast, sender, send) => {
+  const absences = receivers.map((receiver) => absenceOf(receiver, broadcast))
+  await send(sender)
+  return { [broadcast]: await Promise.all(absences) }
 }
 
 const errorMessageTypeOn = async (socket, send) => {
@@ -350,6 +361,17 @@ describe('UC-060 · bad presentation requests', () => {
     expect(outcome).toEqual(REFUSAL)
   })
 
+  it.each(MALFORMED_GROUP_NUMBERS)('UC-060 · a presenting group change with %s reaches nobody', async (_value, sendMalformed) => {
+    const hackathon = await aPresentationHackathon()
+    const participantSocket = await connectAs(participantInNoGroup(), { hackathon })
+    const staffMember = await connectAs(facilitator(2), { hackathon })
+    const sender = await connectAs(facilitator(1), { hackathon })
+
+    const outcome = await broadcastMissedBy([participantSocket, staffMember], 'new_presenting_group', sender, sendMalformed)
+
+    expect(outcome).toEqual({ new_presenting_group: [NOT_RECEIVED, NOT_RECEIVED] })
+  })
+
   it.each(MALFORMED_GROUP_NUMBERS)('UC-060 · IRQ-006 · after a presenting group change with %s, the presenting group is unchanged', async (_value, sendMalformed) => {
     const hackathon = await aPresentationHackathon()
     const socket = await facilitatorPresenting(hackathon, FIRST_GROUP)
@@ -406,6 +428,17 @@ describe('UC-060 · bad presentation requests', () => {
     const outcome = await errorMessageTypeOn(socket, send)
 
     expect(outcome).toEqual(REFUSAL)
+  })
+
+  it.each(BROADCASTING_EVENTS_NEEDING_A_HACKATHON)('UC-060 · %s from a socket that joined no hackathon reaches nobody', async (_event, broadcast, send) => {
+    const hackathon = await aPresentationHackathon()
+    const participantSocket = await connectAs(participantInNoGroup(), { hackathon })
+    const staffMember = await connectAs(facilitator(2), { hackathon })
+    const sender = await connectAs(facilitator(1))
+
+    const outcome = await broadcastMissedBy([participantSocket, staffMember], broadcast, sender, send)
+
+    expect(outcome).toEqual({ [broadcast]: [NOT_RECEIVED, NOT_RECEIVED] })
   })
 
   it.each(EVENTS_NEEDING_A_HACKATHON)('UC-060 · %s from a socket that joined no hackathon does not crash the server', async (_event, send) => {

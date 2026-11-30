@@ -283,6 +283,17 @@ describe('UC-047 · bad join requests', () => {
     expect(await serverCrashes()).toEqual([])
   })
 
+  it.each(MALFORMED_JOINS)('UC-047 · a socket that sends a join with %s receives no participant updates', async (_value, sendMalformedJoin) => {
+    const user = participant(13)
+    const hackathon = await aClosedHackathon({ participants: [user] })
+    const socket = await connectAs(user)
+
+    await sendMalformedJoin(socket)
+    const outcome = await missesUpdate(socket, hackathon, PARTICIPANT_UPDATES)
+
+    expect(outcome).toEqual(NOT_RECEIVED)
+  })
+
   it('UC-047 · after a malformed join, the same socket joins the hackathon and receives its participant updates', async () => {
     const user = participant(14)
     const hackathon = await aClosedHackathon({ participants: [user] })

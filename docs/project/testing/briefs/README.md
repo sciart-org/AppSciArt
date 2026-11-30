@@ -27,6 +27,8 @@ case-specific note. Link, don't quote: the agent reads the clarification files.
 
 ## Vocabulary
 The SRS-term → API-value mappings that apply (`docs/project/clarifications/general.md`).
+Socket use cases: only the events and payloads of this use case. The conventions (answers, refusals, rooms) are in
+`backend/tests/HELPERS.md` "Sockets"; write bad-request cases as "is refused safely".
 
 ## Test cases
 - **B1** One expected behaviour, with the actor and the expected result.
