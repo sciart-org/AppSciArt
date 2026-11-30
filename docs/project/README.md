@@ -11,8 +11,9 @@ Security work is tracked privately and only described here in generic terms unti
   in production
 - **Done:** Hackathon MVP on pre-production (D-048–D-051); CI with a test baseline and branch protection (D-055)
 - **Now:** the security fixes for the flow
-- **Next:** the checklist (#275) and the first deploy, with staff accounts made by hand (D-079); the journey test
-  (#218) and the seeder (#279) after it (D-078)
+- **Next:** the checklist (#275) and the first deploy, with staff accounts made by hand (D-079); right after it,
+  the legal documents and the first testers' guide (3.16, 3.15); then the journey test (#218) and the seeder (#279)
+  (D-078)
 - **Paused:** Phase 1a after UC-006 / UC-007; next there: FRQ-001 authentication
 
 ## Phases

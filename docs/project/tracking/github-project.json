@@ -2231,6 +2231,44 @@
       "synced": "444264de9bdba16c"
     },
     {
+      "key": "3.15",
+      "project": "public",
+      "parent": "P3",
+      "title": "Guide and email for the first production testers",
+      "body": "Right after the first production deploy. Check in production that every feature the guide describes works and can be used there; then write the guide for the users testing the app for the first time, and an email that sends it. Testers' roles, language and the accounts used for the checks are set when the task starts. Step 3.15.",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Todo",
+      "ref": "3.15",
+      "commits": "dc3a878",
+      "labels": [
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "issueNumber": 326,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhNJTsw",
+      "synced": "2cf82ad079dd7ae9"
+    },
+    {
+      "key": "3.16",
+      "project": "public",
+      "parent": "P3",
+      "title": "Legal documents in the app",
+      "body": "The legal documents the app needs, in place before the first testers' email (3.15) is sent. Which documents, and how they are shown, are decided when the task starts, together with the product owner's answer on real participants' personal data. Step 3.16.",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Todo",
+      "ref": "3.16",
+      "commits": "dc3a878",
+      "labels": [
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "issueNumber": 327,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhNJUBA",
+      "synced": "9b76b879059a6cd1"
+    },
+    {
       "key": "4.7",
       "project": "public",
       "parent": "P4",
