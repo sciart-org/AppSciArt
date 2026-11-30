@@ -52,5 +52,9 @@ How a test file is written (style, shapes, failure messages, coverage map) lives
 - Data links: fruit → flower → seed → editions. A flower's or fruit's hackathon is only known through
   `participations` rows (member + hackathon + teamId + fruitId).
 - The "why" of the tooling goes in `HELPERS.md` "How it works", not in code comments.
+- Plumbing lives only in `backend/tests/support/` (`HELPERS.md` "Where helpers live": protocol or timing knowledge
+  that must be the same everywhere). When the writer agent reports a missing helper, or two test files hold the same
+  plumbing, add it to `support/` with an infra test and a `HELPERS.md` entry, then make the files import it.
+  Expectations, actors and one-line helpers stay in the files even when repeated.
 - `backend/tests/infra/` tests only our own tooling (helpers, fixtures, fakes, reset): no SRS requirement and no
   third-party behaviour.

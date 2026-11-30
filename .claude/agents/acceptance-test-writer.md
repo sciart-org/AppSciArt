@@ -58,11 +58,20 @@ Write one file: the path the brief names, under `backend/tests/acceptance/`.
 - Never rely on order unless the brief requires one. Compare ids with containment, exclusion, or sorted lists.
 
 ### Assertions
-- Response shapes are checked exactly. Use allowed-field constants and a `fieldsOutsideAllowed` helper, like
-  `editionsList.test.js`, plus separate checks that the required fields are present.
+- Response shapes are checked exactly. Use allowed-field constants and `fieldsOutsideAllowed` from the support
+  helpers, plus separate checks that the required fields are present.
+- A socket event that must be refused: `expect(await emit(socket, event, …)).toBeRefused()`.
 - Failures show the difference: a red test's message names what is wrong and shows expected vs received. Compare a
   list of missing or extra fields with `[]`, or `{ [field]: body[field] }` with the expected object. Never assert in
   a way that fails with a bare `expected null not to be null` or `expected false to be true`.
+
+### Helpers
+- Plumbing comes only from `HELPERS.md` (`emit`, `toBeRefused`, `socketAs`, `arrivalOf`, `absenceOf`, `fieldsOutsideAllowed`, …).
+  Never define your own version in the file, not even a wrapper that only changes a message or a timeout.
+- If the file needs plumbing `HELPERS.md` doesn't offer, report it under a "Missing helpers" heading instead of
+  writing it. The main session adds it to the support code.
+- Expectations and actors from the brief, one-line helpers like `idsOf`, and domain helpers (fixture combinations,
+  senders built on `emit`) stay in the file, even when another file has the same one.
 
 ### Style
 - Named actors (`const notAssisting = () => participant(4)`), not bare numbers.
@@ -91,3 +100,4 @@ You may pipe their output through `tail`, `head` or `grep`. Don't commit, and do
 2. Each failing test: expected vs received, quoted from the run.
 3. Cases left out, and the fixture each one needs.
 4. Doubts: what the brief and SRS didn't settle, and what you chose.
+5. Missing helpers: plumbing you needed that `HELPERS.md` doesn't offer.

@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll } from 'vitest'
+import { afterAll, afterEach, beforeAll, expect } from 'vitest'
 import { loadLocalTestingEnvironment } from './env.js'
 import { closeDb } from './db.js'
 import { startApp, stopApp, closeSockets } from './api.js'
@@ -9,7 +9,9 @@ import { settle, trackAppQueries } from './appWork.js'
 import { failIfServerCrashedUnnoticed, forgetServerCrashes, recordServerCrashes } from './crashes.js'
 import { restoreEmailDelivery } from './fakes/emailDelivery.js'
 import { restoreDriveAccess } from './fakes/driveStore.js'
+import { socketMatchers } from './matchers.js'
 
+expect.extend(socketMatchers)
 redirectThirdPartyServicesToFakes()
 recordServerCrashes()
 loadLocalTestingEnvironment()
