@@ -191,15 +191,11 @@ brief:
 - Participant rejected.
 
 ### 4.7 Ongoing hackathon — groups
-**UC-047 Enter ongoing hackathon** (+ BRU-048, IRQ-006)
+**UC-047 Enter ongoing hackathon** (+ BRU-048, IRQ-006): joining the real-time rooms briefed, `briefs/UC-047.md`.
+Still to brief:
 - Assistance is marked by the facilitator, not by the participant (`general.md`); see UC-057.
-- Enrolled participant marked as assisting can open the ongoing hackathon and gets the current phase's section.
+- An enrolled participant opens the ongoing hackathon page and gets the current phase's section.
 - A participant cannot mark their own (or anyone's) assistance.
-- Not-enrolled user cannot enter (BRU-048).
-- Hackathon not ongoing → cannot enter.
-- Admins, facilitators and the hackathon's evaluators can enter (BRU-048).
-- Not briefed yet: a socket that joins a second hackathon leaves the first one's rooms (needs a decision: one
-  hackathon per socket).
 
 **UC-057 Assistance control**
 - Facilitator lists assisting participants; adds and removes one manually → reflected.
@@ -214,11 +210,10 @@ brief:
   (consequence of UC-058 + BRU-032).
 - Participant / evaluator cannot create groups (BRU-025, RBAC).
 
-**UC-048 Develop conceptual map** (+ FRQ-017, BRU-040, IRQ-009)
-- Two members of the same group connected by socket: a change from one reaches the other.
-- The map content is stored: after everyone disconnects, reading the map returns the last content (IRQ-009).
+**UC-048 Develop conceptual map** (+ FRQ-017, BRU-040, IRQ-009): live editing briefed, `briefs/UC-048.md`. Still
+to brief:
 - After delivery, edits from members are not applied (BRU-040).
-- Not briefed yet: staff and evaluators watching a group get its map when they ask for it (`get_initial_state`).
+- Staff and evaluators watching a group get its map when they ask for it (`get_initial_state`).
 
 **UC-049 Submit conceptual map** (+ BRU-024)
 - Group voice delivers → map delivery status is "delivered".
@@ -230,20 +225,14 @@ brief:
 - Facilitator reopens a delivered map → members can edit it again and it must be delivered again; reopening a map
   that is not delivered is rejected; participants cannot reopen (`general.md`: a requirement, user decision).
 
-**UC-060 Manage group presentations / UC-051 Present map** (+ BRU-025, IRQ-006)
-- Facilitator sets the presenting group → all participants in the hackathon room receive it.
+**UC-060 Manage group presentations / UC-051 Present map** (+ BRU-025, IRQ-006): setting the presenting group
+briefed, `briefs/UC-060.md`. Still to brief:
 - The group voice's group receives "your turn" (UC-051).
-- The current presenting group is stored: a client that connects later gets it (IRQ-006).
 
-**UC-050 Rate seed / UC-052 Submit ratings** (+ BRU-023, BRU-042, IRQ-007)
+**UC-050 Rate seed / UC-052 Submit ratings** (+ BRU-023, BRU-042, IRQ-007): submitting and reading ratings
+briefed, `briefs/UC-052.md`. Still to brief:
 - Participant rates a presented seed 1–5; values outside 1–5 are rejected.
-- Participant can rate their own group's seed (BRU-023).
-- Submitting before rating all presented seeds is rejected.
-- After submitting, changing a rating is rejected (BRU-042).
 - Ratings are stored: still available after a server restart (IRQ-007). (#229)
-- Facilitator receives the submitted ratings (input for team creation).
-- Not briefed yet: the submitted ratings name exactly the seeds of the hackathon's groups; a foreign or repeated
-  seed is rejected.
 
 ### 4.8 Ongoing hackathon — teams, flowers, rubrics
 **UC-061 Create co-creation teams** (+ BRU-032, BRU-041, IRQ-010)
@@ -267,11 +256,10 @@ brief:
 - Facilitator reopens a delivered flower → editable again, must be delivered again; reopening an open flower is
   rejected; participants cannot reopen (`general.md`).
 
-**UC-063 Manage team presentations / UC-055 View presenting flower / UC-056 Present flower** (+ BRU-025)
-- Facilitator sets the presenting team → enrolled participants and evaluators receive it (D-075), with a summary of the
-  flower and its original seed (UC-055).
+**UC-063 Manage team presentations / UC-055 View presenting flower / UC-056 Present flower** (+ BRU-025): setting
+the presenting team briefed, `briefs/UC-063.md`. Still to brief:
+- The presenting team comes with a summary of the flower and its original seed (UC-055).
 - The team speaker's team receives "your turn" (UC-056).
-- The current presenting team is stored (IRQ-006).
 
 **UC-064 Fill out rubric** (+ FRQ-025, IRQ-011)
 - When flowers are delivered / presented, one empty rubric exists per evaluator × flower (Drive fake).
