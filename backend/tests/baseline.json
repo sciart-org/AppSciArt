@@ -705,6 +705,8 @@
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · refused requests when the Drive access has expired in production > PROD-CONFIG · a designer creating an edition while the Drive access has expired is answered with a 503",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · refused requests when the Drive access has expired in production > PROD-CONFIG · a designer creating an edition while the Drive access has expired is logged as an entry naming the error",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · refused requests when the Drive access has expired in production > PROD-CONFIG · the log entry of an edition created while the Drive access has expired has no stack trace",
+  "tests/acceptance/productionConfig.test.js > PROD-CONFIG · the production log of a quick registration > PROD-CONFIG · the production log of a quick registration has no database query lines",
+  "tests/acceptance/productionConfig.test.js > PROD-CONFIG · the production log of a quick registration > PROD-CONFIG · the production log of a quick registration has no line with the registered address",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · unexpected errors in production > PROD-CONFIG · a hackathon that does not exist is answered with a 404",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · unexpected errors in production > PROD-CONFIG · a hackathon that does not exist is not turned into the generic error",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · unexpected errors in production > PROD-CONFIG · an unexpected error body has only the generic error and its error ID",
