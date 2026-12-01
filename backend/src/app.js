@@ -4,6 +4,7 @@ import express, { json } from 'express'
 import { corsMiddleware } from './middlewares/cors.js'
 import { initialize } from '@oas-tools/core'
 import { accessTokenVerifierFromEnv } from './middlewares/accessTokens.js'
+import { identifyCaller } from './middlewares/callerSession.js'
 import { customErrorHandler } from './middlewares/customErrorHandler.js'
 import { initializeWebSockets } from './sockets/index.js'
 import { expectedErrorBody, internalErrorBody, isInternalError, isProduction } from './middlewares/errorBodies.js'
@@ -22,6 +23,7 @@ export const createApp = async () => {
   app.disable('x-powered-by')
   app.use(json({ limit: '50mb' }))
   app.use(corsMiddleware())
+  app.use(identifyCaller(verifyAccessToken))
   app.use(customErrorHandler)
 
   const io = initializeWebSockets(server, verifyAccessToken)
