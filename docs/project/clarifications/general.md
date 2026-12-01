@@ -20,6 +20,15 @@ Decisions: D-014, D-016, D-036.
 
 Decisions: D-014.
 
+## Sessions
+- Only a request with no session is a guest.
+- A session that isn't valid gets `401` on every operation, public ones too:
+  - expired, signed with a key the project doesn't use, unsigned, not a token, with no expiry, or naming an
+    algorithm the project doesn't sign with
+  - a valid session of an account with no user profile (a deleted user, or one who never completed registration)
+
+User, 2026-11-30.
+
 ## Edition states
 | SRS term | API value |
 |---|---|

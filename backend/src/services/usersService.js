@@ -1,4 +1,3 @@
-import { jwtDecode } from 'jwt-decode'
 import { getUserFromJwt } from '../auth/signin.js'
 import { errorThrower } from './errorThrower.js'
 import { getJwt } from './authService.js'
@@ -38,16 +37,13 @@ export async function getUserProfileByEmail (email) {
   return userProfile
 }
 
-export async function getCurrentUserProfileFromJwt (jwt) {
-  const userEmail = jwtDecode(jwt).email
-  const user = await getUserProfileByEmail(userEmail)
-  return user
+export async function getMinimalUserProfileByAuthId (authId) {
+  return await UsersRepository.getMinimalUserProfileByAuthId(authId)
 }
 
 export async function getCurrentUserProfile (req) {
-  const jwt = getJwt(req)
-  if (!jwt) return null
-  return await getCurrentUserProfileFromJwt(jwt)
+  if (!req.userProfileId) return null
+  return await UsersRepository.getUserProfileById(req.userProfileId)
 }
 
 export async function getCurrentUser (req) {
