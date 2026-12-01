@@ -19,8 +19,8 @@ that reproduces it. First deploy as soon as possible (D-078).
 
 Before the deploy:
 - [ ] Security fixes for this flow (tracked privately)
-- [ ] #296: facilitator screens miss live updates after a reconnect (found in the pre-production test, 2026-11-13)
-- [ ] A privacy fix for the production logs (tracked privately), if its quick form holds; otherwise after
+- [x] #296: facilitator screens miss live updates after a reconnect (found in the pre-production test, 2026-11-13)
+- [x] A privacy fix for the production logs (tracked privately), quick form; the rest after the deploy
 - [ ] Walkthrough checklist #275 on pre-production (the gate): run with browser automation, the user plays the
   actors needed at the same time
 - [ ] Staff accounts created by hand in production (D-079), production env check (no sample account), then

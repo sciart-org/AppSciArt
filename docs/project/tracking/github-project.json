@@ -2487,9 +2487,9 @@
       "body": "When a group delivers its conceptual map, the facilitator's group follow-up screen sometimes doesn't mark it as delivered until the page is reloaded. Intermittent; seen in Safari. Found in the pre-production hackathon test (2026-11-13).",
       "phase": "2",
       "kind": "Bug",
-      "status": "Todo",
+      "status": "Done",
       "ref": "W17",
-      "commits": "",
+      "commits": "48d390f",
       "labels": [
         "bug",
         "hackathon-prod"
@@ -2497,7 +2497,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 296,
       "itemId": "PVTI_lADODEgGw84BoNdFzhIwyGs",
-      "synced": "e25dd8825c7bd9c9"
+      "synced": "f339fc128745f793"
     },
     {
       "key": "W18",
