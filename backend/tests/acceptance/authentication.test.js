@@ -3,6 +3,7 @@ import {
   asGuest,
   withToken,
   participant,
+  facilitator,
   tokenOf,
   legacyTokenOf,
   forgedTokens,
@@ -40,6 +41,13 @@ const INVALID_TOKENS = [
   ['a token with no expiry', (user) => forgedTokens.noExpiry(user)],
   ['a token naming an unknown algorithm', (user) => forgedTokens.unknownAlgorithm(user)]
 ]
+
+const INVALID_TOKENS_ON_PUBLIC_OPERATION = [
+  ...INVALID_TOKENS,
+  ['a token signed with an unpublished key', (user) => forgedTokens.unknownKey(user)]
+]
+
+const staffMember = () => facilitator(1)
 
 describe('FRQ-001 · a session from a real login', () => {
   it('FRQ-001 · a real login session gets its own profile', async () => {
@@ -132,6 +140,46 @@ describe('FRQ-001 · a valid session of an account with no user profile', () => 
     const outcome = await connectionOutcome(participant(5), token)
 
     expect(outcome).toMatch(REFUSED_CONNECTION)
+  })
+
+  it('FRQ-001 · a session of an account without a user profile is rejected with 401 on its own profile', async () => {
+    const token = await tokenOfUserWithoutProfile()
+
+    const res = await withToken(token).get('/me')
+
+    expect({ status: res.status }).toEqual({ status: 401 })
+  })
+
+  it('FRQ-001 · a session of an account without a user profile is rejected with 401 on the public list of editions', async () => {
+    const token = await tokenOfUserWithoutProfile()
+
+    const res = await withToken(token).get('/editions')
+
+    expect({ status: res.status }).toEqual({ status: 401 })
+  })
+})
+
+describe('FRQ-001 · sessions on a public operation', () => {
+  it.each(INVALID_TOKENS_ON_PUBLIC_OPERATION)('FRQ-001 · %s of a staff member is rejected with 401 on the public list of editions', async (_, tokenFor) => {
+    const token = await tokenFor(staffMember())
+
+    const res = await withToken(token).get('/editions')
+
+    expect({ status: res.status }).toEqual({ status: 401 })
+  })
+
+  it('FRQ-001 · a request with no token gets the public list of editions', async () => {
+    const res = await asGuest().get('/editions')
+
+    expect({ status: res.status }).toEqual({ status: 200 })
+  })
+
+  it('FRQ-001 · a staff member\'s real login session gets the public list of editions', async () => {
+    const token = await tokenOf(staffMember())
+
+    const res = await withToken(token).get('/editions')
+
+    expect({ status: res.status }).toEqual({ status: 200 })
   })
 })
 
