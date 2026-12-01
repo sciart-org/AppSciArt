@@ -191,6 +191,18 @@ const loggedRefusalOf = async (app, logStart, refusalPattern) => {
 
 const linesContaining = (output, text) => output.split('\n').filter((line) => line.includes(text))
 
+const queryLinesOf = (output) => output.split('\n').filter((line) => SQL_QUERY_LOG.test(line))
+
+const logOfQuickRegistration = async (app, email) => {
+  const logStart = app.output().length
+  await quickRegister(app, email)
+  const laterRefusalStart = app.output().length
+  await app.asGuest().get(PROTECTED_PATH)
+  await expect.poll(() => entryNamingSummary(app.output().slice(laterRefusalStart), MISSING_TOKEN_ERROR))
+    .toEqual({ entryNaming: MISSING_TOKEN_ERROR.source, found: true })
+  return app.output().slice(logStart)
+}
+
 describe('PROD-CONFIG · browser origins in production', () => {
   let app
 
@@ -702,6 +714,34 @@ describe('PROD-CONFIG · a change whose commit fails in production', () => {
       .toEqual({ errorId, detailsNameCommit: true })
     expect({ headersSentErrors: headersSentLinesOf(app.output().slice(logStart)) })
       .toEqual({ headersSentErrors: [] })
+  })
+})
+
+describe('PROD-CONFIG · the production log of a quick registration', () => {
+  let app
+
+  beforeAll(async () => {
+    app = await productionApp({ frontendUrl: FRONTEND_URL })
+  })
+
+  afterAll(async () => {
+    await app?.stop()
+  })
+
+  it('PROD-CONFIG · the production log of a quick registration has no database query lines', async () => {
+    const email = freshAddress()
+
+    const log = await logOfQuickRegistration(app, email)
+
+    expect({ queryLines: queryLinesOf(log) }).toEqual({ queryLines: [] })
+  })
+
+  it('PROD-CONFIG · the production log of a quick registration has no line with the registered address', async () => {
+    const email = freshAddress()
+
+    const log = await logOfQuickRegistration(app, email)
+
+    expect({ linesWithTheAddress: linesContaining(log, email) }).toEqual({ linesWithTheAddress: [] })
   })
 })
 

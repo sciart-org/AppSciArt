@@ -18,6 +18,8 @@
   - A refused real-time connection is logged the same way: one entry naming why it was refused, with no stack trace
     and never the token (2026-11-25).
   - The API documentation (`/docs`) stays available in every environment.
+  - The production log holds no database queries, so the values they carry (such as email addresses) stay out of
+    it (2026-12-01).
   - Each configured origin is reduced to its origin (scheme, host, port) the way a browser builds the `Origin`
     header; a value that is not an `http`/`https` URL stops the server at startup, naming the variable (#313,
     2026-11-23). Sockets use the same frontend origin.
@@ -109,6 +111,10 @@ A commit that fails
 - **B24** The `errorId` of B22 appears in the server log next to the failed commit's details, which name `COMMIT`.
 - **B25** Once B24's entry is in the log, the log has no `ERR_HTTP_HEADERS_SENT` (no second error about a response
   already sent).
+- **B30** After a quick registration with a fresh address (the request of B22, with no failed commit) on the
+  production instance, the server log (from just before the request) has no line that is a database query
+  (`Executing (`).
+- **B31** After that same kind of registration, the server log has no line containing the registered address.
 
 Startup and documentation
 - **B10** Production without `FRONTEND_URL` → the server does not start, and the server's own output names
@@ -126,3 +132,6 @@ Startup and documentation
   entry as in B15, never for a fixed time.
 - B26–B29 share one production instance in their own `describe`.
 - B21 needs its own production instance (its own `describe`), started with `driveAccess: 'revoked'`.
+- B30–B31 share one production instance in their own `describe`; each test uses its own address. Checking that
+  something is absent needs a later entry to wait for: after the registration, send `GET /me` with no token and
+  wait for its refusal entry (as in B15), then check the log written since just before the registration.

@@ -100,5 +100,7 @@
     "PROD-CONFIG · a real-time connection of an account without a user profile is logged as an entry naming the reason no user profile",
     "PROD-CONFIG · the log entry of a real-time connection of an account without a user profile has no stack trace"
   ],
-  "B29": ["PROD-CONFIG · the server log of a real-time connection refused for an invalid token has no copy of the token"]
+  "B29": ["PROD-CONFIG · the server log of a real-time connection refused for an invalid token has no copy of the token"],
+  "B30": ["PROD-CONFIG · the production log of a quick registration has no database query lines"],
+  "B31": ["PROD-CONFIG · the production log of a quick registration has no line with the registered address"]
 }
