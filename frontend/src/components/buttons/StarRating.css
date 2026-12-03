@@ -33,3 +33,7 @@
     height: 3rem;
     width: 3rem;
 }
+
+.rating-container > * {
+    position: relative;
+}

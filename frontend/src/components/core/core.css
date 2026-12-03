@@ -10,6 +10,7 @@
 
 #footer {
   width: 100vw;
+  box-sizing: border-box;
   margin-top: 5vh;
   height: 20rem;
   display: flex;

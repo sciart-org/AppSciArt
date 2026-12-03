@@ -6,6 +6,9 @@ import { isManagementRole, joinedHackathonIdOf, managementRoomOf, participantsRo
 import { userProfileIdOf } from './socketSession.js'
 
 const FIRST_GROUP_NUMBER = 1
+const LOWEST_RATING = 0.5
+const HIGHEST_RATING = 5
+const RATING_STEPS_PER_STAR = 2
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 const groupPresentations = new Map()
@@ -40,6 +43,9 @@ const checkIsGroupOf = (groups, groupNumber) => {
   errorThrower(!groups.some((group) => group.number === groupNumber), 'Group not found in this hackathon', 404)
 }
 
+const isRatingOnScale = (rating) =>
+  Number.isInteger(rating * RATING_STEPS_PER_STAR) && rating >= LOWEST_RATING && rating <= HIGHEST_RATING
+
 const isRating = (value) =>
   value !== null && typeof value === 'object' &&
   typeof value.seedId === 'string' && UUID_PATTERN.test(value.seedId) &&
@@ -47,6 +53,13 @@ const isRating = (value) =>
 
 const checkIsRatingList = (value) =>
   errorThrower(!Array.isArray(value) || !value.every(isRating), 'The ratings must be a list of seed ids with a number', 400)
+
+const checkRatingsAreOnScale = (submittedRatings) =>
+  errorThrower(
+    !submittedRatings.every((submitted) => isRatingOnScale(submitted.rating)),
+    `Each rating must be from ${LOWEST_RATING} to ${HIGHEST_RATING} stars, in half stars`,
+    400
+  )
 
 const ratesEachSeedOnce = (submittedRatings, groups) => {
   const ratedSeedIds = new Set(submittedRatings.map((rating) => rating.seedId))
@@ -124,6 +137,7 @@ const submitRatings = async (socket, submittedRatings) => {
   const userProfileId = userProfileIdOf(socket)
   errorThrower(!!groupPresentation.participantRatings[userProfileId], 'Your ratings were already submitted', 409)
   checkIsRatingList(submittedRatings)
+  checkRatingsAreOnScale(submittedRatings)
   checkRatesEveryGroupSeed(submittedRatings, await getHackathonExploringGroups(hackathonId))
   groupPresentation.participantRatings[userProfileId] = submittedRatings
   socket.to(managementRoomOf(hackathonId)).emit('ratings', groupPresentation.participantRatings)
