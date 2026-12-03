@@ -1,13 +1,10 @@
 import { RiStarSLine, RiStarSFill, RiStarHalfSFill } from "react-icons/ri";
 import "./StarRating.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-const StarWrapper = ({
-  children,
-  starRating,
-  setSelectedRating,
-  modifiable,
-}) => {
+const HALF_STAR = 0.5;
+
+const StarWrapper = ({ children, starRating, selectRating, modifiable }) => {
   return (
     <div>
       <div className="star-container">
@@ -16,7 +13,7 @@ const StarWrapper = ({
           style={modifiable ? {} : { cursor: "default" }}
           onClick={() => {
             if (!modifiable) return;
-            setSelectedRating(starRating - 0.5);
+            selectRating(starRating - HALF_STAR);
           }}
         />
         <div
@@ -24,7 +21,7 @@ const StarWrapper = ({
           style={modifiable ? {} : { cursor: "default" }}
           onClick={() => {
             if (!modifiable) return;
-            setSelectedRating(starRating);
+            selectRating(starRating);
           }}
         />
         {children}
@@ -35,16 +32,21 @@ const StarWrapper = ({
 
 export default function StarRating({
   onChange = () => {},
-  initialRating = 0.5,
+  initialRating = null,
   style,
   modifiable = true,
 }) {
   const [selectedRating, setSelectedRating] = useState(initialRating);
 
-  useEffect(() => {
-    if (!onChange) return;
-    onChange(selectedRating);
-  }, [selectedRating]);
+  const selectRating = (rating) => {
+    setSelectedRating(rating);
+    onChange(rating);
+  };
+
+  const isFull = (starRating) =>
+    selectedRating !== null && selectedRating >= starRating;
+  const isHalf = (starRating) =>
+    selectedRating !== null && selectedRating === starRating - HALF_STAR;
 
   return (
     <div className="rating-container" style={style}>
@@ -52,12 +54,12 @@ export default function StarRating({
         return (
           <StarWrapper
             starRating={s}
-            setSelectedRating={setSelectedRating}
+            selectRating={selectRating}
             modifiable={modifiable}
           >
-            {selectedRating >= s ? (
+            {isFull(s) ? (
               <RiStarSFill className="star" />
-            ) : selectedRating >= s - 0.5 ? (
+            ) : isHalf(s) ? (
               <RiStarHalfSFill className="star" />
             ) : (
               <RiStarSLine className="star" />

@@ -54,7 +54,7 @@ export default function ActiveHackathon() {
       fetchParticipation();
     });
     socket.on("error_message", (error) => {
-      showErrorMessage(error);
+      showErrorMessage(error, () => {});
     });
   }, [socket]);
 

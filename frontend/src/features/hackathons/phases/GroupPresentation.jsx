@@ -13,6 +13,9 @@ import Modal from "../../../components/Modal";
 import { useContext } from "react";
 import { HackathonContext } from "../components/HackathonContext";
 import RatingCard from "./components/RatingCard";
+import { showErrorMessage } from "../../../components/messages/Message";
+
+const UNRATED_SEEDS_MESSAGE = "Rate every seed before submitting your ratings.";
 
 export default function GroupPresentation() {
   const { hackathon, socket } = useContext(HackathonContext);
@@ -98,14 +101,29 @@ export default function GroupPresentation() {
     return <Loading />;
   }
 
+  const isEverySeedRated = ratingItems.every(
+    (item) => item.rating !== undefined,
+  );
+
+  const openSubmissionIfEverySeedRated = () => {
+    if (!isEverySeedRated) {
+      showErrorMessage(UNRATED_SEEDS_MESSAGE, () => {});
+      return;
+    }
+    setOpenSubmissionModal(true);
+  };
+
+  const askForPresentingState = () => {
+    socket.emit("get_group_presenting_state");
+  };
+
   const submitRatings = () => {
+    setOpenSubmissionModal(false);
     socket.emit(
       "submit_ratings",
-      ratingItems.map((ri) => {
-        return { seedId: ri.id, rating: ri.rating || 0.5 };
-      }),
+      ratingItems.map((item) => ({ seedId: item.id, rating: item.rating })),
+      askForPresentingState,
     );
-    setRatingsSubmitted(true);
   };
 
   const SubmissionModal = () => {
@@ -176,7 +194,7 @@ export default function GroupPresentation() {
         </div>
         {canSubmitRatings && (
           <div>
-            <AsterButton onClick={() => setOpenSubmissionModal(true)}>
+            <AsterButton onClick={openSubmissionIfEverySeedRated}>
               Submit my ratings
             </AsterButton>
           </div>
