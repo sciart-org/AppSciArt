@@ -22,6 +22,9 @@ Request: $ARGUMENTS
 - Make one commit per purpose (a feature, a fix, a refactor, a tooling change). Each commit should leave the
   repo consistent. For example, an API spec change goes together with its controller change, and a
   migration goes together with its model change.
+- Tests go first: a change with new tests is two commits, `test:` (the tests, plus the decision and
+  clarification docs they rest on) and then the change (`feat:` / `fix:`) with the `tests/baseline.json` passes it
+  makes (user, 2026-12-03).
 - If there are changes the user did not mention and that are unrelated, ask whether to include them.
 - A decision made in this change goes in the same commit as the change (D-068). If the diff or the chat holds a
   decision with no row yet, record it with the `decision` skill before drafting the commits.

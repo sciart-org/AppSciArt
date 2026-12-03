@@ -1,0 +1,41 @@
+.hackathon-view-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem auto 0;
+}
+
+.hackathon-view-switch-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aster-darker-gray);
+}
+
+.hackathon-view-switch-options {
+  display: inline-flex;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hackathon-view-switch-option {
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 0;
+  background-color: var(--aster-gray);
+  color: black;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.hackathon-view-switch-option:hover,
+.hackathon-view-switch-option[aria-pressed="true"] {
+  border-color: transparent;
+  background-color: var(--aster-dark-gray);
+}
+
+.hackathon-view-switch-option[aria-pressed="true"] {
+  cursor: default;
+}

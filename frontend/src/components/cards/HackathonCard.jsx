@@ -70,11 +70,10 @@ export default function HackathonCard({ hackathon, hideButton, ...props }) {
             <text>{hackathon?.shortDescription}</text>
           </div>
         </div>
-        {isStaff ? (
+        {isStaff && (
           <AdminEditButton entityName="hackathons" entity={hackathon} />
-        ) : (
-          <JoinButton />
         )}
+        <JoinButton />
       </div>
     </div>
   );

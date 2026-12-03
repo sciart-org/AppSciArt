@@ -316,6 +316,20 @@ describe('UC-048 · staff follow and change the group map', () => {
     expect(outcome).toEqual({ newNodes: sortedById(nodes) })
   })
 
+  it('BRU-001 · FRQ-003 · UC-048 · a facilitator in the group joining as participant updates the group map for the other members', async () => {
+    const staffMember = facilitator(6)
+    const member = participant(2)
+    const { hackathon } = await aGroupWorkHackathon({ members: [staffMember, member] })
+    const memberSocket = await socketAs(member, { hackathon })
+    const staffMemberSocket = await socketAs(staffMember)
+    await emit(staffMemberSocket, 'join_hackathon_rooms', hackathon.id, 'participant')
+    const nodes = nodesLabelled('Own group idea')
+
+    const outcome = await nodesReceivedBy(memberSocket, staffMemberSocket, nodes)
+
+    expect(outcome).toEqual({ newNodes: sortedById(nodes) })
+  })
+
   it('UC-048 · watching a group of another hackathon gets an error message', async () => {
     const { hackathon } = await aGroupWorkHackathon({ members: [participant(1), participant(2)] })
     const { group: groupElsewhere } = await aGroupWorkHackathon({ members: [participant(3)] })

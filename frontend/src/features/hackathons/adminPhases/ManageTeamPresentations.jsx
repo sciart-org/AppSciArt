@@ -15,7 +15,7 @@ export default function ManageTeamPresentations() {
     handleNextPhase,
     hackathon,
     coCreationTeams,
-    isEvaluatorOfHackathon,
+    isReadOnlyManagement,
   } = useContext(HackathonContext);
 
   const [presentingTeam, setPresentingTeam] = useState(null);
@@ -108,11 +108,11 @@ export default function ManageTeamPresentations() {
               presentingItem={presentingTeam}
               viewingItem={viewingTeam}
               onChangePresenting={() => {
-                if (isEvaluatorOfHackathon) return;
+                if (isReadOnlyManagement) return;
                 setChangingTeam(team);
               }}
               onView={() => setViewingTeam(team.number)}
-              canChangePresenting={!isEvaluatorOfHackathon}
+              canChangePresenting={!isReadOnlyManagement}
             />
           ))}
         </div>
@@ -139,12 +139,12 @@ export default function ManageTeamPresentations() {
           />
         )}
       </div>
-      {!isEvaluatorOfHackathon && (
+      {!isReadOnlyManagement && (
         <div>
           <p>Have all teams presented?</p>
           <AsterButton
             onClick={() => {
-              if (isEvaluatorOfHackathon) return;
+              if (isReadOnlyManagement) return;
               setOpenPhaseChangeModal(true);
             }}
           >

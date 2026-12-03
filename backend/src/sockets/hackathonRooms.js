@@ -24,11 +24,35 @@ const checkIsOngoing = async (hackathonId) => {
   errorThrower(hackathon.state !== ONGOING_STATE, 'The hackathon is not ongoing', 409)
 }
 
-const roleInHackathon = async (userId, hackathonId) => {
-  if (await checkHasRole(userId, ROLES.STAFF)) return ROLES.STAFF
-  if (await checkHasRole(userId, ROLES.EVALUATOR, { hackathonId })) return ROLES.EVALUATOR
-  if (await checkHasRole(userId, ROLES.PARTICIPANT, { hackathonId })) return ROLES.PARTICIPANT
+const ACTING_ROLES = [ROLES.STAFF, ROLES.EVALUATOR, ROLES.PARTICIPANT]
+
+const actingRoleNamed = (actingRoleName) => ACTING_ROLES.find((role) => role.name === actingRoleName)
+
+const isNoRoleAsked = (actingRoleName) => actingRoleName === undefined || actingRoleName === null
+
+const checkIsActingRoleName = (actingRoleName) => {
+  if (isNoRoleAsked(actingRoleName)) return
+  errorThrower(!actingRoleNamed(actingRoleName), 'Unknown role', 400)
+}
+
+const holdsRoleIn = (userId, hackathonId, role) => checkHasRole(userId, role, { hackathonId })
+
+const highestRoleIn = async (userId, hackathonId) => {
+  for (const role of ACTING_ROLES) {
+    if (await holdsRoleIn(userId, hackathonId, role)) return role
+  }
   return null
+}
+
+const askedRoleIn = async (userId, hackathonId, actingRoleName) => {
+  const role = actingRoleNamed(actingRoleName)
+  if (await holdsRoleIn(userId, hackathonId, role)) return role
+  return null
+}
+
+const roleInHackathon = (userId, hackathonId, actingRoleName) => {
+  if (isNoRoleAsked(actingRoleName)) return highestRoleIn(userId, hackathonId)
+  return askedRoleIn(userId, hackathonId, actingRoleName)
 }
 
 export const isManagementRole = (role) => role === ROLES.STAFF || role === ROLES.EVALUATOR
@@ -63,11 +87,12 @@ const leaveHackathon = (socket) => {
   socket.data.hackathon = null
 }
 
-const joinHackathon = async (socket, hackathonId) => {
+const joinHackathon = async (socket, hackathonId, actingRoleName) => {
   checkIsId(hackathonId, 'hackathon')
+  checkIsActingRoleName(actingRoleName)
   await checkIsOngoing(hackathonId)
   const userId = userProfileIdOf(socket)
-  const role = await roleInHackathon(userId, hackathonId)
+  const role = await roleInHackathon(userId, hackathonId, actingRoleName)
   errorThrower(!role, 'You cannot enter this hackathon', 403)
   const groupMap = await participantGroupMapOf(userId, hackathonId, role)
   const joinedRooms = roomsToJoin(hackathonId, role, groupMap)
@@ -114,7 +139,7 @@ export const checkCanEditGroupMap = (socket) => {
 }
 
 export const onConnectHackathonRooms = (socket, onStopWatchingGroup) => {
-  onEvent(socket, 'join_hackathon_rooms', (hackathonId) => joinHackathon(socket, hackathonId))
+  onEvent(socket, 'join_hackathon_rooms', (hackathonId, actingRoleName) => joinHackathon(socket, hackathonId, actingRoleName))
   onEvent(socket, 'watch_group', (groupId) => watchGroup(socket, groupId))
   onEvent(socket, 'stop_watching_group', () => {
     stopWatchingGroup(socket)
