@@ -1,4 +1,5 @@
 import { Flower } from '../models/Flower.js'
+import { CREATION_ORDER } from '../models/modelUtils.js'
 import { getUserRole, ROLES } from '../services/Roles.js'
 
 const FLOWER_SCOPE_BY_ROLE = new Map([
@@ -36,7 +37,7 @@ export const getFlowersOfHackathon = async (hackathonId, { role, userId }) => {
   return Flower.scope(getFlowerRoleScope(role, { hackathonId, userId }), 'withAuthors', { method: ['withSeedsOfHackathon', hackathonId] }
   ).findAll({
     attributes,
-    order: [['createdAt', 'ASC']]
+    order: CREATION_ORDER
   })
 }
 

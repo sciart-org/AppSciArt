@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize'
 import { sequelize } from '../config/sequelize.js'
 import { Seed } from './Seed.js'
-import { notNull } from './modelUtils.js'
+import { CREATION_ORDER, notNull } from './modelUtils.js'
 import { ROLE_SCOPE_NAMES } from '../services/RoleScopeNames.js'
 
 export const ConceptualMap = sequelize.define(
@@ -69,6 +69,6 @@ ConceptualMap.associate = (db) => {
     include: [{
       model: Participation.scope('inHackathon')
     }],
-    order: [['createdAt', 'ASC']]
+    order: CREATION_ORDER
   })
 }
