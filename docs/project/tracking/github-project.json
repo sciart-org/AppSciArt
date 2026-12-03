@@ -2718,9 +2718,9 @@
       "body": "Team and group numbers are not stable: two screens can number the same teams differently. In the walkthrough, the facilitator and the evaluator saw one team as \"Team 1, now presenting\" while participants saw the other team's flower; a reload fixed it. The facilitator can present the wrong team, and evaluators can open the rubric of the wrong flower. Groups are numbered the same way.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
       "phase": "2",
       "kind": "Bug",
-      "status": "Todo",
+      "status": "Done",
       "ref": "W22",
-      "commits": "",
+      "commits": "ca3934c, 9b578cc, 3b9a2a3",
       "labels": [
         "bug",
         "hackathon-prod"
@@ -2728,7 +2728,7 @@
       "milestone": "v1.0.0",
       "itemId": "PVTI_lADODEgGw84BoNdFzhN43tc",
       "issueNumber": 332,
-      "synced": "283296dc945c51ac"
+      "synced": "a0b0c0019a78ab6e"
     },
     {
       "key": "4.11",

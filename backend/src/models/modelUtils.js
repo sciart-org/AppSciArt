@@ -6,3 +6,5 @@ export const notNull = (attributeName) => {
     }
   }
 }
+
+export const CREATION_ORDER = [['createdAt', 'ASC'], ['id', 'ASC']]

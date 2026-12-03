@@ -1,4 +1,5 @@
 import { ConceptualMap } from '../models/ConceptualMap.js'
+import { CREATION_ORDER } from '../models/modelUtils.js'
 
 export const getConceptualMapsOfHackathon = (hackathonId) => {
   return ConceptualMap.scope({ method: ['withSeedsOfHackathon', hackathonId] }).findAll()
@@ -39,7 +40,7 @@ export const getConceptualMapsOfHackathonWithParticipants = (hackathonId) => {
     { method: ['withSeedsOfHackathon', hackathonId] },
     'withParticipants'
   ).findAll({
-    order: [['createdAt', 'ASC']]
+    order: CREATION_ORDER
   })
 }
 

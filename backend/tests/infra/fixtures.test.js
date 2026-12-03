@@ -9,6 +9,8 @@ import {
 import { editionIdsOf, fruitChainOf, isAuthorOf, isEvaluatorOf, isScientistOf, participationOf, seedIdsOf } from './database.js'
 import { childrenOf, folderIdFromLink, PNG_MIME } from '../support/fakes/driveStore.js'
 
+const GIVEN_MOMENT = new Date('2026-06-01T10:00:00.000Z')
+
 const imagesIn = (row) =>
   childrenOf(folderIdFromLink(row.driveLink)).filter(file => file.mimeType === PNG_MIME)
 
@@ -302,6 +304,22 @@ describe('group and team fixtures', () => {
     const flower = await aTeam({ hackathon, seed, members: [speaker], mainImage: false })
 
     expect(imagesIn(flower)).toEqual([])
+  })
+
+  it('a group can be created at a given moment', async () => {
+    const { hackathon, seed } = await ongoingHackathonWith([])
+
+    const group = await aGroup({ hackathon, seed, createdAt: GIVEN_MOMENT })
+
+    expect(group.createdAt).toEqual(GIVEN_MOMENT)
+  })
+
+  it('a team can be created at a given moment', async () => {
+    const { hackathon, seed } = await ongoingHackathonWith([], 'TEAM_WORK')
+
+    const flower = await aTeam({ hackathon, seed, createdAt: GIVEN_MOMENT })
+
+    expect(flower.createdAt).toEqual(GIVEN_MOMENT)
   })
 })
 

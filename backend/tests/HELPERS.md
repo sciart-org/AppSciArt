@@ -338,6 +338,8 @@ Members must already be enrolled in the hackathon.
   - `title` and `concept`: filled in for `IN_REVIEW` and `PUBLISHED` flowers, `null` before.
   - The flower gets its own template, copied from the hackathon's master, and a main image in its Drive folder
     (`mainImage: false` for none).
+- Both take `createdAt` (default: now): the moment the group or team was created. Give two of them the same moment
+  to check an order that must not depend on creation time alone.
 - Groups and teams only use seeds assigned to their hackathon.
 
 ### Fruits

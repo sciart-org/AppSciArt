@@ -1,0 +1,19 @@
+{
+  "B1": [
+    "UC-059 · D-063 · the facilitator gets the same number for each group on every read",
+    "UC-059 · D-063 · the facilitator gets a different number for each of the two groups"
+  ],
+  "B2": [
+    "UC-059 · D-063 · after the voice of the first listed group delivers its map, each group keeps its number"
+  ],
+  "B3": [
+    "UC-059 · D-063 · a group member gets the same number for each group as the facilitator"
+  ],
+  "B4": [
+    "UC-062 · D-063 · the facilitator gets the same number for each team on every read",
+    "UC-062 · D-063 · the facilitator gets a different number for each of the two teams"
+  ],
+  "B5": [
+    "UC-062 · D-063 · after the speaker of the first listed team delivers its flower, each team keeps its number"
+  ]
+}
