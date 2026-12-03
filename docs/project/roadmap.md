@@ -21,8 +21,10 @@ Before the deploy:
 - [ ] Security fixes for this flow (tracked privately)
 - [x] #296: facilitator screens miss live updates after a reconnect (found in the pre-production test, 2026-11-13)
 - [x] A privacy fix for the production logs (tracked privately), quick form; the rest after the deploy
+- [ ] Walkthrough fixes that block the deploy: #332 (team and group numbers can differ between screens), #334
+  (ratings submitted with a seed unrated or off the 1–5 scale)
 - [ ] Walkthrough checklist #275 on pre-production (the gate): run with browser automation, the user plays the
-  actors needed at the same time
+  actors needed at the same time; first run done 2026-12-01, re-run after the fixes
 - [ ] Staff accounts created by hand in production (D-079), production env check (no sample account), then
   production deploy
   - After the deploy: open and close the issue listing the released security fixes (D-060)
@@ -38,6 +40,7 @@ After the deploy, each before its deadline (D-078):
   next-edition and hackathon block, or PLANNED → CLOSED (#225): before the next hackathon
 - [ ] #323: open conceptual maps are stored so a restart loses nothing (D-010): before the next hackathon
 - [ ] Maps and flowers store their hackathon (D-080): before two hackathons share a seed
+- [ ] Other walkthrough findings: #335, #336, #337, #340, #342 (bugs); #338, #339, #341 (to decide)
 - [ ] `.env.example` per package (#236)
 - [ ] Rest of the hardening for this milestone (tracked privately)
 - [ ] Stretch: PLANNED → CLOSED (#225)
