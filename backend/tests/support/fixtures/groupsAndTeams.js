@@ -15,13 +15,21 @@ const assignMembers = async ({ hackathon, members, unitColumn, unitId, leader, l
   }
 }
 
-export const aGroup = async ({ hackathon, seed, members = [], voice = members[0], map = null, delivered = false }) => {
+export const aGroup = async ({
+  hackathon,
+  seed,
+  members = [],
+  voice = members[0],
+  map = null,
+  delivered = false,
+  createdAt = new Date()
+}) => {
   await ensureSeedOfHackathon(seed, hackathon)
   const group = await insertTimestampedRow('public.conceptual_maps', {
     seedId: seed.id,
     map: map === null ? null : JSON.stringify(map),
     isDelivered: delivered
-  })
+  }, createdAt)
   await assignMembers({
     hackathon, members, unitColumn: 'groupId', unitId: group.id, leader: voice, leaderColumn: 'isGroupVoice'
   })
@@ -37,7 +45,8 @@ export const aTeam = async ({
   flowerState = 'IN_BLANK',
   title = DELIVERED_FLOWER_STATES.includes(flowerState) ? `Flower ${uniqueSuffix()}` : null,
   concept = DELIVERED_FLOWER_STATES.includes(flowerState) ? 'A flower concept inspired by its seed' : null,
-  mainImage = true
+  mainImage = true,
+  createdAt = new Date()
 }) => {
   ensureHackathonHasTeams(hackathon)
   await ensureSeedOfHackathon(seed, hackathon)
@@ -47,7 +56,7 @@ export const aTeam = async ({
     title,
     concept,
     driveLink: await createFlowerFolders({ hackathonDriveLink: hackathon.driveLink, teamNumber: number, seedTitle: seed.title, mainImage })
-  })
+  }, createdAt)
   await assignMembers({
     hackathon, members, unitColumn: 'teamId', unitId: flower.id, leader: speaker, leaderColumn: 'isTeamSpeaker'
   })

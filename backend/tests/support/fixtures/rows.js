@@ -20,9 +20,8 @@ export const insertRow = async (table, values) => {
   return row
 }
 
-export const insertTimestampedRow = (table, values) => {
-  const now = new Date()
-  return insertRow(table, { id: randomUUID(), ...values, createdAt: now, updatedAt: now })
+export const insertTimestampedRow = (table, values, createdAt = new Date()) => {
+  return insertRow(table, { id: randomUUID(), ...values, createdAt, updatedAt: createdAt })
 }
 
 export const linkRows = (table, values) => {
