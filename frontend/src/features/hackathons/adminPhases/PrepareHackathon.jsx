@@ -19,7 +19,7 @@ export default function PrepareHackathon() {
     setHackathon,
     handleNextPhase,
     updateParticipant,
-    isEvaluatorOfHackathon,
+    isReadOnlyManagement,
   } = useContext(HackathonContext);
 
   const isCurrentPhase = hackathon.phase === "PREPARING";
@@ -74,11 +74,11 @@ export default function PrepareHackathon() {
           type="checkbox"
           checked={p.hasConfirmedAssistance}
           onChange={() => {
-            if (isEvaluatorOfHackathon) return;
+            if (isReadOnlyManagement) return;
             handleToggleConfirmed(p);
           }}
           style={{
-            cursor: isEvaluatorOfHackathon ? "default" : "pointer",
+            cursor: isReadOnlyManagement ? "default" : "pointer",
             marginInline: "auto",
             display: "block",
           }}
@@ -102,7 +102,7 @@ export default function PrepareHackathon() {
         ) : undefined}
       </ConfirmPhaseChangeModal>
 
-      {isEvaluatorOfHackathon ? (
+      {isReadOnlyManagement ? (
         <div>
           <h3 style={{ margin: 0, marginLeft: "-1rem", textAlign: "start" }}>
             Meet link
@@ -140,7 +140,7 @@ export default function PrepareHackathon() {
         />
       </section>
 
-      {isCurrentPhase && !isEvaluatorOfHackathon && (
+      {isCurrentPhase && !isReadOnlyManagement && (
         <div className="create-groups-section">
           <p>Is everybody here?</p>
           <AsterButton onClick={() => setOpenModal(true)}>

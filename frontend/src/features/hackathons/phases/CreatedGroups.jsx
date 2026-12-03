@@ -11,6 +11,7 @@ import GroupSeedResources from "../components/GroupSeedResources";
 import ConfirmDeliveryModal from "./components/ConfirmDeliveryModal";
 import DeliverButton from "./components/DeliverButton";
 import Loading from "../../../components/messages/Loading";
+import { ACTING_ROLES } from "../../../utils/useWebSockets";
 
 export default function CreatedGroups() {
   const { hackathon, participation, setParticipation, socket } =
@@ -39,8 +40,11 @@ export default function CreatedGroups() {
 
     if (shouldNotConnect || shouldNotJoinGroup) return;
 
-    socket.emit("join_hackathon_rooms", participation.hackathonId, () =>
-      setJoinedMapId(mapId),
+    socket.emit(
+      "join_hackathon_rooms",
+      participation.hackathonId,
+      ACTING_ROLES.PARTICIPANT,
+      () => setJoinedMapId(mapId),
     );
   }, [mapId, socket, isPhaseActive]);
 

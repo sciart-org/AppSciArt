@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import useWebSockets from "../../utils/useWebSockets";
+import useWebSockets, { ACTING_ROLES } from "../../utils/useWebSockets";
 import CreatedGroups from "./phases/CreatedGroups";
 import CreatingGroups from "./phases/CreatingGroups";
 import PreparingHackathon from "./phases/PreparingHackathon";
@@ -25,7 +25,11 @@ export default function ActiveHackathon() {
   );
 
   const [error, setError] = useState(null);
-  const { socket } = useWebSockets(socketCondition, hackathon.id);
+  const { socket } = useWebSockets(
+    socketCondition,
+    hackathon.id,
+    ACTING_ROLES.PARTICIPANT,
+  );
   const { fetcher } = useFetcher(error, setError);
 
   const fetchParticipation = async () => {
