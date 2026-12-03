@@ -2757,9 +2757,9 @@
       "body": "A participant can submit their ratings without rating every presented seed: the missing one is sent as 0.5. Half-star values are accepted too. Ratings go from 1 to 5, and every presented seed must be rated before submitting (UC-050, UC-052).\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
       "phase": "2",
       "kind": "Bug",
-      "status": "Todo",
+      "status": "In progress",
       "ref": "W24",
-      "commits": "",
+      "commits": "707f6ff, 9b0a52c",
       "labels": [
         "bug",
         "hackathon-prod"
@@ -2767,7 +2767,7 @@
       "milestone": "v1.0.0",
       "itemId": "PVTI_lADODEgGw84BoNdFzhN44a8",
       "issueNumber": 334,
-      "synced": "54d7765e873dd8fc"
+      "synced": "24d9f5c62630d19a"
     },
     {
       "key": "W25",

@@ -21,7 +21,7 @@ Before the deploy:
 - [ ] Security fixes for this flow (tracked privately)
 - [x] #296: facilitator screens miss live updates after a reconnect (found in the pre-production test, 2026-11-13)
 - [x] A privacy fix for the production logs (tracked privately), quick form; the rest after the deploy
-- [ ] Walkthrough fixes that block the deploy: #332 (team and group numbers can differ between screens), #334
+- [x] Walkthrough fixes that block the deploy: #332 (team and group numbers can differ between screens), #334
   (ratings submitted with a seed unrated or off the 1–5 scale)
 - [ ] Walkthrough checklist #275 on pre-production (the gate): run with browser automation, the user plays the
   actors needed at the same time; first run done 2026-12-01, re-run after the fixes
