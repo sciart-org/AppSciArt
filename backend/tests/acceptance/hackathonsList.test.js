@@ -240,7 +240,7 @@ describe('UC-004 · IRQ-006 · list item fields', () => {
 
 describe('UC-004 · enrolment mark', () => {
   let enrolledAnnounced, enrolledEnded, notEnrolledAnnounced, notEnrolledOngoing
-  let enrolledOngoing, assistingOngoing, evaluatedOngoing
+  let enrolledOngoing, assistingOngoing, evaluatedOngoing, staffEnrolledAnnounced
 
   beforeAll(async () => {
     enrolledAnnounced = await anAnnouncedHackathon({ participants: [participant(2)] })
@@ -251,6 +251,7 @@ describe('UC-004 · enrolment mark', () => {
     assistingOngoing = await anOngoingHackathonAt('GROUP_CREATION', { assisting: [participant(3)] })
     evaluatedOngoing = await anOngoingHackathonAt('GROUP_PRESENTATION')
     await anEvaluatorOf(evaluatedOngoing, participant(4))
+    staffEnrolledAnnounced = await anAnnouncedHackathon({ participants: [facilitator(2)] })
   })
 
   it('UC-004 · a participant\'s announced and ended hackathons they take part in are marked enrolled, others not', async () => {
@@ -279,5 +280,14 @@ describe('UC-004 · enrolment mark', () => {
     const hackathons = await listedBy(api)
 
     expect(itemOf(hackathons, evaluatedOngoing).isEnrolled).toBe(false)
+  })
+
+  it('UC-004 · D-086 · a staff member\'s hackathon they take part in is marked enrolled, others not', async () => {
+    const api = await as(facilitator(2))
+
+    const hackathons = await listedBy(api)
+
+    expect(itemOf(hackathons, staffEnrolledAnnounced).isEnrolled).toBe(true)
+    expect(itemOf(hackathons, notEnrolledAnnounced).isEnrolled).toBe(false)
   })
 })

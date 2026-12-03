@@ -17,7 +17,7 @@ export default function ManageGroupPresentations() {
     hackathon,
     handleNextPhase,
     exploringGroups,
-    isEvaluatorOfHackathon,
+    isReadOnlyManagement,
   } = useContext(HackathonContext);
 
   const [presentingGroup, setPresentingGroup] = useState(null);
@@ -108,12 +108,12 @@ export default function ManageGroupPresentations() {
             <RatingCard key={group.id} group={group} ratings={ratings} />
           ))}
         </div>
-        {isCurrentPhase && !isEvaluatorOfHackathon && (
+        {isCurrentPhase && !isReadOnlyManagement && (
           <>
             <p>All ratings submitted?</p>
             <AsterButton
               onClick={() => {
-                if (isEvaluatorOfHackathon) return;
+                if (isReadOnlyManagement) return;
                 setOpenPhaseChangeModal(true);
               }}
             >
@@ -160,10 +160,10 @@ export default function ManageGroupPresentations() {
               viewingItem={viewingGroup}
               onView={() => setViewingGroup(group.number)}
               onChangePresenting={() => {
-                if (isEvaluatorOfHackathon) return;
+                if (isReadOnlyManagement) return;
                 setChangingGroup(group);
               }}
-              canChangePresenting={!isEvaluatorOfHackathon}
+              canChangePresenting={!isReadOnlyManagement}
             />
           ))}
         </div>
@@ -174,12 +174,12 @@ export default function ManageGroupPresentations() {
           </DiagramContext>
         </div>
       </div>
-      {!isEvaluatorOfHackathon && (
+      {!isReadOnlyManagement && (
         <div>
           <p>Have all groups presented?</p>
           <AsterButton
             onClick={() => {
-              if (isEvaluatorOfHackathon) return;
+              if (isReadOnlyManagement) return;
               socket.emit("enable_ratings_submission");
               setCanSubmitRatings(true);
             }}

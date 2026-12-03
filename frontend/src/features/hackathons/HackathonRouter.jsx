@@ -2,15 +2,18 @@ import { useEffect, useState } from "react";
 import tokenService from "../../utils/token.service";
 import ActiveHackathon from "./ActiveHackathon";
 import Loading from "../../components/messages/Loading";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import useFetcher from "../../utils/useFetcher";
 import HackathonEdit from "./HackathonEdit";
 import HackathonManagement from "./HackathonManagement";
 import { HackathonContext } from "./components/HackathonContext";
 import Meet from "../home/components/Meet";
+import ViewSwitch from "./components/ViewSwitch";
+import { HACKATHON_VIEWS } from "./components/hackathonViews";
 
 export default function HackathonRouter() {
   const isStaff = tokenService.getIsStaff();
+  const currentUser = tokenService.getUser();
 
   const [loading, setLoading] = useState(true);
   const [hackathon, setHackathon] = useState(null);
@@ -27,6 +30,7 @@ export default function HackathonRouter() {
 
   const navigate = useNavigate();
   const params = useParams();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
     fetcher({
@@ -60,7 +64,28 @@ export default function HackathonRouter() {
     return <h2>This hackathon has finished. Thanks for coming!</h2>;
   }
 
-  if (!isStaff && !isEvaluatorOfHackathon) {
+  const isInManagement = isStaff || isEvaluatorOfHackathon;
+  const isEnrolledInHackathon = !!hackathon.participations?.some(
+    (p) => p.userProfile.id === currentUser?.id,
+  );
+  const canSwitchView =
+    isInManagement && isEnrolledInHackathon && hackathon.state === "CLOSED";
+  const selectedView =
+    canSwitchView && searchParams.get("view") === HACKATHON_VIEWS.PARTICIPATION
+      ? HACKATHON_VIEWS.PARTICIPATION
+      : HACKATHON_VIEWS.MANAGEMENT;
+  const showsParticipation =
+    !isInManagement || selectedView === HACKATHON_VIEWS.PARTICIPATION;
+  const isReadOnlyManagement = isEvaluatorOfHackathon && !isStaff;
+
+  const viewSwitch = canSwitchView && (
+    <ViewSwitch
+      selectedView={selectedView}
+      onSwitchView={() => setSocket(null)}
+    />
+  );
+
+  if (showsParticipation) {
     return (
       <HackathonContext
         value={{
@@ -84,13 +109,14 @@ export default function HackathonRouter() {
             <span>Meet</span>
           </Meet>
         )}
+        {viewSwitch}
         <ActiveHackathon />
       </HackathonContext>
     );
   }
 
   const handleNextPhase = ({ onError = () => {} } = {}) => {
-    if (isEvaluatorOfHackathon) return;
+    if (isReadOnlyManagement) return;
     fetcher({
       url: `hackathons/${hackathon.id}/next-phase?broadcast=ALL`,
       method: "POST",
@@ -167,9 +193,10 @@ export default function HackathonRouter() {
           exploringGroups,
           coCreationTeams,
           updateParticipant,
-          isEvaluatorOfHackathon,
+          isReadOnlyManagement,
         }}
       >
+        {viewSwitch}
         <HackathonManagement
           updateParticipationState={updateParticipationState}
           setHackathonSeeds={setHackathonSeeds}

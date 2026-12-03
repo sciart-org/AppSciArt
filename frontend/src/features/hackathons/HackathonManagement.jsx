@@ -1,5 +1,6 @@
 import { useContext, useRef, useState } from "react";
-import useWebSockets from "../../utils/useWebSockets";
+import useWebSockets, { ACTING_ROLES } from "../../utils/useWebSockets";
+import tokenService from "../../utils/token.service";
 import { HackathonContext } from "./components/HackathonContext";
 import PrepareHackathon from "./adminPhases/PrepareHackathon";
 import { useEffect } from "react";
@@ -30,13 +31,16 @@ export default function HackathonManagement({
     setSocket,
     exploringGroups,
     coCreationTeams,
-    isEvaluatorOfHackathon,
+    isReadOnlyManagement,
   } = useContext(HackathonContext);
 
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const { socket } = useWebSockets(!!hackathon, hackathon.id);
+  const managementRole = tokenService.getIsStaff()
+    ? ACTING_ROLES.STAFF
+    : ACTING_ROLES.EVALUATOR;
+  const { socket } = useWebSockets(!!hackathon, hackathon.id, managementRole);
   const { fetcher } = useFetcher(error, setError);
 
   const hackathonPhases = [
@@ -160,7 +164,7 @@ export default function HackathonManagement({
 
     const screens = {
       PREPARING: <PrepareHackathon />,
-      GROUP_CREATION: isEvaluatorOfHackathon ? (
+      GROUP_CREATION: isReadOnlyManagement ? (
         <h2>
           {isPastPhase
             ? "Exploring groups already created"
@@ -171,7 +175,7 @@ export default function HackathonManagement({
       ),
       GROUP_WORK: <ManageGroups />,
       GROUP_PRESENTATION: <ManageGroupPresentations />,
-      TEAM_CREATION: isEvaluatorOfHackathon ? (
+      TEAM_CREATION: isReadOnlyManagement ? (
         <h2>
           {isPastPhase
             ? "Co-creation teams already created"

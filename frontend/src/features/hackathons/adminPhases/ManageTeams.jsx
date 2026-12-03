@@ -16,12 +16,8 @@ import {
 } from "../../../utils/commonUtils";
 
 export default function ManageTeams() {
-  const {
-    handleNextPhase,
-    coCreationTeams,
-    hackathon,
-    isEvaluatorOfHackathon,
-  } = useContext(HackathonContext);
+  const { handleNextPhase, coCreationTeams, hackathon, isReadOnlyManagement } =
+    useContext(HackathonContext);
   const [selectedTeamId, setSelectedTeamId] = useState(null);
   const selectedTeam =
     coCreationTeams?.find((t) => t.id === selectedTeamId) ?? null;
@@ -106,7 +102,7 @@ export default function ManageTeams() {
             </div>
           ))}
         </div>
-        {isCurrentPhase && !isEvaluatorOfHackathon && (
+        {isCurrentPhase && !isReadOnlyManagement && (
           <>
             <p>
               {`${coCreationTeams.filter((t) => t.isDelivered).length} / ${coCreationTeams.length} flowers `}
@@ -114,7 +110,7 @@ export default function ManageTeams() {
             </p>
             <AsterButton
               onClick={() => {
-                if (isEvaluatorOfHackathon) return;
+                if (isReadOnlyManagement) return;
                 setOpenModal(true);
               }}
             >
@@ -191,7 +187,7 @@ export default function ManageTeams() {
           Team {selectedTeam.number} have submitted their flower!
         </h3>
         <TeamFlowerDoc />
-        {isCurrentPhase && !isEvaluatorOfHackathon && (
+        {isCurrentPhase && !isReadOnlyManagement && (
           <>
             <p>Do they need to modify it?</p>
             <AsterButton onClick={undeliverFlower}>

@@ -21,7 +21,7 @@ export default function ManageGroups() {
     hackathon,
     handleNextPhase,
     exploringGroups,
-    isEvaluatorOfHackathon,
+    isReadOnlyManagement,
   } = useContext(HackathonContext);
 
   const [error, setError] = useState(null);
@@ -73,9 +73,9 @@ export default function ManageGroups() {
       <>
         <h2>Groups follow-up</h2>
         <ConfirmPhaseChangeModal
-          openCondition={openModal && !isEvaluatorOfHackathon}
+          openCondition={openModal && !isReadOnlyManagement}
           onConfirm={() => {
-            if (isEvaluatorOfHackathon) return;
+            if (isReadOnlyManagement) return;
             setOpenModal(false);
             handleNextPhase();
           }}
@@ -132,7 +132,7 @@ export default function ManageGroups() {
               {`${exploringGroups.filter((g) => g.isDelivered).length} / ${exploringGroups.length} conceptual maps `}
               delivered
             </p>
-            {!isEvaluatorOfHackathon && (
+            {!isReadOnlyManagement && (
               <AsterButton onClick={() => setOpenModal(true)}>
                 Start presentations
               </AsterButton>
@@ -148,7 +148,7 @@ export default function ManageGroups() {
   }
 
   const undeliverGroupMap = async () => {
-    if (isEvaluatorOfHackathon) return;
+    if (isReadOnlyManagement) return;
     await fetcher({
       url: `exploring-groups/${selectedGroup.id}/conceptual-map/reopen?broadcast=ALL`,
       method: "PATCH",
@@ -199,7 +199,7 @@ export default function ManageGroups() {
             )}
           </DiagramContext>
         </div>
-        {isCurrentPhase && !isEvaluatorOfHackathon && (
+        {isCurrentPhase && !isReadOnlyManagement && (
           <>
             <p>Do they need to modify it?</p>
             <AsterButton onClick={undeliverGroupMap}>

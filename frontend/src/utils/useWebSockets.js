@@ -8,7 +8,17 @@ const SESSION_EXPIRED_MESSAGE =
   "Your session has expired. Please, log in again.";
 const MESSAGE_AFTER_NAVIGATION_MS = 100;
 
-export default function useWebSockets(connectCondition, hackathonId) {
+export const ACTING_ROLES = {
+  STAFF: "staff",
+  EVALUATOR: "evaluator",
+  PARTICIPANT: "participant",
+};
+
+export default function useWebSockets(
+  connectCondition,
+  hackathonId,
+  actingRole,
+) {
   const API_URL = import.meta.env.VITE_API_URL;
   const [socket, setSocket] = useState(null);
   const navigate = useNavigate();
@@ -22,7 +32,7 @@ export default function useWebSockets(connectCondition, hackathonId) {
         sendAuth({ token: tokenService.getLocalAccessToken() }),
     });
     newSocket.on("connect", () => {
-      newSocket.emit("join_hackathon_rooms", hackathonId, () =>
+      newSocket.emit("join_hackathon_rooms", hackathonId, actingRole, () =>
         setSocket(newSocket),
       );
     });
@@ -40,7 +50,7 @@ export default function useWebSockets(connectCondition, hackathonId) {
       newSocket.disconnect();
       setSocket(null);
     };
-  }, [connectCondition, hackathonId]);
+  }, [connectCondition, hackathonId, actingRole]);
 
   return { socket, setSocket };
 }
