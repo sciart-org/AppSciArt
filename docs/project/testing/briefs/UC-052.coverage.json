@@ -61,5 +61,21 @@
     "UC-052 · a submission replacing a group's seed with a seed outside the hackathon gets an error message",
     "UC-052 · a submission replacing a group's seed with a seed outside the hackathon reaches no staff member",
     "UC-052 · after a submission replacing a group's seed with a seed outside the hackathon, a facilitator reads no ratings of that participant"
-  ]
+  ],
+  "B17": [
+    "UC-052 · UC-050 · a submission rating a seed 0 gets an error message",
+    "UC-052 · UC-050 · a submission rating a seed 5.5 gets an error message",
+    "UC-052 · UC-050 · a submission rating a seed 3.2 gets an error message",
+    "UC-052 · UC-050 · a submission rating a seed -1 gets an error message",
+    "UC-052 · UC-050 · a submission rating a seed 0 reaches no staff member",
+    "UC-052 · UC-050 · a submission rating a seed 5.5 reaches no staff member",
+    "UC-052 · UC-050 · a submission rating a seed 3.2 reaches no staff member",
+    "UC-052 · UC-050 · a submission rating a seed -1 reaches no staff member",
+    "UC-052 · UC-050 · after a submission rating a seed 0, a facilitator reads no ratings of that participant",
+    "UC-052 · UC-050 · after a submission rating a seed 5.5, a facilitator reads no ratings of that participant",
+    "UC-052 · UC-050 · after a submission rating a seed 3.2, a facilitator reads no ratings of that participant",
+    "UC-052 · UC-050 · after a submission rating a seed -1, a facilitator reads no ratings of that participant"
+  ],
+  "B18": ["UC-052 · UC-050 · the joined facilitator receives ratings of 0.5 and 5, the ends of the scale"],
+  "B19": ["UC-052 · UC-050 · the joined facilitator receives ratings of 1.5 and 3, a half star and a whole star"]
 }

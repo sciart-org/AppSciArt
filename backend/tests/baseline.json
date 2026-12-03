@@ -835,6 +835,8 @@
   "tests/acceptance/seedRatings.test.js > UC-052 · BRU-042 · a second submission is refused > UC-052 · BRU-042 · a second submission gets an error message",
   "tests/acceptance/seedRatings.test.js > UC-052 · BRU-042 · a second submission is refused > UC-052 · BRU-042 · a second submission reaches no staff member",
   "tests/acceptance/seedRatings.test.js > UC-052 · BRU-042 · a second submission is refused > UC-052 · BRU-042 · after a second submission, a facilitator still reads the first ratings",
+  "tests/acceptance/seedRatings.test.js > UC-052 · UC-050 · ratings on the scale are accepted > UC-052 · UC-050 · the joined facilitator receives ratings of 0.5 and 5, the ends of the scale",
+  "tests/acceptance/seedRatings.test.js > UC-052 · UC-050 · ratings on the scale are accepted > UC-052 · UC-050 · the joined facilitator receives ratings of 1.5 and 3, a half star and a whole star",
   "tests/acceptance/seedRatings.test.js > UC-052 · a facilitator's submission is refused > UC-052 · a facilitator's submission gets an error message",
   "tests/acceptance/seedRatings.test.js > UC-052 · a facilitator's submission is refused > UC-052 · a facilitator's submission reaches no other staff member",
   "tests/acceptance/seedRatings.test.js > UC-052 · a facilitator's submission is refused > UC-052 · after a facilitator's submission, a facilitator reads no ratings of that facilitator",

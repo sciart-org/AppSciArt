@@ -14,9 +14,9 @@ import {
   NOT_RECEIVED
 } from '../support/index.js'
 
-const RATING = 0.8
+const RATING = 4
 
-const CHANGED_RATING = 0.3
+const CHANGED_RATING = 2.5
 
 const assistingInNoGroup = () => participant(1)
 
@@ -427,6 +427,72 @@ describe('UC-052 · a submission that replaces a group\'s seed with a seed outsi
     const outcome = await ratingsOf(hackathon, assistingInNoGroup())
 
     expect(outcome).toEqual(noEntry(assistingInNoGroup()))
+  })
+})
+
+const OFF_SCALE_RATINGS = [0, 5.5, 3.2, -1]
+
+const ratingTheSeeds = (seeds, firstRating, secondRating) => [
+  { seedId: seeds[0].id, rating: firstRating },
+  { seedId: seeds[1].id, rating: secondRating }
+]
+
+describe('UC-052 · UC-050 · a submission with a rating off the scale is refused', () => {
+  it.each(OFF_SCALE_RATINGS)('UC-052 · UC-050 · a submission rating a seed %s gets an error message', async (offScale) => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    await openRatings(hackathon)
+    const socket = await socketAs(assistingInNoGroup(), { hackathon })
+
+    const outcome = await submit(socket, ratingTheSeeds(seeds, offScale, RATING))
+
+    expect(outcome).toBeRefused()
+  })
+
+  it.each(OFF_SCALE_RATINGS)('UC-052 · UC-050 · a submission rating a seed %s reaches no staff member', async (offScale) => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    const receiver = await socketAs(staffObserver(), { hackathon })
+    await openRatings(hackathon)
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
+
+    const outcome = await ratingsMissedBy(receiver, sender, ratingTheSeeds(seeds, offScale, RATING))
+
+    expect(outcome).toEqual({ ratings: NOT_RECEIVED })
+  })
+
+  it.each(OFF_SCALE_RATINGS)('UC-052 · UC-050 · after a submission rating a seed %s, a facilitator reads no ratings of that participant', async (offScale) => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    await openRatings(hackathon)
+    await submittedBy(hackathon, assistingInNoGroup(), ratingTheSeeds(seeds, offScale, RATING))
+
+    const outcome = await ratingsOf(hackathon, assistingInNoGroup())
+
+    expect(outcome).toEqual(noEntry(assistingInNoGroup()))
+  })
+})
+
+describe('UC-052 · UC-050 · ratings on the scale are accepted', () => {
+  it('UC-052 · UC-050 · the joined facilitator receives ratings of 0.5 and 5, the ends of the scale', async () => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    const receiver = await socketAs(staffObserver(), { hackathon })
+    await openRatings(hackathon)
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
+    const list = ratingTheSeeds(seeds, 0.5, 5)
+
+    const outcome = await ratingsReceivedBy(receiver, sender, assistingInNoGroup(), list)
+
+    expect(outcome).toEqual(expectedEntry(assistingInNoGroup(), list))
+  })
+
+  it('UC-052 · UC-050 · the joined facilitator receives ratings of 1.5 and 3, a half star and a whole star', async () => {
+    const { hackathon, seeds } = await aRatingsHackathon()
+    const receiver = await socketAs(staffObserver(), { hackathon })
+    await openRatings(hackathon)
+    const sender = await socketAs(assistingInNoGroup(), { hackathon })
+    const list = ratingTheSeeds(seeds, 1.5, 3)
+
+    const outcome = await ratingsReceivedBy(receiver, sender, assistingInNoGroup(), list)
+
+    expect(outcome).toEqual(expectedEntry(assistingInNoGroup(), list))
   })
 })
 
