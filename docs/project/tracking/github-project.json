@@ -2934,7 +2934,7 @@
       "body": "A user can hold several roles at once (BRU-001, FRQ-003); in internal hackathons the designer is usually facilitator, evaluator and participant. Enrolled staff and evaluators switch the hackathon page between Management and My participation; each real-time connection enters as one role, checked by the server (D-086).\n\n- Backend: the screen asks for its role when it enters the hackathon\n- Frontend: the view switch, kept in the URL\n- Management stays editable for staff who are also evaluators",
       "phase": "4",
       "kind": "Feature",
-      "status": "In progress",
+      "status": "Done",
       "ref": "4.13",
       "commits": "af9da3e, ab75634, 22a3e7d, 28e92a7, f256d25",
       "labels": [
@@ -2943,7 +2943,7 @@
       "milestone": null,
       "issueNumber": 343,
       "itemId": "PVTI_lADODEgGw84BoNdFzhOHtoE",
-      "synced": "b6486f1405228e34"
+      "synced": "2482583ef3652f0a"
     }
   ]
 }

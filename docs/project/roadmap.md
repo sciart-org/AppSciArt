@@ -96,8 +96,7 @@ Tracked privately; described here only once released, in one issue per productio
 - [ ] Non-binary gender option (D-061)
 - [ ] Private, temporary rating notes per seed (D-062)
 - [ ] Seed numbers per edition; groups and teams take their seed's number (D-063)
-- [ ] Staff and evaluators take part in the same hackathon, one view at a time (#343, D-086): done on its branch,
-  PR next
+- [x] Staff and evaluators take part in the same hackathon, one view at a time (#343, D-086)
 - [ ] Frontend: `AuthContext`, `<ProtectedRoute role>`, `useFetcher` (loading, `response.ok`, AbortController)
 - [ ] Session refresh: HTTP calls refresh the session before it expires, then real-time connections reconnect
   silently with the refreshed session instead of sending the user to sign in
