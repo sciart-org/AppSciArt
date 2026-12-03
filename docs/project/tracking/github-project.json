@@ -1824,12 +1824,12 @@
       "project": "public",
       "parent": "P3",
       "title": "Hackathon walkthrough checklist",
-      "body": "`docs/project/testing/walkthrough-hackathon.md`: the ongoing hackathon from PREPARING to FINISHED as SRS steps per actor (facilitator, evaluator, participants). Run by hand on pre-production before each production deploy (D-052).",
+      "body": "The ongoing hackathon from `CLOSED` / `PREPARING` to `FINISHED`, as SRS steps per actor, run on pre-production. It is the gate of the **first production deploy** (D-078). From the next release on, the journey test (#218) checks the flow instead.\n\n- **Scope:** UC-047–UC-064, UC-066, UC-067, with the product owner's answers. Rubric submission (UC-065) is not part of it: ending doesn't need it (D-049).\n- **A line fails** when the screen differs, needs a reload to update, or the console shows an error. Each failure links its issue.\n- **Gate:** the lines linked to #332 and #334 pass in a re-run, plus the lines not run yet. The other failures are known issues fixed after the deploy (roadmap).\n- **Runs:** in the comments below.\n\n## Setup\n- Pre-production runs the `develop` commit to be released (Netlify frontend, Render backend).\n- Sample data rebuilt from `backend/`: `npm run db:reset:preprod` (hackathon in `CLOSED` / `PREPARING`).\n- One browser session per actor at the same time (separate profiles, or one tab per actor that keeps its own session).\n- Sample accounts `@appsciart.test`: F `facilitator` (drives every phase); E1, E2 `evaluator1`, `evaluator2`; P1–P6 `participant1`…`participant6` (assisting: two groups, then two teams); P7 `participant7` (enrolled, never assisting).\n\n## 1. PREPARING\n- [x] **P1** UC-047 Show hackathons, select it → home shows the ongoing hackathon; opening it shows the preparing screen\n- [x] **P7** UC-047 Enter → P7 enters too: any enrolled participant can (BRU-048)\n- [x] **F** UC-066 Management view → participants listed, none assisting\n- [x] **E1** UC-066 Management view → same view, read-only (BRU-025). Minor: assistance checkboxes look clickable (#342)\n- [x] **F** UC-057 Mark assistance → P1–P6 assisting; E1's view updates without a reload\n- [x] **F** UC-057 Unmark → unmark one, mark again: both stay after a reload\n- [x] **F** Next phase → `GROUP_CREATION`; participants' screens follow without a reload\n\n## 2. GROUP_CREATION\n- [x] **F** UC-058 Participants → the assisting participants are listed\n- [x] **F** Next phase with no groups → refused\n- [x] **F** UC-058 Adjust → two groups with different seeds (P1–P3 in A, P4–P6 in B)\n- [x] **F** Next phase with no voices → refused (BRU-032)\n- [x] **F** UC-058 Voices → P1 voice of A, P4 of B; naming P2 then P1 leaves only P1\n- [x] **F** Next phase → `GROUP_WORK`\n\n## 3. GROUP_WORK\n- [x] **P1, P7** UC-048 Show group → P1 sees group, seed and members live; P7 is told they have no group\n- [x] **P1** UC-048 Enter group → seed information and the conceptual map editor\n- [x] **P1, P2** UC-048 Modify map → each sees the other's changes live. Minor: new nodes stack on top of each other (#342)\n- [x] **F** UC-059 View progress → group A's map, live; not delivered\n- [ ] **F** UC-059 Help → F edits group A's map; P1 sees it. ✗ staff view is read-only: to decide (#339)\n- [x] **E1** UC-066 View map → sees group A's map; can't change it\n- [x] **P2** UC-049 Mark as delivered → no deliver button: only the voice delivers\n- [x] **P1** UC-049 Review, deliver, confirm → delivered; F sees it live. Minor: no summary, says \"cannot be undone\" (#342)\n- [x] **F** Reopen group A's map (#207) → P1 can edit and deliver again\n- [x] **P4** UC-049 Deliver group B's map → delivered\n- [x] **F** Next phase → `GROUP_PRESENTATION`\n\n## 4. GROUP_PRESENTATION\n- [x] **F** UC-060 Groups → both groups listed\n- [x] **F** UC-060 Set presenting → group A presents\n- [ ] **P1** UC-051 Turn → P1's screen shows it's their group's turn. ✗ no \"your turn\" message (#340)\n- [x] **P4** UC-050 View presentation → sees group A's delivered map\n- [ ] **P4** UC-050 Determine rating → rates 1–5, changes it, kept after a reload. ✗ lost on reload (#335); half stars accepted (#334)\n- [x] **P4** Rate a seed that hasn't presented → not possible\n- [x] **F** UC-060 Next group → group B presents; screens follow\n- [ ] **P1–P6** UC-050 Rate → every participant rates each presented seed. Not run (only P1 and P4)\n- [x] **F, E1** Ratings → see every submitted rating; P1 sees only their own\n- [x] **F** Open ratings submission → participants can submit\n- [ ] **P4** UC-052 Submit with a seed unrated → refused. ✗ accepted, the unrated seed is stored as 0.5 (#334)\n- [x] **P1** UC-052 Confirm → submitted ratings can't be changed\n- [x] **F** Next phase → `TEAM_CREATION`\n\n## 5. TEAM_CREATION\n- [x] **F** UC-061 Participants → assisting participants with their ratings\n- [x] **F** Next phase with no teams → refused\n- [x] **F** UC-061 Organize → two teams with different seeds (P1, P2, P4 in X; P3, P5, P6 in Y)\n- [x] **F** Next phase with no speakers → refused\n- [x] **F** UC-061 Speakers → P2 speaker of X, P5 of Y\n- [x] **F** Next phase → `TEAM_WORK`. E1's live view showed teams without members until a reload (#337)\n\n## 6. TEAM_WORK\n- [ ] **P2, P7** UC-053 Show team → P2 sees team, seed and members live; P7 is told they have no team. ✗ P7 sees a team screen with no seed: to decide (#338)\n- [x] **P2** UC-053 Enter team → the seed, its conceptual maps and the team's flower document. The document is blank (#341)\n- [x] **P2** UC-053 Modify flower → the flower document opens in edit mode\n- [x] **F** UC-062 View progress → team X's flower and its delivery status\n- [x] **P1** UC-054 Mark as delivered → no deliver button: only the speaker delivers\n- [x] **P2** UC-054 Review, deliver, confirm → asks for a flower title, then delivered; F sees it live\n- [x] **F** Reopen team X's flower (#213) → P2 can deliver again; E1 has no reopen button. Minor: title field keeps the old title (#342)\n- [x] **P5** UC-054 Deliver team Y's flower → delivered\n- [x] **F** Next phase → `TEAM_PRESENTATION`\n\n## 7. TEAM_PRESENTATION\n- [ ] **F** UC-063 Teams → both teams listed with the same numbers participants see. ✗ F and E1 numbered the teams differently from participants until a reload (#332)\n- [ ] **F** UC-063 Set presenting → team X presents, on every screen. ✗ F presented a different team from the one participants saw (#332)\n- [ ] **P2** UC-056 Turn → P2's screen shows it's their team's turn. Not run (no \"your turn\" message for groups either: #340)\n- [x] **P7** UC-055 Show presenting team → team X's flower and seed (D-075)\n- [ ] **E1** UC-064 Show rubric → one rubric per delivered flower, without a reload; only E1's own. ✗ flower card until a reload (#336)\n- [x] **E1** UC-064 Fill out → the rubric opens in edit mode. The document is blank (#341)\n- [x] **E2** UC-064 Show rubric → a different document from E1's\n- [x] **F** UC-063 Next team → team Y presents; screens follow live\n\n## 8. FINISHED\n- [x] **F** UC-067 End hackathon → `FINISHED`; participants' screens show it has ended\n- [x] **F** End again → nothing changes, no second set of rubrics\n- [ ] **E1** UC-064 after the end → E1 can still fill out their rubric (D-049 Q21). ✗ no screen reaches the rubrics after the end (#333)\n\n## Across the run\n- [x] A reload in any phase lands every actor on the same screen\n- [x] Facilitator screens keep their live updates after a reconnect (#296)\n- [ ] The look in Safari: one pass over a participant's screens. Not run\n- [ ] No errors in the browser console. Not captured",
       "phase": "3",
       "kind": "Foundation",
       "status": "In progress",
       "ref": "3.11",
-      "commits": "e2f32d1, 68e4fef, 05f7c5e, d2a1324..0b38e99",
+      "commits": "e2f32d1, 68e4fef, 05f7c5e, d2a1324..0b38e99, 2d5da6e",
       "labels": [
         "hackathon-mvp",
         "hackathon-prod"
@@ -1837,7 +1837,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 275,
       "itemId": "PVTI_lADODEgGw84BoNdFzhFOy9c",
-      "synced": "f4c4d44e2f355621"
+      "synced": "17c826309f944f0c"
     },
     {
       "key": "4.1",
@@ -2709,6 +2709,222 @@
       "issueNumber": 304,
       "itemId": "PVTI_lADODEgGw84BoNdFzhIwzFU",
       "synced": "7795ebe402635f32"
+    },
+    {
+      "key": "W22",
+      "project": "public",
+      "parent": "P2",
+      "title": "Team and group numbers can differ between screens",
+      "body": "Team and group numbers are not stable: two screens can number the same teams differently. In the walkthrough, the facilitator and the evaluator saw one team as \"Team 1, now presenting\" while participants saw the other team's flower; a reload fixed it. The facilitator can present the wrong team, and evaluators can open the rubric of the wrong flower. Groups are numbered the same way.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W22",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN43tc",
+      "issueNumber": 332,
+      "synced": "283296dc945c51ac"
+    },
+    {
+      "key": "4.11",
+      "project": "public",
+      "parent": "P4",
+      "title": "Rubrics after the hackathon ends",
+      "body": "Evaluators can only reach their rubrics on the team presentation screen. Once the hackathon is finished they see only the closing message. Filling out a rubric after the end is part of UC-064 (D-049), not built yet.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "4.11",
+      "commits": "",
+      "labels": [
+        "enhancement"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN44D8",
+      "issueNumber": 333,
+      "synced": "9259852fa39b1c5b"
+    },
+    {
+      "key": "W24",
+      "project": "public",
+      "parent": "P2",
+      "title": "Ratings can be submitted with a seed unrated or off the 1–5 scale",
+      "body": "A participant can submit their ratings without rating every presented seed: the missing one is sent as 0.5. Half-star values are accepted too. Ratings go from 1 to 5, and every presented seed must be rated before submitting (UC-050, UC-052).\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W24",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN44a8",
+      "issueNumber": 334,
+      "synced": "54d7765e873dd8fc"
+    },
+    {
+      "key": "W25",
+      "project": "public",
+      "parent": "P2",
+      "title": "Ratings not yet submitted are lost on reload",
+      "body": "A participant's ratings are kept only in their browser until they submit them. A reload or a dropped connection shows them empty and the participant has to rate again.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W25",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN44z8",
+      "issueNumber": 335,
+      "synced": "e27b7b852d94b29f"
+    },
+    {
+      "key": "W26",
+      "project": "public",
+      "parent": "P2",
+      "title": "Evaluators need a reload to see their rubric",
+      "body": "When team presentations start, evaluators see the flower card instead of their rubric until they reload the page.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W26",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN45G8",
+      "issueNumber": 336,
+      "synced": "5e69f051fca0b309"
+    },
+    {
+      "key": "W27",
+      "project": "public",
+      "parent": "P2",
+      "title": "Evaluator's team follow-up shows teams without members",
+      "body": "When team work starts, the evaluator's follow-up screen lists the teams with no number and no members until a reload. The evaluator view also never shows how many flowers have been delivered, which staff see.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W27",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN45Yo",
+      "issueNumber": 337,
+      "synced": "1b43290da8bebb2c"
+    },
+    {
+      "key": "W28",
+      "project": "public",
+      "parent": "P2",
+      "title": "Decide what a participant without a team sees during team work",
+      "body": "An enrolled participant who isn't in a team sees \"Your team will help this seed flourish:\" with no seed and a button to enter a team. During group work the same person is told they don't have a group yet. To decide what they should see.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W28",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN45ng",
+      "issueNumber": 338,
+      "synced": "7e1cda25946b3f7b"
+    },
+    {
+      "key": "4.12",
+      "project": "public",
+      "parent": "P4",
+      "title": "Decide whether staff can edit a group's conceptual map",
+      "body": "On the follow-up screen, staff see a group's conceptual map read-only. Editing it from there isn't a requirement; to decide whether staff should be able to, to help a group.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "4.12",
+      "commits": "",
+      "labels": [
+        "question"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN4564",
+      "issueNumber": 339,
+      "synced": "36b33e7bd1da75b8"
+    },
+    {
+      "key": "W30",
+      "project": "public",
+      "parent": "P2",
+      "title": "No \"your turn\" message for the presenting group or team",
+      "body": "The group or team whose turn it is to present sees the same screen as everyone else. UC-051 and UC-056 say the system shows them that their turn has arrived.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W30",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN46LM",
+      "issueNumber": 340,
+      "synced": "2ecf0343659baf06"
+    },
+    {
+      "key": "3.17",
+      "project": "public",
+      "parent": "P3",
+      "title": "Define the flower and rubric templates",
+      "body": "Each team's flower document and each evaluator's rubric start blank, because the original Drive template has no flower or rubric template. Define both before a real hackathon.\n\nFound in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Todo",
+      "ref": "3.17",
+      "commits": "",
+      "labels": [
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN46bQ",
+      "issueNumber": 341,
+      "synced": "76af2ceea339cc58"
+    },
+    {
+      "key": "W32",
+      "project": "public",
+      "parent": "P2",
+      "title": "Small UI issues in the hackathon screens",
+      "body": "- Evaluators see assistance checkboxes that look clickable but do nothing.\n- New conceptual map nodes appear on top of each other.\n- After a flower is reopened, the title field keeps the old title and typing adds to it.\n- The delivery dialogs say \"cannot be undone\" although staff can reopen, and don't summarise what is delivered (UC-049, UC-054).\n\nWhich of these to fix is still to decide. Found in the hackathon walkthrough on pre-production (#275, 2026-12-01).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W32",
+      "commits": "",
+      "labels": [
+        "bug"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhN46tk",
+      "issueNumber": 342,
+      "synced": "99d2374801a3b4e0"
     }
   ]
 }
