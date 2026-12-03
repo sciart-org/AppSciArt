@@ -278,6 +278,7 @@
   "tests/acceptance/hackathonsList.test.js > UC-004 · IRQ-006 · when hackathons in every state exist > UC-004 · IRQ-006 · participant sees exactly the same hackathons as a guest",
   "tests/acceptance/hackathonsList.test.js > UC-004 · IRQ-006 · when no hackathon is publicly visible > UC-004 · IRQ-006 · guest gets an empty list when only not-announced and private hackathons exist",
   "tests/acceptance/hackathonsList.test.js > UC-004 · IRQ-006 · when no hackathon is publicly visible > UC-004 · guest gets an empty list when no hackathon exists",
+  "tests/acceptance/hackathonsList.test.js > UC-004 · enrolment mark > UC-004 · D-086 · a staff member's hackathon they take part in is marked enrolled, others not",
   "tests/acceptance/hackathonsList.test.js > UC-004 · enrolment mark > UC-004 · a participant's announced and ended hackathons they take part in are marked enrolled, others not",
   "tests/acceptance/hackathonsList.test.js > UC-004 · enrolment mark > UC-004 · an assisting participant's hackathon is marked enrolled",
   "tests/acceptance/hackathonsList.test.js > UC-004 · enrolment mark > UC-004 · being an evaluator of a hackathon does not mark it as enrolled",

@@ -31,8 +31,8 @@ export const getHackathonRoleScope = (role) =>
 
 const isGuest = (userId) => !userId
 
-const withEnrollmentScope = (userId, role) => {
-  return isGuest(userId) || isStaff(role) ? [] : [{ method: ['withEnrollment', userId] }]
+const withEnrollmentScope = (userId) => {
+  return isGuest(userId) ? [] : [{ method: ['withEnrollment', userId] }]
 }
 
 export const getClosestHackathon = (userId) =>
@@ -49,14 +49,14 @@ export const getActiveHackathon = async (userId, role) => {
     isStaff(role)
       ? 'withAllParticipations'
       : { method: ['withUserParticipation', userId] },
-    ...withEnrollmentScope(userId, role)
+    ...withEnrollmentScope(userId)
   ]
   return Hackathon.scope(scopes).findOne({ subQuery: false, where: ongoingWhere() })
 }
 
 export const getHackathons = async (userId, hackathonId, role) => {
   role ??= await getUserRole(userId, { hackathonId })
-  const scopes = [getHackathonRoleScope(role), 'listItem', 'withEdition', ...withEnrollmentScope(userId, role)]
+  const scopes = [getHackathonRoleScope(role), 'listItem', 'withEdition', ...withEnrollmentScope(userId)]
   return Hackathon.scope(scopes).findAll()
 }
 
