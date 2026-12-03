@@ -63,6 +63,17 @@ const joinOutcomeOf = async (user, value) => {
   return emit(socket, 'join_hackathon_rooms', value)
 }
 
+const socketActingAs = async (user, hackathon, actingRoleName) => {
+  const socket = await socketAs(user)
+  await emit(socket, 'join_hackathon_rooms', hackathon.id, actingRoleName)
+  return socket
+}
+
+const joinActingAsOutcomeOf = async (user, hackathon, actingRoleName) => {
+  const socket = await socketAs(user)
+  return emit(socket, 'join_hackathon_rooms', hackathon.id, actingRoleName)
+}
+
 const UPDATE_RECEIVED = { updateStatus: 200, event: RECEIVED }
 
 const UPDATE_NOT_RECEIVED = { updateStatus: 200, event: NOT_RECEIVED }
@@ -302,5 +313,47 @@ describe('UC-047 · joining another hackathon', () => {
     const outcome = await missesUpdate(socket, firstHackathon, PARTICIPANT_UPDATES)
 
     expect(outcome).toEqual(UPDATE_NOT_RECEIVED)
+  })
+})
+
+describe('BRU-001 · FRQ-003 · entering as one of several roles', () => {
+  it.each([
+    ['an enrolled facilitator', 'staff', () => facilitator(5), (user) => aClosedHackathon({ participants: [user] })],
+    ['an enrolled evaluator', 'evaluator', () => participant(15), (user) => aClosedHackathon({ evaluators: [user], participants: [user] })]
+  ])('BRU-001 · FRQ-003 · %s joining as %s receives the management updates', async (_who, actingRoleName, user, hackathonOf) => {
+    const hackathon = await hackathonOf(user())
+    const socket = await socketActingAs(user(), hackathon, actingRoleName)
+
+    const outcome = await receivesUpdate(socket, hackathon, MANAGEMENT_UPDATES)
+
+    expect(outcome).toEqual(UPDATE_RECEIVED)
+  })
+
+  it('BRU-001 · FRQ-003 · an enrolled facilitator joining as participant does not receive the management updates', async () => {
+    const user = facilitator(6)
+    const hackathon = await aClosedHackathon({ participants: [user] })
+    const socket = await socketActingAs(user, hackathon, 'participant')
+
+    const outcome = await missesUpdate(socket, hackathon, MANAGEMENT_UPDATES)
+
+    expect(outcome).toEqual(UPDATE_NOT_RECEIVED)
+  })
+
+  it('BRU-001 · FRQ-003 · a participant joining as staff gets an error message', async () => {
+    const user = participant(13)
+    const hackathon = await aClosedHackathon({ participants: [user] })
+
+    const outcome = await joinActingAsOutcomeOf(user, hackathon, 'staff')
+
+    expect(outcome).toBeRefused()
+  })
+
+  it('BRU-001 · FRQ-003 · a join as an unknown role gets an error message', async () => {
+    const user = facilitator(7)
+    const hackathon = await aClosedHackathon({ participants: [user] })
+
+    const outcome = await joinActingAsOutcomeOf(user, hackathon, 'admin')
+
+    expect(outcome).toBeRefused()
   })
 })

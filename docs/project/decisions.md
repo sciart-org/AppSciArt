@@ -97,6 +97,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-080 | 2026-11-27 | Architecture | Conceptual maps and flowers store the hackathon they belong to (`hackathonId`). Every lookup by hackathon filters on it instead of going through the seed, which can be in several hackathons (D-063). Done after the first deploy, before two hackathons share a seed. ([details](#d-080)) | — | in force |
 | D-081 | 2026-11-30 | Docs | Answers about requirements (who may, when, what a response holds) go only into `clarifications/`, each section naming who answered and when; their history is git. Only answers that force a design choice costly to reverse also get a row. ([details](#d-081)) | the product owner answer part of D-068 | in force |
 | D-082 | 2026-11-30 | Testing | Access rules are tested only in each use case's brief (a guest case and a wrong-role case per restricted operation); no separate RBAC matrix. Plan §4.10 becomes a checklist that every restricted operation has both cases in some brief. ([details](#d-082)) | — | in force |
+| D-086 | 2026-12-02 | Architecture | A user who is staff or evaluator and also enrolled in a hackathon uses one view at a time in the hackathon page, with a switch (Management / My participation). Each real-time connection enters the hackathon as one role, asked for by the screen and accepted by the server only if the user holds it there; with none asked for, the highest role is used (staff > evaluator > participant). The view is kept in the URL, so separate tabs also work. REST rights stay the sum of the user's roles. ([details](#d-086)) | — | in force |
 
 ## Details
 
@@ -657,3 +658,26 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
     Magazine, 2023): don't test the same behaviour at several levels; each check has one home.
   - [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) (Ham Vocke, 2018;
     background, confirmed by the 2023 source): avoid test duplication across suites.
+
+### D-086
+- Why: the SRS lets a user hold several roles at once (BRU-001, FRQ-003). In internal hackathons the designer is
+  usually facilitator, evaluator and participant (user, 2026-12-02). The real-time connection always took the
+  highest role, so a staff member who took part could neither edit their group's live map nor vote seeds.
+- Why one role per connection: every real-time check reads a single role per connection (D-074 rooms), so they
+  stay as they are. Switching opens a new connection; closing the old one stores the open group maps.
+- Rule: `clarifications/general.md` "Actors".
+- Not adopted:
+  - Both screens on one page (e.g. a "My group" panel in management): two connections or a multi-role connection,
+    and the screens weren't built to sit together. Large rewrite.
+  - All the user's roles on one connection: every real-time check would have to handle a set of roles.
+  - The view chosen by the phase: the facilitator needs management in every phase to move phases.
+  - A second account per role: a second login, and one person's work split in two.
+- Sources:
+  - [Switch roles](https://docs.moodle.org/502/en/course/switchrole) (Moodle 5.0 docs, 2025): a user with several
+    roles switches the course view to one of them from the user menu.
+  - NIST RBAC model, ANSI/INCITS 359 (2004, revised 2012; background, confirmed by the current
+    [NIST CSRC RBAC page](https://csrc.nist.gov/groups/SNS/rbac/index.html)): a user activates a subset of their
+    roles in each session, and can hold several sessions.
+  - [Middlewares](https://socket.io/docs/v4/middlewares/) and
+    [The Socket instance](https://socket.io/docs/v4/server-socket-instance/) (socket.io v4 docs, current as of
+    2026): authorization and state belong to each connection (`socket.data`), checked on the server.

@@ -13,6 +13,15 @@ Rules that apply to several use cases. Formerly testing plan §3 and §9 Q1–Q1
 
 Decisions: D-014, D-016, D-036.
 
+## Several roles at once
+- A user can hold several roles at once (BRU-001, FRQ-003). In internal hackathons the designer is usually
+  facilitator, evaluator and participant.
+- Staff and evaluators can enrol in a hackathon. Enrolled, they also do everything a participant of that hackathon
+  does.
+- A staff member who takes part still sees the other groups' and teams' work through management.
+
+User, 2026-12-02. Decisions: D-086.
+
 ## HTTP meaning
 - "Rejected" for a guest → `401`. "Rejected" for a logged-in user without permission → `403`.
 - "Cancelled" / invalid operation → any `4xx` **and** the state is unchanged when read back.
