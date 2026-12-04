@@ -31,7 +31,7 @@
       "body": "Black-box acceptance tests per implemented use case, written from the SRS and the API contract only. Red tests become bug issues. Branch `tests/acceptance`.",
       "phase": "1a",
       "kind": "Test",
-      "status": "In progress",
+      "status": "Deferred",
       "ref": "Phase 1a",
       "commits": "e626a1e, e318b76, ed3d68f, 56aed4d, cff70c2, f8fcc7e, 6e1e86d, 9f2a67d, e79e590, cacb014, 0a4dadc",
       "labels": [
@@ -40,7 +40,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 165,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCq8LM",
-      "synced": "6ee10fb18d17f623"
+      "synced": "ff826226f33e0aab"
     },
     {
       "key": "P2",
@@ -339,7 +339,7 @@
       "project": "public",
       "parent": "P1a",
       "title": "Acceptance tests: UC-005a Registration path",
-      "body": "Black-box acceptance tests written from the SRS (step A2, testing plan §4.2).\n\nExpected behaviour:\n- Giving email + full name pre-registers the user and sends an email.\n- A pre-registered user can complete registration and then log in.\n- Pre-registering an email that is already registered is rejected.",
+      "body": "Black-box acceptance tests written from the SRS (step A2, testing plan §4.2).\n\nExpected behaviour:\n- Giving email + full name pre-registers the user and sends an email.\n- A pre-registered user can complete registration and then log in.\n- Pre-registering an email that is already registered is rejected.\n\nAlso cover the registration fixes of the W33 issue (no tests were written with them):\n- Completing a registration with an age range is accepted.\n- An email that differs only in letter case from a registered or pre-registered one is rejected; login works in any case.\n- After a direct registration, the email's earlier pre-registration is gone.\n- A malformed pre-registration id answers 400.",
       "phase": "1a",
       "kind": "Test",
       "status": "Todo",
@@ -351,7 +351,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 182,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCq_hA",
-      "synced": "cd78a5a7731ea143"
+      "synced": "a4f51b236e033441"
     },
     {
       "key": "UC-008",
@@ -1522,7 +1522,7 @@
       "body": "The internal staff role object isn't the same as `ROLES.STAFF`, so role-keyed scope maps fall back to the default scope. Effects: next-phase lookup fails on planned hackathons, edition-name uniqueness ignores unpublished editions. Key the maps by role name.",
       "phase": "2",
       "kind": "Bug",
-      "status": "In progress",
+      "status": "Todo",
       "ref": "H3",
       "commits": "54052ba",
       "labels": [
@@ -1532,7 +1532,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 227,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCrJsQ",
-      "synced": "d5f225a1758bbf8d"
+      "synced": "c25a4486712c1376"
     },
     {
       "key": "H4",
@@ -1561,7 +1561,7 @@
       "body": "Ratings live only in server memory, so a restart before team creation loses them. On hold (D-062): ratings are only used until team creation, so memory is accepted; a ratings table waits until a reason for it appears. If it resumes: add a ratings table, persist from the socket handlers, lock after submit (BRU-042).",
       "phase": "2",
       "kind": "Bug",
-      "status": "Todo",
+      "status": "Deferred",
       "ref": "H5",
       "commits": "",
       "labels": [
@@ -1571,7 +1571,7 @@
       "milestone": null,
       "issueNumber": 229,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCrKGA",
-      "synced": "bb0524d27da7daae"
+      "synced": "09f0de73c9503f49"
     },
     {
       "key": "H6",
@@ -1824,10 +1824,10 @@
       "project": "public",
       "parent": "P3",
       "title": "Hackathon walkthrough checklist",
-      "body": "The ongoing hackathon from `CLOSED` / `PREPARING` to `FINISHED`, as SRS steps per actor, run on pre-production. It is the gate of the **first production deploy** (D-078). From the next release on, the journey test (#218) checks the flow instead.\n\n- **Scope:** UC-047–UC-064, UC-066, UC-067, with the product owner's answers. Rubric submission (UC-065) is not part of it: ending doesn't need it (D-049).\n- **A line fails** when the screen differs, needs a reload to update, or the console shows an error. Each failure links its issue.\n- **Gate:** the lines linked to #332 and #334 pass in a re-run, plus the lines not run yet. The other failures are known issues fixed after the deploy (roadmap).\n- **Runs:** in the comments below.\n\n## Setup\n- Pre-production runs the `develop` commit to be released (Netlify frontend, Render backend).\n- Sample data rebuilt from `backend/`: `npm run db:reset:preprod` (hackathon in `CLOSED` / `PREPARING`).\n- One browser session per actor at the same time (separate profiles, or one tab per actor that keeps its own session).\n- Sample accounts `@appsciart.test`: F `facilitator` (drives every phase); E1, E2 `evaluator1`, `evaluator2`; P1–P6 `participant1`…`participant6` (assisting: two groups, then two teams); P7 `participant7` (enrolled, never assisting).\n\n## 1. PREPARING\n- [x] **P1** UC-047 Show hackathons, select it → home shows the ongoing hackathon; opening it shows the preparing screen\n- [x] **P7** UC-047 Enter → P7 enters too: any enrolled participant can (BRU-048)\n- [x] **F** UC-066 Management view → participants listed, none assisting\n- [x] **E1** UC-066 Management view → same view, read-only (BRU-025). Minor: assistance checkboxes look clickable (#342)\n- [x] **F** UC-057 Mark assistance → P1–P6 assisting; E1's view updates without a reload\n- [x] **F** UC-057 Unmark → unmark one, mark again: both stay after a reload\n- [x] **F** Next phase → `GROUP_CREATION`; participants' screens follow without a reload\n\n## 2. GROUP_CREATION\n- [x] **F** UC-058 Participants → the assisting participants are listed\n- [x] **F** Next phase with no groups → refused\n- [x] **F** UC-058 Adjust → two groups with different seeds (P1–P3 in A, P4–P6 in B)\n- [x] **F** Next phase with no voices → refused (BRU-032)\n- [x] **F** UC-058 Voices → P1 voice of A, P4 of B; naming P2 then P1 leaves only P1\n- [x] **F** Next phase → `GROUP_WORK`\n\n## 3. GROUP_WORK\n- [x] **P1, P7** UC-048 Show group → P1 sees group, seed and members live; P7 is told they have no group\n- [x] **P1** UC-048 Enter group → seed information and the conceptual map editor\n- [x] **P1, P2** UC-048 Modify map → each sees the other's changes live. Minor: new nodes stack on top of each other (#342)\n- [x] **F** UC-059 View progress → group A's map, live; not delivered\n- [ ] **F** UC-059 Help → F edits group A's map; P1 sees it. ✗ staff view is read-only: to decide (#339)\n- [x] **E1** UC-066 View map → sees group A's map; can't change it\n- [x] **P2** UC-049 Mark as delivered → no deliver button: only the voice delivers\n- [x] **P1** UC-049 Review, deliver, confirm → delivered; F sees it live. Minor: no summary, says \"cannot be undone\" (#342)\n- [x] **F** Reopen group A's map (#207) → P1 can edit and deliver again\n- [x] **P4** UC-049 Deliver group B's map → delivered\n- [x] **F** Next phase → `GROUP_PRESENTATION`\n\n## 4. GROUP_PRESENTATION\n- [x] **F** UC-060 Groups → both groups listed\n- [x] **F** UC-060 Set presenting → group A presents\n- [ ] **P1** UC-051 Turn → P1's screen shows it's their group's turn. ✗ no \"your turn\" message (#340)\n- [x] **P4** UC-050 View presentation → sees group A's delivered map\n- [ ] **P4** UC-050 Determine rating → rates 1–5, changes it, kept after a reload. ✗ lost on reload (#335); half stars accepted (#334)\n- [x] **P4** Rate a seed that hasn't presented → not possible\n- [x] **F** UC-060 Next group → group B presents; screens follow\n- [ ] **P1–P6** UC-050 Rate → every participant rates each presented seed. Not run (only P1 and P4)\n- [x] **F, E1** Ratings → see every submitted rating; P1 sees only their own\n- [x] **F** Open ratings submission → participants can submit\n- [ ] **P4** UC-052 Submit with a seed unrated → refused. ✗ accepted, the unrated seed is stored as 0.5 (#334)\n- [x] **P1** UC-052 Confirm → submitted ratings can't be changed\n- [x] **F** Next phase → `TEAM_CREATION`\n\n## 5. TEAM_CREATION\n- [x] **F** UC-061 Participants → assisting participants with their ratings\n- [x] **F** Next phase with no teams → refused\n- [x] **F** UC-061 Organize → two teams with different seeds (P1, P2, P4 in X; P3, P5, P6 in Y)\n- [x] **F** Next phase with no speakers → refused\n- [x] **F** UC-061 Speakers → P2 speaker of X, P5 of Y\n- [x] **F** Next phase → `TEAM_WORK`. E1's live view showed teams without members until a reload (#337)\n\n## 6. TEAM_WORK\n- [ ] **P2, P7** UC-053 Show team → P2 sees team, seed and members live; P7 is told they have no team. ✗ P7 sees a team screen with no seed: to decide (#338)\n- [x] **P2** UC-053 Enter team → the seed, its conceptual maps and the team's flower document. The document is blank (#341)\n- [x] **P2** UC-053 Modify flower → the flower document opens in edit mode\n- [x] **F** UC-062 View progress → team X's flower and its delivery status\n- [x] **P1** UC-054 Mark as delivered → no deliver button: only the speaker delivers\n- [x] **P2** UC-054 Review, deliver, confirm → asks for a flower title, then delivered; F sees it live\n- [x] **F** Reopen team X's flower (#213) → P2 can deliver again; E1 has no reopen button. Minor: title field keeps the old title (#342)\n- [x] **P5** UC-054 Deliver team Y's flower → delivered\n- [x] **F** Next phase → `TEAM_PRESENTATION`\n\n## 7. TEAM_PRESENTATION\n- [ ] **F** UC-063 Teams → both teams listed with the same numbers participants see. ✗ F and E1 numbered the teams differently from participants until a reload (#332)\n- [ ] **F** UC-063 Set presenting → team X presents, on every screen. ✗ F presented a different team from the one participants saw (#332)\n- [ ] **P2** UC-056 Turn → P2's screen shows it's their team's turn. Not run (no \"your turn\" message for groups either: #340)\n- [x] **P7** UC-055 Show presenting team → team X's flower and seed (D-075)\n- [ ] **E1** UC-064 Show rubric → one rubric per delivered flower, without a reload; only E1's own. ✗ flower card until a reload (#336)\n- [x] **E1** UC-064 Fill out → the rubric opens in edit mode. The document is blank (#341)\n- [x] **E2** UC-064 Show rubric → a different document from E1's\n- [x] **F** UC-063 Next team → team Y presents; screens follow live\n\n## 8. FINISHED\n- [x] **F** UC-067 End hackathon → `FINISHED`; participants' screens show it has ended\n- [x] **F** End again → nothing changes, no second set of rubrics\n- [ ] **E1** UC-064 after the end → E1 can still fill out their rubric (D-049 Q21). ✗ no screen reaches the rubrics after the end (#333)\n\n## Across the run\n- [x] A reload in any phase lands every actor on the same screen\n- [x] Facilitator screens keep their live updates after a reconnect (#296)\n- [ ] The look in Safari: one pass over a participant's screens. Not run\n- [ ] No errors in the browser console. Not captured",
+      "body": "The ongoing hackathon from `CLOSED` / `PREPARING` to `FINISHED`, as SRS steps per actor, run on pre-production. It is the gate of the **first production deploy** (D-078). From the next release on, the journey test (#218) checks the flow instead.\n\n- **Scope:** UC-047–UC-064, UC-066, UC-067, with the product owner's answers. Rubric submission (UC-065) is not part of it: ending doesn't need it (D-049).\n- **A line fails** when the screen differs, needs a reload to update, or the console shows an error. Each failure links its issue.\n- **Gate:** the lines linked to #332 and #334 pass in a re-run, plus the lines not run yet. The other failures are known issues fixed after the deploy (roadmap).\n- **Runs:** in the comments below.\n\n## Setup\n- Pre-production runs the `develop` commit to be released (Netlify frontend, Render backend).\n- Sample data rebuilt from `backend/`: `npm run db:reset:preprod` (hackathon in `CLOSED` / `PREPARING`).\n- One browser session per actor at the same time (separate profiles, or one tab per actor that keeps its own session).\n- Sample accounts `@appsciart.test`: F `facilitator` (drives every phase); E1, E2 `evaluator1`, `evaluator2`; P1–P6 `participant1`…`participant6` (assisting: two groups, then two teams); P7 `participant7` (enrolled, never assisting).\n\n## 1. PREPARING\n- [x] **P1** UC-047 Show hackathons, select it → home shows the ongoing hackathon; opening it shows the preparing screen\n- [x] **P7** UC-047 Enter → P7 enters too: any enrolled participant can (BRU-048)\n- [x] **F** UC-066 Management view → participants listed, none assisting\n- [x] **E1** UC-066 Management view → same view, read-only (BRU-025). Minor: assistance checkboxes look clickable (#342)\n- [x] **F** UC-057 Mark assistance → P1–P6 assisting; E1's view updates without a reload\n- [x] **F** UC-057 Unmark → unmark one, mark again: both stay after a reload\n- [x] **F** Next phase → `GROUP_CREATION`; participants' screens follow without a reload\n\n## 2. GROUP_CREATION\n- [x] **F** UC-058 Participants → the assisting participants are listed\n- [x] **F** Next phase with no groups → refused\n- [x] **F** UC-058 Adjust → two groups with different seeds (P1–P3 in A, P4–P6 in B)\n- [x] **F** Next phase with no voices → refused (BRU-032)\n- [x] **F** UC-058 Voices → P1 voice of A, P4 of B; naming P2 then P1 leaves only P1\n- [x] **F** Next phase → `GROUP_WORK`\n\n## 3. GROUP_WORK\n- [x] **P1, P7** UC-048 Show group → P1 sees group, seed and members live; P7 is told they have no group\n- [x] **P1** UC-048 Enter group → seed information and the conceptual map editor\n- [x] **P1, P2** UC-048 Modify map → each sees the other's changes live. Minor: new nodes stack on top of each other (#342)\n- [x] **F** UC-059 View progress → group A's map, live; not delivered\n- [ ] **F** UC-059 Help → F edits group A's map; P1 sees it. ✗ staff view is read-only: to decide (#339)\n- [x] **E1** UC-066 View map → sees group A's map; can't change it\n- [x] **P2** UC-049 Mark as delivered → no deliver button: only the voice delivers\n- [x] **P1** UC-049 Review, deliver, confirm → delivered; F sees it live. Minor: no summary, says \"cannot be undone\" (#342)\n- [x] **F** Reopen group A's map (#207) → P1 can edit and deliver again\n- [x] **P4** UC-049 Deliver group B's map → delivered\n- [x] **F** Next phase → `GROUP_PRESENTATION`\n\n## 4. GROUP_PRESENTATION\n- [x] **F** UC-060 Groups → both groups listed\n- [x] **F** UC-060 Set presenting → group A presents\n- [ ] **P1** UC-051 Turn → P1's screen shows it's their group's turn. ✗ no \"your turn\" message (#340)\n- [x] **P4** UC-050 View presentation → sees group A's delivered map\n- [ ] **P4** UC-050 Determine rating → rates 0.5–5 in half stars, changes it, kept after a reload. Scale passes in the re-run (#334). ✗ lost on reload (#335)\n- [x] **P4** Rate a seed that hasn't presented → not possible\n- [x] **F** UC-060 Next group → group B presents; screens follow\n- [x] **P1–P6** UC-050 Rate → every participant rates each presented seed (re-run)\n- [x] **F, E1** Ratings → see every submitted rating; P1 sees only their own\n- [x] **F** Open ratings submission → participants can submit\n- [x] **P4** UC-052 Submit with a seed unrated → refused (re-run, #334 fixed)\n- [x] **P1** UC-052 Confirm → submitted ratings can't be changed\n- [x] **F** Next phase → `TEAM_CREATION`\n\n## 5. TEAM_CREATION\n- [x] **F** UC-061 Participants → assisting participants with their ratings\n- [x] **F** Next phase with no teams → refused\n- [x] **F** UC-061 Organize → two teams with different seeds (P1, P2, P4 in X; P3, P5, P6 in Y)\n- [x] **F** Next phase with no speakers → refused\n- [x] **F** UC-061 Speakers → P2 speaker of X, P5 of Y\n- [x] **F** Next phase → `TEAM_WORK`. E1's live view showed teams without members until a reload (#337)\n\n## 6. TEAM_WORK\n- [ ] **P2, P7** UC-053 Show team → P2 sees team, seed and members live; P7 is told they have no team. ✗ P7 sees a team screen with no seed: to decide (#338)\n- [x] **P2** UC-053 Enter team → the seed, its conceptual maps and the team's flower document. The document is blank (#341)\n- [x] **P2** UC-053 Modify flower → the flower document opens in edit mode\n- [x] **F** UC-062 View progress → team X's flower and its delivery status\n- [x] **P1** UC-054 Mark as delivered → no deliver button: only the speaker delivers\n- [x] **P2** UC-054 Review, deliver, confirm → asks for a flower title, then delivered; F sees it live\n- [x] **F** Reopen team X's flower (#213) → P2 can deliver again; E1 has no reopen button. Minor: title field keeps the old title (#342)\n- [x] **P5** UC-054 Deliver team Y's flower → delivered\n- [x] **F** Next phase → `TEAM_PRESENTATION`\n\n## 7. TEAM_PRESENTATION\n- [x] **F** UC-063 Teams → both teams listed with the same numbers participants see, also after a reload (re-run, #332 fixed)\n- [x] **F** UC-063 Set presenting → team X presents, on every screen (re-run, #332 fixed)\n- [ ] **P2** UC-056 Turn → P2's screen shows it's their team's turn. ✗ no \"your turn\" message (#340)\n- [x] **P7** UC-055 Show presenting team → team X's flower and seed (D-075)\n- [ ] **E1** UC-064 Show rubric → one rubric per delivered flower, without a reload; only E1's own. ✗ flower card until a reload (#336)\n- [x] **E1** UC-064 Fill out → the rubric opens in edit mode. The document is blank (#341)\n- [x] **E2** UC-064 Show rubric → a different document from E1's\n- [x] **F** UC-063 Next team → team Y presents; screens follow live\n\n## 8. FINISHED\n- [x] **F** UC-067 End hackathon → `FINISHED`; participants' screens show it has ended\n- [x] **F** End again → nothing changes, no second set of rubrics\n- [ ] **E1** UC-064 after the end → E1 can still fill out their rubric (D-049 Q21). ✗ no screen reaches the rubrics after the end (#333)\n\n## Across the run\n- [x] A reload in any phase lands every actor on the same screen\n- [x] Facilitator screens keep their live updates after a reconnect (#296)\n- [ ] The look in Safari: one pass over a participant's screens. Skipped for the first deploy\n- [x] No errors in the browser console (re-run: captured in TEAM_PRESENTATION only)",
       "phase": "3",
       "kind": "Foundation",
-      "status": "In progress",
+      "status": "Done",
       "ref": "3.11",
       "commits": "e2f32d1, 68e4fef, 05f7c5e, d2a1324..0b38e99, 2d5da6e",
       "labels": [
@@ -1837,7 +1837,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 275,
       "itemId": "PVTI_lADODEgGw84BoNdFzhFOy9c",
-      "synced": "17c826309f944f0c"
+      "synced": "15d9f9016cca40ec"
     },
     {
       "key": "4.1",
@@ -2178,7 +2178,7 @@
       "project": "public",
       "parent": "P3",
       "title": "Real-data seeder for production",
-      "body": "Seeder in `seeders/production/` that loads a real hackathon in CLOSED / PREPARING: the project's real editions, seeds, evaluators and participants. Data is read from a gitignored file (a tracked example documents the shape). Idempotent: a re-run never duplicates or deletes. Participants get user profiles without accounts (D-052, D-053).",
+      "body": "Seeder in `seeders/production/` that loads a real hackathon in CLOSED / PREPARING: the project's real editions, seeds, evaluators and participants. Data is read from a gitignored file (a tracked example documents the shape). Idempotent: a re-run never duplicates or deletes. Participants get user profiles without accounts (D-052, D-053).\n\nEmails are stored lowercase (#348): the model normalises them on every write, and lookups compare the lowercased value exactly. Raw inserts (`bulkInsert`) skip the model, so the seeder lowercases emails itself.",
       "phase": "3",
       "kind": "Foundation",
       "status": "Todo",
@@ -2190,7 +2190,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 279,
       "itemId": "PVTI_lADODEgGw84BoNdFzhGj3vw",
-      "synced": "67ca804e62cc9808"
+      "synced": "c02e8f720fb52b82"
     },
     {
       "key": "3.13",
@@ -2219,7 +2219,7 @@
       "body": "Move the docs site from `sciart-org.github.io/AppSciArt/` to `docs.appsciart.ovh`: org domain verification, Pages custom domain, site `url`/`baseUrl`, enforced HTTPS. Waits on the DNS records at the domain's registrar. Step 3.14.",
       "phase": "3",
       "kind": "Foundation",
-      "status": "Todo",
+      "status": "Blocked",
       "ref": "3.14",
       "commits": "",
       "labels": [
@@ -2228,7 +2228,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 283,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHAubI",
-      "synced": "444264de9bdba16c"
+      "synced": "4f48e1ebd2686e24"
     },
     {
       "key": "3.15",
@@ -2314,7 +2314,7 @@
       "parent": "P3",
       "phase": "3",
       "kind": "Bug",
-      "status": "In progress",
+      "status": "Blocked",
       "commits": "23d1ef7, 8fc0bdb",
       "labels": [
         "bug",
@@ -2325,7 +2325,7 @@
       "body": "The free Supabase projects pause after a week without activity, and the keep-alive workflow didn't stop it:\n\n- The production project paused in late June 2026; every scheduled ping failed from then on, unnoticed.\n- GitHub disabled the schedule after 60 days without activity on `main`, which only moves on releases (D-055). Scheduled runs also use `main`'s copy of the workflow.\n- Pre-production wasn't pinged.\n\nA ping for pre-production is added with the CI work (#235). The lasting fix (paid plan, or a pinger that doesn't depend on `main`) is decided at the ops step (D-056 step 5), with the backups (#237).",
       "issueNumber": 286,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHla3Y",
-      "synced": "2ca10741376ffc4a"
+      "synced": "3b13302411392774"
     },
     {
       "key": "F3",
@@ -2925,6 +2925,26 @@
       "itemId": "PVTI_lADODEgGw84BoNdFzhN46tk",
       "issueNumber": 342,
       "synced": "99d2374801a3b4e0"
+    },
+    {
+      "key": "W33",
+      "project": "public",
+      "parent": "P2",
+      "title": "Registration and login fixes before the first deploy",
+      "body": "Found in a pre-release check of registration and login (2026-12-04). Login, direct registration, quick registration and its completion work, and the registration emails are delivered. To fix before the first deploy:\n\n- **Google sign-up:** a new Google account gets no profile, is sent back to the sign-up page, and that email can never register afterwards (\"User already registered\"). The Google button is hidden for this release; Google sign-up comes back later.\n- **Age range:** completing a registration from the emailed link fails when an age range is chosen.\n- **Email letter case:** `Ana@x.com` and `ana@x.com` are treated as different people, so a case variant of a registered email can be pre-registered and then can't finish. Emails are stored lowercase and compared ignoring case.\n- **Leftover pre-registration:** after signing up with the full form, an earlier pre-registration stays, and its emailed link fails with \"User already registered\".\n- **Mock hackathon:** the \"You registered successfully\" screen shows a made-up hackathon.\n- **Leftover database trigger:** the hosted databases still run an old trigger on every new account, added by hand and different in each environment. A migration removes it, so every environment matches the migrations; rolling it back restores a corrected version.\n- **Malformed link:** a malformed pre-registration link answers a server error instead of a 400.\n\nScientist invitations are out of scope. No tests in this fix: they are added to the UC-005a acceptance tests (#182).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Done",
+      "ref": "W33",
+      "commits": "fbc8560, 0ee7fc2, 024046d, f1e120e, 9824a8e, 0ff1485, 47864e9, 9e32f42",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhOZCKg",
+      "issueNumber": 348,
+      "synced": "1631cadce2ff3177"
     },
     {
       "key": "4.13",

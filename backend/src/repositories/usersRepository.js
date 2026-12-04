@@ -1,6 +1,7 @@
 import { Op } from 'sequelize'
 import { UserProfile } from '../models/UserProfile.js'
 import { ROLES } from '../services/Roles.js'
+import { normalizeEmail } from '../models/modelUtils.js'
 
 export async function getMinimalUserProfile (userId) {
   return UserProfile.findByPk(userId, {
@@ -21,9 +22,7 @@ export async function getUserProfileByEmail (email) {
   if (!email) return null
 
   return UserProfile.findOne({
-    where: {
-      email
-    }
+    where: { email: normalizeEmail(email) }
   })
 }
 

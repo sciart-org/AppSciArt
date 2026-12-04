@@ -88,6 +88,13 @@ earlySignup:
     tags: [Auth]
     summary: Get pre-registration details
     operationId: getEarlySignup
+    parameters:
+      - name: earlySignupId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
     responses:
       "200":
         description: Pre-registration details

@@ -57,6 +57,7 @@ export default function CompleteRegistration() {
         gender: toEnumValue(formData.gender),
         affiliations: itemsToUpperCase(formData.affiliations),
         areasOfInterest: itemsToUpperCase(formData.areasOfInterest),
+        ageRange: toEnumValue(formData.ageRange),
       },
       onSuccess: (data) => {
         setFormData(initialFormData);

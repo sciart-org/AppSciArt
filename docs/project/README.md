@@ -9,9 +9,10 @@ Security work is tracked privately and only described here in generic terms unti
 ## Now
 - **Milestone:** Hackathon in production (D-052, D-056, D-078, D-079, `roadmap.md`): the flow CLOSED / PREPARING → FINISHED ready
   in production
-- **Done:** Hackathon MVP on pre-production (D-048–D-051); CI with a test baseline and branch protection (D-055)
-- **Now:** the re-run of the checklist (#275), after the walkthrough fixes that block the deploy (#332, #334)
-- **Next:** the first deploy, with staff accounts made by hand (D-079); right after it,
+- **Done:** Hackathon MVP on pre-production (D-048–D-051); CI with a test baseline and branch protection (D-055);
+  walkthrough checklist on pre-production (#275); registration and login fixes from the pre-release check (#348)
+- **Now:** the first deploy, with staff accounts made by hand (D-079)
+- **Next:** right after the deploy,
   the legal documents and the first testers' guide (3.16, 3.15); then the journey test (#218) and the seeder (#279)
   (D-078)
 - **Paused:** Phase 1a after UC-006 / UC-007; next there: FRQ-001 authentication
