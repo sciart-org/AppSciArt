@@ -44,6 +44,8 @@ After the deploy, each before its deadline (D-078):
 - [ ] Maps and flowers store their hackathon (D-080): before two hackathons share a seed
 - [ ] Other walkthrough findings: #335, #336, #337, #340, #342 (bugs); #338, #339, #341 (to decide)
 - [ ] `.env.example` per package (#236)
+- [ ] Emails unique regardless of letter case in the database (unique index on `lower(email)` or `citext`); today
+  the models store them lowercase
 - [ ] Rest of the hardening for this milestone (tracked privately)
 - [ ] Stretch: PLANNED → CLOSED (#225)
 - Out of scope: #228, #226, ratings persistence (#229), minor bugs, loading past editions (Phase 5d)
@@ -72,7 +74,8 @@ Tracked privately; described here only once released, in one issue per productio
 - [ ] #227 Scope maps keyed by `role.name` (internal role is already `ROLES.STAFF`)
 - [ ] #228 Migration: drop `evaluators_userProfileId_unique`
 - On hold (D-062): #229 `seed_ratings` table; ratings stay in memory until a reason to store them appears
-- [ ] #230 Migrations: seed state enum/default (convert `IN_BLANK` rows), `Edition.name` unique, `user_profiles.id` default, FK indexes; fix `handle_new_user.sql` (`authId`)
+- [ ] #230 Migrations: seed state enum/default (convert `IN_BLANK` rows), `Edition.name` unique, `user_profiles.id` default, FK indexes. The `handle_new_user` trigger is dropped (D-087) and comes back only with
+  Google sign-up
 - [ ] #231 Frontend `socket.off` cleanups + functional `setState` in `HackathonManagement`
 - [ ] #232 `authService` null guard; email regex (escape `-`); `customErrorHandler` null body; `joinMeHackathon` nesting; `EditionActionButton`; `Carousel`
 - Verify: PLANNED→OPEN→CLOSED→phases→FINISHED; meet link only ONLINE/HYBRID; evaluator in 2 hackathons; ratings survive restart; `db:migrate:test` + down/up round-trip

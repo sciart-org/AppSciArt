@@ -98,6 +98,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-081 | 2026-11-30 | Docs | Answers about requirements (who may, when, what a response holds) go only into `clarifications/`, each section naming who answered and when; their history is git. Only answers that force a design choice costly to reverse also get a row. ([details](#d-081)) | the product owner answer part of D-068 | in force |
 | D-082 | 2026-11-30 | Testing | Access rules are tested only in each use case's brief (a guest case and a wrong-role case per restricted operation); no separate RBAC matrix. Plan §4.10 becomes a checklist that every restricted operation has both cases in some brief. ([details](#d-082)) | — | in force |
 | D-086 | 2026-12-02 | Architecture | A user who is staff or evaluator and also enrolled in a hackathon uses one view at a time in the hackathon page, with a switch (Management / My participation). Each real-time connection enters the hackathon as one role, asked for by the screen and accepted by the server only if the user holds it there; with none asked for, the highest role is used (staff > evaluator > participant). The view is kept in the URL, so separate tabs also work. REST rights stay the sum of the user's roles. ([details](#d-086)) | — | in force |
+| D-087 | 2026-12-04 | Auth | Google sign-up is hidden in the first release: the button is removed from sign-in and sign-up, while the component, the backend route and the callback page stay. User profiles are created only by the backend: a reversible migration drops the hand-made `on_auth_user_created` trigger and `profiles.handle_new_user()`, which the hosted databases still ran in different versions, so every environment matches the migrations. Google sign-up comes back with its own profile step (#230). ([details](#d-087)) | — | in force |
 
 ## Details
 
@@ -681,3 +682,18 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
   - [Middlewares](https://socket.io/docs/v4/middlewares/) and
     [The Socket instance](https://socket.io/docs/v4/server-socket-instance/) (socket.io v4 docs, current as of
     2026): authorization and state belong to each connection (`socket.data`), checked on the server.
+
+### D-087
+- Why: a new Google account got no profile, so that email could never register.
+  - The trigger was left out of the migrations in July 2025.
+  - Pre-production's version only adds a pre-registration; production's inserts a profile without `authId`.
+  - Rebuilding the flow before the first deploy would take about half a day and touch the account-check middleware
+    (user, 2026-12-04).
+- Rollback: the migration's `down()` recreates a corrected trigger (fills `authId`, lowercases the email,
+  `ON CONFLICT DO NOTHING`, adds the provider pre-registration).
+- Not adopted:
+  - Keeping a trigger (Supabase's documented pattern): if it fails, every sign-up fails, and the backend already
+    creates the profile within the registration's transaction.
+  - Building Google sign-up now: see Why.
+- Sources: [Supabase, User Management](https://supabase.com/docs/guides/auth/managing-user-data) (docs, 2026): the
+  trigger pattern, and its warning that a failing trigger blocks sign-ups.

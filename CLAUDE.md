@@ -73,6 +73,9 @@ The layers are controllers → services → repositories → models:
 
   Role tables live in `models/roles/`. Repositories pick a Sequelize scope per role (e.g. `HACKATHON_SCOPE_BY_ROLE` in `hackathonsRepository.js`) to control which fields and rows each role sees.
 - **Models**: registered in `models/index.js`, with join tables in `models/intermediate/`. The schema changes only through migrations in `src/migrations/`; never alter tables by hand.
+  - Emails are stored lowercase: the `UserProfile` and `EarlySignup` setters normalise them (`normalizeEmail` in
+    `models/modelUtils.js`), and lookups compare the lowercased value exactly. Raw inserts (`bulkInsert`) lowercase
+    them themselves.
 - **Hackathon lifecycle** uses the state pattern in `src/states/` (PLANNED → OPEN → CLOSED → FINISHED). Phase changes are broadcast over sockets (`sockets/hackathonPhases.js`).
 - **Sockets** (`src/sockets/`): socket.io with JWT authorization, used for diagramming (conceptual maps) and group/team presentations.
 - **Integrations**:
