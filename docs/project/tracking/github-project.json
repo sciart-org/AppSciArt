@@ -2934,9 +2934,9 @@
       "body": "Found in a pre-release check of registration and login (2026-12-04). Login, direct registration, quick registration and its completion work, and the registration emails are delivered. To fix before the first deploy:\n\n- **Google sign-up:** a new Google account gets no profile, is sent back to the sign-up page, and that email can never register afterwards (\"User already registered\"). The Google button is hidden for this release; Google sign-up comes back later.\n- **Age range:** completing a registration from the emailed link fails when an age range is chosen.\n- **Email letter case:** `Ana@x.com` and `ana@x.com` are treated as different people, so a case variant of a registered email can be pre-registered and then can't finish. Emails are stored lowercase and compared ignoring case.\n- **Leftover pre-registration:** after signing up with the full form, an earlier pre-registration stays, and its emailed link fails with \"User already registered\".\n- **Mock hackathon:** the \"You registered successfully\" screen shows a made-up hackathon.\n- **Leftover database trigger:** the hosted databases still run an old trigger on every new account, added by hand and different in each environment. A migration removes it, so every environment matches the migrations; rolling it back restores a corrected version.\n- **Malformed link:** a malformed pre-registration link answers a server error instead of a 400.\n\nScientist invitations are out of scope. No tests in this fix: they are added to the UC-005a acceptance tests (#182).",
       "phase": "2",
       "kind": "Bug",
-      "status": "In progress",
+      "status": "Done",
       "ref": "W33",
-      "commits": "fbc8560, 0ee7fc2, 024046d, f1e120e, 9824a8e, 0ff1485, 47864e9",
+      "commits": "fbc8560, 0ee7fc2, 024046d, f1e120e, 9824a8e, 0ff1485, 47864e9, 9e32f42",
       "labels": [
         "bug",
         "hackathon-prod"
@@ -2944,7 +2944,7 @@
       "milestone": "v1.0.0",
       "itemId": "PVTI_lADODEgGw84BoNdFzhOZCKg",
       "issueNumber": 348,
-      "synced": "420d9b120cab816b"
+      "synced": "1631cadce2ff3177"
     },
     {
       "key": "4.13",

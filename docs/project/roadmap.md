@@ -25,7 +25,7 @@ Before the deploy:
   (ratings submitted with a seed unrated or off the 1–5 scale)
 - [x] Walkthrough checklist #275 on pre-production (the gate): run with browser automation; first run
   2026-12-01, re-run after the fixes passed 2026-12-04 (Safari pass skipped for the first deploy)
-- [ ] Registration and login fixes from the pre-release check #348 (Google sign-up hidden for now; tests go with
+- [x] Registration and login fixes from the pre-release check #348 (Google sign-up hidden for now; tests go with
   the UC-005a acceptance tests #182)
 - [ ] Staff accounts created by hand in production (D-079), production env check (no sample account), then
   production deploy
