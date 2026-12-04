@@ -31,7 +31,7 @@
       "body": "Black-box acceptance tests per implemented use case, written from the SRS and the API contract only. Red tests become bug issues. Branch `tests/acceptance`.",
       "phase": "1a",
       "kind": "Test",
-      "status": "In progress",
+      "status": "Deferred",
       "ref": "Phase 1a",
       "commits": "e626a1e, e318b76, ed3d68f, 56aed4d, cff70c2, f8fcc7e, 6e1e86d, 9f2a67d, e79e590, cacb014, 0a4dadc",
       "labels": [
@@ -40,7 +40,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 165,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCq8LM",
-      "synced": "6ee10fb18d17f623"
+      "synced": "ff826226f33e0aab"
     },
     {
       "key": "P2",
@@ -1561,7 +1561,7 @@
       "body": "Ratings live only in server memory, so a restart before team creation loses them. On hold (D-062): ratings are only used until team creation, so memory is accepted; a ratings table waits until a reason for it appears. If it resumes: add a ratings table, persist from the socket handlers, lock after submit (BRU-042).",
       "phase": "2",
       "kind": "Bug",
-      "status": "Todo",
+      "status": "Deferred",
       "ref": "H5",
       "commits": "",
       "labels": [
@@ -1571,7 +1571,7 @@
       "milestone": null,
       "issueNumber": 229,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCrKGA",
-      "synced": "bb0524d27da7daae"
+      "synced": "09f0de73c9503f49"
     },
     {
       "key": "H6",
@@ -2219,7 +2219,7 @@
       "body": "Move the docs site from `sciart-org.github.io/AppSciArt/` to `docs.appsciart.ovh`: org domain verification, Pages custom domain, site `url`/`baseUrl`, enforced HTTPS. Waits on the DNS records at the domain's registrar. Step 3.14.",
       "phase": "3",
       "kind": "Foundation",
-      "status": "Todo",
+      "status": "Blocked",
       "ref": "3.14",
       "commits": "",
       "labels": [
@@ -2228,7 +2228,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 283,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHAubI",
-      "synced": "444264de9bdba16c"
+      "synced": "4f48e1ebd2686e24"
     },
     {
       "key": "3.15",
@@ -2314,7 +2314,7 @@
       "parent": "P3",
       "phase": "3",
       "kind": "Bug",
-      "status": "In progress",
+      "status": "Blocked",
       "commits": "23d1ef7, 8fc0bdb",
       "labels": [
         "bug",
@@ -2325,7 +2325,7 @@
       "body": "The free Supabase projects pause after a week without activity, and the keep-alive workflow didn't stop it:\n\n- The production project paused in late June 2026; every scheduled ping failed from then on, unnoticed.\n- GitHub disabled the schedule after 60 days without activity on `main`, which only moves on releases (D-055). Scheduled runs also use `main`'s copy of the workflow.\n- Pre-production wasn't pinged.\n\nA ping for pre-production is added with the CI work (#235). The lasting fix (paid plan, or a pinger that doesn't depend on `main`) is decided at the ops step (D-056 step 5), with the backups (#237).",
       "issueNumber": 286,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHla3Y",
-      "synced": "2ca10741376ffc4a"
+      "synced": "3b13302411392774"
     },
     {
       "key": "F3",
@@ -2936,7 +2936,7 @@
       "kind": "Bug",
       "status": "In progress",
       "ref": "W33",
-      "commits": "fbc8560, 0ee7fc2, 024046d",
+      "commits": "fbc8560, 0ee7fc2, 024046d, f1e120e",
       "labels": [
         "bug",
         "hackathon-prod"
@@ -2944,7 +2944,7 @@
       "milestone": "v1.0.0",
       "itemId": "PVTI_lADODEgGw84BoNdFzhOZCKg",
       "issueNumber": 348,
-      "synced": "7e68c84b9cec85d8"
+      "synced": "48eddc114092ba16"
     },
     {
       "key": "4.13",

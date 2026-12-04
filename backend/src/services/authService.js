@@ -31,6 +31,7 @@ export async function directRegister (body) {
 
   const id = data.user.id
   const createdUserProfile = await createUserProfile({ authId: id, ...body })
+  await AuthRepository.removePreRegistrationByEmail(body.email)
   const roles = await getUserRoles(createdUserProfile.id)
 
   return {
