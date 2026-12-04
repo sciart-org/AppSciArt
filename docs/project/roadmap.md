@@ -23,8 +23,8 @@ Before the deploy:
 - [x] A privacy fix for the production logs (tracked privately), quick form; the rest after the deploy
 - [x] Walkthrough fixes that block the deploy: #332 (team and group numbers can differ between screens), #334
   (ratings submitted with a seed unrated or off the 1–5 scale)
-- [ ] Walkthrough checklist #275 on pre-production (the gate): run with browser automation, the user plays the
-  actors needed at the same time; first run done 2026-12-01, re-run after the fixes
+- [x] Walkthrough checklist #275 on pre-production (the gate): run with browser automation; first run
+  2026-12-01, re-run after the fixes passed 2026-12-04 (Safari pass skipped for the first deploy)
 - [ ] Staff accounts created by hand in production (D-079), production env check (no sample account), then
   production deploy
   - After the deploy: open and close the issue listing the released security fixes (D-060)
