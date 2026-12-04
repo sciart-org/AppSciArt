@@ -1522,7 +1522,7 @@
       "body": "The internal staff role object isn't the same as `ROLES.STAFF`, so role-keyed scope maps fall back to the default scope. Effects: next-phase lookup fails on planned hackathons, edition-name uniqueness ignores unpublished editions. Key the maps by role name.",
       "phase": "2",
       "kind": "Bug",
-      "status": "In progress",
+      "status": "Todo",
       "ref": "H3",
       "commits": "54052ba",
       "labels": [
@@ -1532,7 +1532,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 227,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCrJsQ",
-      "synced": "d5f225a1758bbf8d"
+      "synced": "c25a4486712c1376"
     },
     {
       "key": "H4",
@@ -2936,7 +2936,7 @@
       "kind": "Bug",
       "status": "In progress",
       "ref": "W33",
-      "commits": "fbc8560, 0ee7fc2, 024046d, f1e120e",
+      "commits": "fbc8560, 0ee7fc2, 024046d, f1e120e, 9824a8e, 9824a8e",
       "labels": [
         "bug",
         "hackathon-prod"
@@ -2944,7 +2944,7 @@
       "milestone": "v1.0.0",
       "itemId": "PVTI_lADODEgGw84BoNdFzhOZCKg",
       "issueNumber": 348,
-      "synced": "48eddc114092ba16"
+      "synced": "9027dbf6c949079e"
     },
     {
       "key": "4.13",

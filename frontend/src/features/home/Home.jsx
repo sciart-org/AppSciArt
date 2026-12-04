@@ -1,12 +1,10 @@
 import AsterButton from "../../components/buttons/AsterButton.jsx";
 import SciArtProducts from "../../components/sciartProducts/SciArtProducts.jsx";
 import QuickRegisterBar from "./components/QuickRegisterBar.jsx";
-import { useEffect, useState } from "react";
-import useFetcher from "../../utils/useFetcher.js";
 import tokenService from "../../utils/token.service.js";
 import InspiringScientist from "../../components/roles/InspiringScientist.jsx";
 import Participant from "../../components/roles/Participant.jsx";
-import HackathonCard from "../../components/cards/HackathonCard.jsx";
+import NextHackathon from "../../components/cards/NextHackathon.jsx";
 
 function Roles() {
   return (
@@ -39,32 +37,6 @@ function MoreInfoSection() {
   );
 }
 
-function NextEvent() {
-  const [error, setError] = useState(null);
-  const { fetcher } = useFetcher(error, setError);
-  const [hackathon, setHackathon] = useState(null);
-
-  useEffect(() => {
-    fetcher({
-      url: "hackathons?filter=closest",
-      onSuccess: (data) => {
-        setHackathon(data);
-      },
-    });
-  }, []);
-
-  if (!hackathon) {
-    return <></>;
-  }
-
-  return (
-    <div style={{ justifyItems: "center", display: "inline-block" }}>
-      <h2 style={{ textAlign: "start" }}>Next event</h2>
-      <HackathonCard hackathon={hackathon} />
-    </div>
-  );
-}
-
 export default function Home() {
   const jwt = tokenService.getLocalAccessToken();
   return (
@@ -80,7 +52,7 @@ export default function Home() {
           <QuickRegisterBar />
         </>
       )}
-      <NextEvent />
+      <NextHackathon title="Next event" />
     </>
   );
 }
