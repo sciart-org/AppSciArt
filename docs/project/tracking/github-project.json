@@ -2178,7 +2178,7 @@
       "project": "public",
       "parent": "P3",
       "title": "Real-data seeder for production",
-      "body": "Seeder in `seeders/production/` that loads a real hackathon in CLOSED / PREPARING: the project's real editions, seeds, evaluators and participants. Data is read from a gitignored file (a tracked example documents the shape). Idempotent: a re-run never duplicates or deletes. Participants get user profiles without accounts (D-052, D-053).",
+      "body": "Seeder in `seeders/production/` that loads a real hackathon in CLOSED / PREPARING: the project's real editions, seeds, evaluators and participants. Data is read from a gitignored file (a tracked example documents the shape). Idempotent: a re-run never duplicates or deletes. Participants get user profiles without accounts (D-052, D-053).\n\nEmails are stored lowercase (#348): the model normalises them on every write, and lookups compare the lowercased value exactly. Raw inserts (`bulkInsert`) skip the model, so the seeder lowercases emails itself.",
       "phase": "3",
       "kind": "Foundation",
       "status": "Todo",
@@ -2190,7 +2190,7 @@
       "milestone": "v1.0.0",
       "issueNumber": 279,
       "itemId": "PVTI_lADODEgGw84BoNdFzhGj3vw",
-      "synced": "67ca804e62cc9808"
+      "synced": "c02e8f720fb52b82"
     },
     {
       "key": "3.13",
@@ -2936,7 +2936,7 @@
       "kind": "Bug",
       "status": "In progress",
       "ref": "W33",
-      "commits": "fbc8560, 0ee7fc2",
+      "commits": "fbc8560, 0ee7fc2, 024046d",
       "labels": [
         "bug",
         "hackathon-prod"
@@ -2944,7 +2944,7 @@
       "milestone": "v1.0.0",
       "itemId": "PVTI_lADODEgGw84BoNdFzhOZCKg",
       "issueNumber": 348,
-      "synced": "ccdadae960e9e6e1"
+      "synced": "7e68c84b9cec85d8"
     },
     {
       "key": "4.13",

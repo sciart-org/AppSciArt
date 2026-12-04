@@ -1,5 +1,6 @@
 import { DataTypes } from 'sequelize'
 import { sequelize } from '../config/sequelize.js'
+import { normalizeEmail } from './modelUtils.js'
 
 export const EarlySignup = sequelize.define(
   'early_signups',
@@ -10,7 +11,10 @@ export const EarlySignup = sequelize.define(
       primaryKey: true
     },
     email: {
-      type: DataTypes.STRING
+      type: DataTypes.STRING,
+      set (email) {
+        this.setDataValue('email', normalizeEmail(email))
+      }
     },
     isProvider: {
       type: DataTypes.BOOLEAN,

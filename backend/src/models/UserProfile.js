@@ -1,5 +1,6 @@
 import { DataTypes, Model } from 'sequelize'
 import { sequelize } from '../config/sequelize.js'
+import { normalizeEmail } from './modelUtils.js'
 
 export const UserProfile = sequelize.define(
   'user_profiles',
@@ -26,7 +27,10 @@ export const UserProfile = sequelize.define(
     },
     email: {
       type: DataTypes.STRING,
-      allowNull: false
+      allowNull: false,
+      set (email) {
+        this.setDataValue('email', normalizeEmail(email))
+      }
     },
     name: {
       type: DataTypes.STRING
