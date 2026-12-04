@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import tokenService from "../../utils/token.service";
-import Providers from "./components/Providers";
 import AsterButton from "../../components/buttons/AsterButton";
 import FormInput from "../../components/form/FormInput";
 import useFetcher from "../../utils/useFetcher";
@@ -79,7 +78,6 @@ export default function Login() {
             <text>Log in</text>
           </AsterButton>
         </form>
-        <Providers />
       </div>
     </div>
   );

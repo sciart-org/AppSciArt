@@ -1,5 +1,4 @@
 import React, { useContext, useState } from "react";
-import Providers from "./components/Providers";
 import RegistrationForm from "./components/RegistrationForm.jsx";
 import { RegistrationContext } from "./context/RegistrationContext.jsx";
 import tokenService from "../../utils/token.service.js";
@@ -68,7 +67,6 @@ export default function Register() {
           setFormData={setFormData}
           onSubmit={signUp}
         />
-        <Providers />
       </div>
     </div>
   );
