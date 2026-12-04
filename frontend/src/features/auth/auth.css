@@ -1,0 +1,78 @@
+.register-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+
+.register-form .input-box-container > * {
+  width: 24vw;
+}
+
+.register-form > .aster-button {
+  margin-top: 2.5rem;
+}
+
+.sign-up-icon-button {
+  background: none;
+  border: 0.1em solid var(--aster-dark-gray);
+  border-radius: 50%;
+  padding: 0.5em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sign-up-icon {
+  width: 3.5em;
+  height: 3.5em;
+}
+
+.registration-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 2rem;
+}
+
+.registration-success h2 {
+  margin-top: 0;
+}
+
+.registration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.registration-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem;
+  margin: 2.5rem 0;
+}
+
+.registration-option h3 {
+  margin-top: 0;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  color: var(--aster-darker-gray);
+  cursor: pointer;
+}
+
+.text-button:hover,
+.text-button:focus-visible {
+  color: #535bf2;
+}

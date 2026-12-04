@@ -1,8 +1,9 @@
 #root {
-  max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
 }
 
 .logo {
@@ -16,6 +17,16 @@
 }
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+.disable-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.empty-search {
+  color: var(--aster-mid-gray);
+  margin: 0;
 }
 
 @keyframes logo-spin {

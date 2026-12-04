@@ -1,0 +1,31 @@
+.aster-button {
+  background-color: var(--aster-gray);
+  display: inline-block;
+  width: 18rem;
+  align-content: center;
+  padding: 1rem;
+  border: none;
+  justify-self: center;
+  transition: transform 0.05s ease-in-out;
+}
+
+.aster-button:disabled {
+  background-color: var(--aster-gray);
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.aster-button:active {
+  transform: scale(1.01, 1.01);
+}
+
+.aster-button-hover,
+.aster-button:hover {
+  background-color: var(--aster-dark-gray);
+}
+
+.aster-button > * {
+  color: black;
+  font-size: larger;
+}

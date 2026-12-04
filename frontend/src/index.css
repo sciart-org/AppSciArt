@@ -1,5 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Poppins", system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -11,6 +13,16 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --aster-mid-gray: rgb(200, 200, 200);
+  --aster-gray: rgb(230, 230, 230);
+  --aster-dark-gray: rgba(191, 191, 191, 255);
+  --aster-darker-gray: rgb(150, 150, 150);
+  --button-select-focus: rgba(0, 103, 244, 0.5);
+}
+
+input {
+  font-family: inherit;
+  font-size: 1em;
 }
 
 a {
@@ -18,6 +30,7 @@ a {
   color: #646cff;
   text-decoration: inherit;
 }
+
 a:hover {
   color: #535bf2;
 }
@@ -25,7 +38,7 @@ a:hover {
 body {
   margin: 0;
   display: flex;
-  place-items: center;
+  justify-content: space-between;
   min-width: 320px;
   min-height: 100vh;
 }
@@ -46,12 +59,34 @@ button {
   cursor: pointer;
   transition: border-color 0.25s;
 }
+
 button:hover {
   border-color: #646cff;
 }
-button:focus,
+
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: none !important;
+  box-shadow: inset 0 0 0 3px var(--button-select-focus);
+}
+
+button:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--button-select-focus) !important;
+  outline-offset: 2px;
+}
+
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none !important;
 }
 
 @media (prefers-color-scheme: light) {
@@ -59,10 +94,53 @@ button:focus-visible {
     color: #213547;
     background-color: #ffffff;
   }
+
   a:hover {
     color: #747bff;
   }
+
   button {
     background-color: #f9f9f9;
   }
+}
+
+.clickable-text {
+  cursor: pointer;
+}
+
+.long-text {
+  white-space: pre-line;
+  text-align: justify;
+  font-size: large;
+  width: 80vw;
+}
+
+.justified-text {
+  white-space: pre-line;
+  text-align: justify;
+}
+
+.warning-text {
+  background-color: rgb(245, 245, 200);
+  border: 1px solid rgb(200, 190, 100);
+  color: rgb(120, 100, 0);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+#content {
+  flex: 1;
+  padding: 2vh;
+}
+
+hr {
+  border: 0;
+  clear: both;
+  display: block;
+  width: 90vw;
+  background-color: var(--aster-gray);
+  height: 1px;
+  margin-top: 4vh;
 }

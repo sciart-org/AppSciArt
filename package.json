@@ -1,0 +1,29 @@
+{
+  "scripts": {
+    "dev:back": "npm run dev --prefix backend",
+    "dev:front": "npm run dev --prefix frontend",
+    "dev": "npm run dev:back & npm run dev:front",
+    "test:dev": "npm run test:dev --prefix backend & npm run dev:front",
+    "test:back": "npm run test --prefix backend",
+    "test:front": "npm run test --prefix frontend",
+    "lint": "npm run lint --prefix backend && npm run lint --prefix frontend",
+    "lint:fix": "npm run lint:fix --prefix backend && npm run lint:fix --prefix frontend",
+    "prepare": "husky",
+    "db:ui": "npm run db:ui --prefix backend",
+    "db:ui:test": "npm run db:ui:test --prefix backend",
+    "docs": "npm start --prefix website",
+    "docs:build": "npm run build --prefix website"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0"
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,jsx,ts,tsx}": [
+      "npm run lint:fix --prefix frontend"
+    ],
+    "backend/**/*.js": [
+      "npm run lint:fix --prefix backend"
+    ]
+  }
+}
