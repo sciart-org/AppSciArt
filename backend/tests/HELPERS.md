@@ -11,7 +11,7 @@ import { asGuest, as, facilitator, anAnnouncedEdition } from '../support/index.j
 Run them with `npm test` from `backend/`. Each test file starts from a clean state:
 - the database holds only the base users,
 - a fresh app is running,
-- the fake Drive is empty and the app's Drive access works,
+- the fake Drive is empty, the app's Drive access works and its Drive root folder is `FAKE_DRIVE_ROOT_FOLDER_ID`,
 - the email outbox is empty and email delivery works.
 
 Tests inside one file share that state, except email failures (`failEmailDelivery`) and recorded server crashes,
@@ -385,6 +385,17 @@ const api = await as(designer(1))
 revokeDriveAccess()
 const res = await api.post('/editions').send({ name: 'E1', year: 2026 })
 ```
+
+### Drive root folder
+The app reads its Drive root folder from the `DRIVE_FOLDER_ID` row of `app_configs` each time it creates an edition.
+
+| Helper | Effect |
+|---|---|
+| `setDriveRootFolder(folderId)` | the next editions get their folders under `folderId` |
+| `removeDriveRootFolder()` | the root folder is not configured |
+| `restoreDriveRootFolder()` | back to `FAKE_DRIVE_ROOT_FOLDER_ID` |
+
+- The root folder is restored at the start of every test without calling `restoreDriveRootFolder()`.
 
 ### Email service down
 | Helper | Effect |
