@@ -2993,16 +2993,16 @@
       "body": "The Google Drive folder where editions get their folders is read from the app configuration in the database on each edition creation, instead of an environment variable. Staff can change it in Supabase Studio and the next edition uses it, with no redeploy or restart. If it isn't set, creating an edition is refused with a clear message and nothing is stored (D-088).\n\nReleased together with the legal documents (3.16).",
       "phase": "3",
       "kind": "Foundation",
-      "status": "Todo",
+      "status": "Done",
       "ref": "3.18",
-      "commits": "",
+      "commits": "df388a4, 543e6ac",
       "labels": [
         "hackathon-prod"
       ],
       "milestone": "v1.0.0",
       "itemId": "PVTI_lADODEgGw84BoNdFzhPRY4U",
       "issueNumber": 354,
-      "synced": "6e0f7919ed0f5de6"
+      "synced": "2afc78cabfae8596"
     }
   ]
 }

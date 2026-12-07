@@ -34,7 +34,7 @@ Before the deploy:
 After the deploy, each before its deadline (D-078):
 - [ ] 3.15 First testers' guide: check in production that every feature it describes works and can be used
   there, then write the guide and an email with it: right after the deploy
-- [ ] Drive root folder in `app_configs`, changeable at runtime (D-088): next release, together with 3.16 and
+- [ ] Drive root folder in `app_configs`, changeable at runtime (D-088, #354, code done): next release, together with 3.16 and
   nothing else from `develop`; then the production edition and hackathon are deleted and created again
 - [ ] 3.16 Legal documents the app needs (which ones and how they're shown: decided when the task starts): before
   the testers' email is sent
