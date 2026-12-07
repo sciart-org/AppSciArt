@@ -18,7 +18,7 @@ that reproduces it. First deploy as soon as possible (D-078).
 - [x] Branching and CI: lint, frontend build, full backend suite with a test baseline (D-055), #235
 
 Before the deploy:
-- [ ] Security fixes for this flow (tracked privately)
+- [x] Security fixes for this flow (tracked privately), released in #352
 - [x] #296: facilitator screens miss live updates after a reconnect (found in the pre-production test, 2026-11-13)
 - [x] A privacy fix for the production logs (tracked privately), quick form; the rest after the deploy
 - [x] Walkthrough fixes that block the deploy: #332 (team and group numbers can differ between screens), #334
@@ -27,9 +27,9 @@ Before the deploy:
   2026-12-01, re-run after the fixes passed 2026-12-04 (Safari pass skipped for the first deploy)
 - [x] Registration and login fixes from the pre-release check #348 (Google sign-up hidden for now; tests go with
   the UC-005a acceptance tests #182)
-- [ ] Staff accounts created by hand in production (D-079), production env check (no sample account), then
-  production deploy
-  - After the deploy: open and close the issue listing the released security fixes (D-060)
+- [x] Production env check (no sample account), then production deploy: #350, 2026-12-04
+  - Staff accounts (D-079) not created at the deploy (user's call); none exist in production yet
+  - Released security fixes listed in #352 (D-060)
 
 After the deploy, each before its deadline (D-078):
 - [ ] 3.15 First testers' guide: check in production that every feature it describes works and can be used
