@@ -2219,16 +2219,16 @@
       "body": "Move the docs site from `sciart-org.github.io/AppSciArt/` to `docs.appsciart.ovh`: org domain verification, Pages custom domain, site `url`/`baseUrl`, enforced HTTPS. Waits on the DNS records at the domain's registrar. Step 3.14.",
       "phase": "3",
       "kind": "Foundation",
-      "status": "Blocked",
+      "status": "Done",
       "ref": "3.14",
-      "commits": "",
+      "commits": "685b0c4",
       "labels": [
         "documentation"
       ],
       "milestone": "v1.0.0",
       "issueNumber": 283,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHAubI",
-      "synced": "4f48e1ebd2686e24"
+      "synced": "b2e7efce5a7d1b74"
     },
     {
       "key": "3.15",
