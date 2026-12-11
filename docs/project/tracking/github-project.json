@@ -2314,7 +2314,7 @@
       "parent": "P3",
       "phase": "3",
       "kind": "Bug",
-      "status": "Blocked",
+      "status": "Done",
       "commits": "23d1ef7, 8fc0bdb",
       "labels": [
         "bug",
@@ -2325,7 +2325,7 @@
       "body": "The free Supabase projects pause after a week without activity, and the keep-alive workflow didn't stop it:\n\n- The production project paused in late June 2026; every scheduled ping failed from then on, unnoticed.\n- GitHub disabled the schedule after 60 days without activity on `main`, which only moves on releases (D-055). Scheduled runs also use `main`'s copy of the workflow.\n- Pre-production wasn't pinged.\n\nA ping for pre-production is added with the CI work (#235). The lasting fix (paid plan, or a pinger that doesn't depend on `main`) is decided at the ops step (D-056 step 5), with the backups (#237).",
       "issueNumber": 286,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHla3Y",
-      "synced": "3b13302411392774"
+      "synced": "aa09bc689cc88714"
     },
     {
       "key": "F3",
