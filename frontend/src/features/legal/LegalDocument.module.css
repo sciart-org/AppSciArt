@@ -1,5 +1,5 @@
 .page {
-  width: min(100%, 70ch);
+  width: min(100%, var(--content-width));
   margin-inline: auto;
   padding-inline: var(--space-s);
   text-align: start;
