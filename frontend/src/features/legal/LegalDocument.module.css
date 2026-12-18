@@ -46,6 +46,31 @@
   margin-top: var(--space-3xs);
 }
 
+.tableWrapper {
+  overflow-x: auto;
+  margin-block: var(--space-m);
+}
+
+.document table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.document th,
+.document td {
+  border: 1px solid #ccc;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.document th {
+  background: #f5f5f5;
+  font-weight: var(--font-weight-bold);
+}
+
 @media print {
   .tools {
     display: none;
@@ -54,5 +79,17 @@
   .page {
     width: 100%;
     padding: 0;
+  }
+  
+  .tableWrapper {
+    overflow: visible;
+  }
+
+  .document tr {
+    break-inside: avoid;
+  }
+
+  .document thead {
+    display: table-header-group;
   }
 }

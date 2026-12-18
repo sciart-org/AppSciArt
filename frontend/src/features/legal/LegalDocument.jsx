@@ -12,6 +12,7 @@ import {
   loadLegalDocument,
 } from "./legalDocuments";
 import styles from "./LegalDocument.module.css";
+import remarkGfm from "remark-gfm";
 
 const PRINT_LABEL = {
   es: "Imprimir o guardar en PDF",
@@ -62,7 +63,21 @@ function LegalDocumentTitle({ children }) {
   );
 }
 
-const MARKDOWN_COMPONENTS = { a: MarkdownLink, h1: LegalDocumentTitle };
+function MarkdownTable({ children }) {
+  return (
+    <div className={styles.tableWrapper}>
+      <table>{children}</table>
+    </div>
+  );
+}
+
+const REMARK_PLUGINS = [remarkGfm];
+
+const MARKDOWN_COMPONENTS = {
+  a: MarkdownLink,
+  h1: LegalDocumentTitle,
+  table: MarkdownTable,
+};
 
 function LegalDocumentText({ documentName, language }) {
   const [legalText, setLegalText] = useState();
@@ -85,7 +100,11 @@ function LegalDocumentText({ documentName, language }) {
   }
   return (
     <article lang={language} className={styles.document}>
-      <Markdown skipHtml components={MARKDOWN_COMPONENTS}>
+      <Markdown
+        skipHtml
+        remarkPlugins={REMARK_PLUGINS}
+        components={MARKDOWN_COMPONENTS}
+      >
         {legalText}
       </Markdown>
     </article>
