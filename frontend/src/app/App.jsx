@@ -7,7 +7,7 @@ import NotFound from "../features/errors/NotFound";
 import Editions from "../features/editions/Editions";
 import Login from "../features/auth/Login";
 import tokenService from "../utils/token.service.js";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import Profile from "../features/auth/Profile";
 import AuthCallback from "../features/auth/AuthCallback";
 import Hackathons from "../features/hackathons/Hackathons";
@@ -29,6 +29,9 @@ import HackathonCreate from "../features/hackathons/HackathonCreate";
 import HackathonRouter from "../features/hackathons/HackathonRouter";
 import { scrollToTop } from "../utils/commonUtils";
 import CreateSeed from "../features/products/creators/CreateSeed";
+import Loading from "../components/ui/Loading";
+
+const LegalDocument = lazy(() => import("../features/legal/LegalDocument"));
 
 function App() {
   const [user, setUser] = useState(tokenService.getUser());
@@ -86,6 +89,7 @@ function App() {
       <Route path="/seeds/:seedId" element={<SeedRouter />} />
       <Route path="/flowers/:flowerId" element={<FlowerDetails />} />
       <Route path="/fruits/:fruitId" element={<FruitDetails />} />
+      <Route path="/legal/:documentName" element={<LegalDocument />} />
     </>
   );
 
@@ -152,13 +156,15 @@ function App() {
       <Message />
       <AppNavbar />
       <main className={styles.main}>
-        <Routes>
-          {publicRoutes}
-          {unauthenticatedRoutes}
-          {authenticatedRoutes}
-          {scientistRoutes}
-          {staffRoutes}
-        </Routes>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            {publicRoutes}
+            {unauthenticatedRoutes}
+            {authenticatedRoutes}
+            {scientistRoutes}
+            {staffRoutes}
+          </Routes>
+        </Suspense>
       </main>
       <AppFooter />
     </ScrollToTopWrapper>

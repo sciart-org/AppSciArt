@@ -104,6 +104,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-090 | 2026-12-18 | Architecture | Frontend code is organised as `app/` (shell and routes), `components/` (shared: `ui/`, `form/`, `layout/`, `domain/`) and `features/<domain>/` (pages and parts used only there); shared code never imports from features. Styles come from design tokens (`styles/tokens.css`, CSS custom properties) with a fluid type scale, components use CSS Modules, and modals use the native `<dialog>`. ([details](#d-090)) | — | in force |
 | D-091 | 2026-12-18 | Legal | The app shows a privacy policy, terms of use, a short privacy notice on the sign-up forms and an accessibility statement, in Spanish and English; if they differ, the Spanish text prevails. The texts live in Markdown files in `docs/legal/`, read by the app and reusable in the docs. ([details](#d-091)) | — | in force |
 | D-092 | 2026-12-18 | Legal | Authors keep the ownership and moral rights of the work they publish on AppSciArt. Each author gives the University of Seville a free, non-exclusive licence to reproduce, distribute and publicly show the work, and to adapt its format, on AppSciArt and in ASTER+S catalogues, exhibitions, publications and promotion, worldwide, for as long as the rights last; the authors are always named. ([details](#d-092)) | — | in force |
+| D-093 | 2026-12-18 | Architecture | The frontend renders the legal texts (D-091) with `react-markdown`, loaded only on the legal pages, with raw HTML dropped (`skipHtml`) and links between the texts kept inside the app. Each text's "last updated" date is the date of the last commit that changed its file, read when the app is built; the build fails if a date is missing. ([details](#d-093)) | — | in force |
 
 ## Details
 
@@ -785,3 +786,24 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
 - Sources: [OpenAI hackathon terms](https://openai.com/policies/hackathon-terms/) (current in 2026): entrants keep ownership,
   moral rights included; [Google Open Source, participating in hackathons](https://opensource.google/docs/hackathons/)
   (current in 2026): assignment of IP as a condition of entry is grounds to decline.
+
+### D-093
+- Why `react-markdown`:
+  - Safe by default: it builds React elements, with no `dangerouslySetInnerHTML`, so it needs no sanitizer.
+  - Its `components` option turns the links between texts into router links, so they don't reload the app.
+  - It belongs to the remark family that the docs site's Docusaurus also uses (D-054), so the texts can be reused
+    there (D-091).
+- Cost: a bigger bundle, paid only on the legal pages because they load lazily.
+- Date from git: it updates itself on every change to a text. Netlify keeps the full history (community answers;
+  Netlify's docs don't say). The build fails rather than show a wrong date.
+- Not adopted:
+  - `marked` + `dangerouslySetInnerHTML`: needs a sanitizer such as DOMPurify, and its links reload the app.
+  - Turning the Markdown into HTML at build time with a Vite plugin: the available plugins are small and little
+    maintained, or we'd write our own. Same HTML insertion and same reloading links, for little gain on 3 short pages.
+- Sources:
+  - [react-markdown 10.1.0 readme](https://fastly.jsdelivr.net/npm/react-markdown@10.1.0/readme.md) (2025)
+  - [markdown-it security](https://github.com/hackmdio/markdown-it/security) (current)
+  - [TanStack Markdown, security](https://tanstack.com/markdown/latest/docs/core-concepts/security) (current)
+  - [Vite features: glob import](https://vitejs.dev/guide/features) (current)
+  - [Netlify forum: clones are not shallow](https://answers.netlify.com/t/please-confirm-repo-clones-are-not-shallow/86587)
+    (2023)
