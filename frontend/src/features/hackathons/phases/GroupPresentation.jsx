@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
 import useFetcher from "../../../utils/useFetcher";
-import Participant from "../../../components/roles/Participant";
+import Participant from "../../../components/domain/roles/Participant";
 import { DiagramContext } from "../components/diagramming/DiagramContext";
 import Diagram from "../components/diagramming/Diagram";
-import AsterButton from "../../../components/buttons/AsterButton";
-import SelectorBar from "../../../components/buttons/SelectorBar";
-import Loading from "../../../components/messages/Loading";
+import Button from "../../../components/ui/Button";
+import SelectorBar from "../../../components/ui/SelectorBar";
+import Loading from "../../../components/ui/Loading";
 import "./phases.css";
 import "../../products/collections/Collection.css";
 import CreatingTeams from "./CreatingTeams";
-import Modal from "../../../components/Modal";
+import Modal from "../../../components/ui/Modal";
 import { useContext } from "react";
 import { HackathonContext } from "../components/HackathonContext";
 import RatingCard from "./components/RatingCard";
-import { showErrorMessage } from "../../../components/messages/Message";
+import { showErrorMessage } from "../../../components/ui/Message";
 
 const UNRATED_SEEDS_MESSAGE = "Rate every seed before submitting your ratings.";
 
@@ -138,13 +138,15 @@ export default function GroupPresentation() {
             gap: "1rem",
           }}
         >
-          <AsterButton onClick={submitRatings}>Confirm</AsterButton>
-          <AsterButton
+          <Button onClick={submitRatings} variant="primary">
+            Confirm
+          </Button>
+          <Button
             variant="secondary"
             onClick={() => setOpenSubmissionModal(false)}
           >
             Cancel
-          </AsterButton>
+          </Button>
         </div>
       </Modal>
     );
@@ -152,6 +154,7 @@ export default function GroupPresentation() {
 
   return (
     <div>
+      <h1 className="visually-hidden">Group presentations</h1>
       <SubmissionModal />
       <div className="groups-container">
         {groups.map((group) => (
@@ -167,18 +170,12 @@ export default function GroupPresentation() {
         ))}
       </div>
       <SelectorBar>
-        <AsterButton
-          onClick={() => setShowMap(true)}
-          className={showMap ? "aster-button-hover" : ""}
-        >
+        <Button onClick={() => setShowMap(true)} pressed={showMap}>
           Conceptual map
-        </AsterButton>
-        <AsterButton
-          onClick={() => setShowMap(false)}
-          className={showMap ? "" : "aster-button-hover"}
-        >
+        </Button>
+        <Button onClick={() => setShowMap(false)} pressed={!showMap}>
           Ratings
-        </AsterButton>
+        </Button>
       </SelectorBar>
       <DiagramContext value={{ nodes, edges, setNodes, setEdges }}>
         <Diagram
@@ -187,16 +184,16 @@ export default function GroupPresentation() {
         />
       </DiagramContext>
       <div style={{ display: showMap ? "none" : "block" }}>
-        <div className="collection-grid" style={{ margin: "1rem 5rem" }}>
+        <div className="collection-grid">
           {ratingItems.map((item) => (
             <RatingCard item={item} setRatingItems={setRatingItems} />
           ))}
         </div>
         {canSubmitRatings && (
           <div>
-            <AsterButton onClick={openSubmissionIfEverySeedRated}>
+            <Button onClick={openSubmissionIfEverySeedRated} variant="primary">
               Submit my ratings
-            </AsterButton>
+            </Button>
           </div>
         )}
       </div>

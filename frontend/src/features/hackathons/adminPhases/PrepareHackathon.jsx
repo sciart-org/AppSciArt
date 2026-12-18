@@ -1,17 +1,17 @@
 import { useContext, useEffect, useState } from "react";
 import { HackathonContext } from "../components/HackathonContext";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import FormInput from "../../../components/form/FormInput";
-import Participant from "../../../components/roles/Participant";
-import AsterTable from "../../../components/AsterTable";
+import Participant from "../../../components/domain/roles/Participant";
+import Table from "../../../components/ui/Table";
 import useFetcher from "../../../utils/useFetcher";
-import { showSuccessMessage } from "../../../components/messages/Message";
+import { showSuccessMessage } from "../../../components/ui/Message";
 import ConfirmPhaseChangeModal from "./components/ConfirmPhaseChangeModal";
 import {
   getFullParticipantName,
   sortParticipantsBySurname,
 } from "../../../utils/commonUtils";
-import Clickable from "../../../components/buttons/Clickable";
+import Clickable from "../../../components/ui/Clickable";
 
 export default function PrepareHackathon() {
   const {
@@ -122,18 +122,18 @@ export default function PrepareHackathon() {
             }
             style={{ minWidth: "30vw" }}
           />
-          <AsterButton type="submit" className="meet-link-submit">
+          <Button type="submit" className="meet-link-submit">
             Submit
-          </AsterButton>
+          </Button>
         </form>
       )}
 
       <section className="participants-section">
         <div className="participants-header">
           <Participant className="participants-icon" />
-          <h3>Participants — Confirm their assistance</h3>
+          <h2>Participants — Confirm their assistance</h2>
         </div>
-        <AsterTable
+        <Table
           columns={participantsColumns}
           data={sortParticipantsBySurname(hackathon.participations)}
           emptyMessage="No participants yet."
@@ -143,9 +143,9 @@ export default function PrepareHackathon() {
       {isCurrentPhase && !isReadOnlyManagement && (
         <div className="create-groups-section">
           <p>Is everybody here?</p>
-          <AsterButton onClick={() => setOpenModal(true)}>
+          <Button onClick={() => setOpenModal(true)} variant="primary">
             Start hackathon
-          </AsterButton>
+          </Button>
         </div>
       )}
     </div>

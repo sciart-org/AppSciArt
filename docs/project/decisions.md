@@ -101,6 +101,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-087 | 2026-12-04 | Auth | Google sign-up is hidden in the first release: the button is removed from sign-in and sign-up, while the component, the backend route and the callback page stay. User profiles are created only by the backend: a reversible migration drops the hand-made `on_auth_user_created` trigger and `profiles.handle_new_user()`, which the hosted databases still ran in different versions, so every environment matches the migrations. Google sign-up comes back with its own profile step (#230). ([details](#d-087)) | — | in force |
 | D-088 | 2026-12-07 | Environments | The Google Drive root folder moves from the `DRIVE_FOLDER_ID` env variable to the `DRIVE_FOLDER_ID` row of `app_configs`. The app reads it on every edition creation, so a change in Supabase Studio applies without a redeploy. ([details](#d-088)) | — | in force |
 | D-089 | 2026-12-04 | Hosting | The backend is served from its own subdomains, `api.appsciart.ovh` (production) and `api.pre.appsciart.ovh` (pre-production), as custom domains of the Render services. It is not served under `appsciart.ovh/api` through a Netlify proxy. The docs site is served from `docs.appsciart.ovh` (GitHub Pages, domain verified in the organisation). ([details](#d-089)) | — | in force |
+| D-090 | 2026-12-18 | Architecture | Frontend code is organised as `app/` (shell and routes), `components/` (shared: `ui/`, `form/`, `layout/`, `domain/`) and `features/<domain>/` (pages and parts used only there); shared code never imports from features. Styles come from design tokens (`styles/tokens.css`, CSS custom properties) with a fluid type scale, components use CSS Modules, and modals use the native `<dialog>`. ([details](#d-090)) | — | in force |
 
 ## Details
 
@@ -733,3 +734,20 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
   - Netlify Support Forums, "Does Netlify support Websocket proxying", staff answer (undated; matches the 2026 docs).
   - Socket.IO Docs v4, "Behind a reverse proxy" (2026): the proxy must forward `Upgrade`.
   - Render Docs, "Custom domains" (2026); GitHub Docs, "Verifying your custom domain for GitHub Pages" (2026).
+
+### D-090
+- Why: shared parts were scattered by kind (`buttons/`, `cards/`, `messages/`) and styled with global class names,
+  raw colours and `vw` widths, so styles collided and screens broke on phones.
+- Rules: a part used by one feature lives in it and moves to `components/domain/` when a second feature needs it;
+  no barrel (`index.js`) files; inline `style={{}}` moves to modules when a screen is touched.
+- Below the bar: no brand palette yet (it needs the product owner); the accent is the existing heading ink colour.
+- Not adopted: Tailwind (new dependency, utility classes against the "plain CSS next to the component" rule);
+  runtime CSS-in-JS (falling out of use, runtime cost); folders by kind of component (see Why).
+- Sources:
+  - [Bulletproof React docs](https://github.com/alan2207/bulletproof-react/tree/master/docs) (maintained, read
+    2026-12): `app` / `components` / `features`, import direction, no barrel files.
+  - [Vite, CSS Modules](https://vite.dev/guide/features#css-modules) (docs, 2025): built in, no new dependency.
+  - [W3C Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (2025): tokens by role.
+  - [Utopia](https://utopia.fyi/) (2021, guides 2023–2024): fluid `clamp()` type steps instead of breakpoints.
+  - [MDN, `<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) (2025): `showModal()` gives
+    Escape, focus and an inert background.

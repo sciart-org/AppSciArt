@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
-import FormInput from "../../components/form/FormInput";
-import ImageRenderer from "../../components/ImageRenderer";
+import FormInput from "./FormInput";
+import ImageRenderer from "../ui/ImageRenderer";
 import { FormContext } from "./FormContext";
 import {
   formatReadableDate,

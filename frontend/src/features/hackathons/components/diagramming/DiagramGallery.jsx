@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import useFetcher from "../../../../utils/useFetcher";
-import Loading from "../../../../components/messages/Loading";
+import Loading from "../../../../components/ui/Loading";
 import { DiagramContext } from "./DiagramContext";
 import Diagram from "./Diagram";
-import AsterButton from "../../../../components/buttons/AsterButton";
+import Button from "../../../../components/ui/Button";
 
 export const DiagramGallery = (props) => {
   const [nodes, setNodes] = useState([]);
@@ -66,24 +66,24 @@ export const DiagramGallery = (props) => {
             alignItems: "end",
           }}
         >
-          <AsterButton
+          <Button
             style={{ width: "8rem" }}
             disabled={currentIndex === 0}
             onClick={() => setShowingMapId(conceptualMapIds[currentIndex - 1])}
           >
             Previous
-          </AsterButton>
+          </Button>
           <p>
             {conceptualMapIds?.indexOf(showingMapId) + 1}/
             {conceptualMapIds.length}
           </p>
-          <AsterButton
+          <Button
             style={{ width: "8rem" }}
             disabled={currentIndex === conceptualMapIds.length - 1}
             onClick={() => setShowingMapId(conceptualMapIds[currentIndex + 1])}
           >
             Next
-          </AsterButton>
+          </Button>
         </div>
       )}
     </>

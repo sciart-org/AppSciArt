@@ -1,4 +1,4 @@
-import AsterButton from "../../components/buttons/AsterButton";
+import Button from "../../components/ui/Button";
 import HackathonAccess from "./components/HackathonAccess";
 
 export default function ParticipantHome({ hackathon }) {
@@ -16,11 +16,11 @@ export default function ParticipantHome({ hackathon }) {
         {hackathon.editionName} - Day {Math.ceil(days)}
       </h2>
       <HackathonAccess hackathon={hackathon} localTime={localTime} />
-      <AsterButton
+      <Button
         onClick={() => window.open(`hackathons/${hackathon.id}`, "_blank")}
       >
         Click here when you are ready
-      </AsterButton>
+      </Button>
     </div>
   );
 }

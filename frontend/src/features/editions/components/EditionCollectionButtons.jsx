@@ -1,7 +1,7 @@
-import Seed from "../../../components/sciartProducts/Seed";
-import Flower from "../../../components/sciartProducts/Flower";
-import Fruit from "../../../components/sciartProducts/Fruit";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Seed from "../../../components/domain/products/Seed";
+import Flower from "../../../components/domain/products/Flower";
+import Fruit from "../../../components/domain/products/Fruit";
+import Button from "../../../components/ui/Button";
 import "../EditionDetails.css";
 
 export default function EditionCollectionButtons({ editionId }) {
@@ -9,18 +9,18 @@ export default function EditionCollectionButtons({ editionId }) {
     <>
       <h2>Explore all collections</h2>
       <div className="edition-collections-container">
-        <AsterButton to={`/seeds?editionId=${editionId}`}>
-          <Seed style={{ width: "10rem" }} />
+        <Button to={`/seeds?editionId=${editionId}`}>
+          <Seed />
           <p>Seeds</p>
-        </AsterButton>
-        <AsterButton to={`/flowers?editionId=${editionId}`}>
-          <Flower style={{ width: "10rem" }} />
+        </Button>
+        <Button to={`/flowers?editionId=${editionId}`}>
+          <Flower />
           <p>Flowers</p>
-        </AsterButton>
-        <AsterButton to={`/fruits?editionId=${editionId}`}>
-          <Fruit style={{ width: "10rem" }} />
+        </Button>
+        <Button to={`/fruits?editionId=${editionId}`}>
+          <Fruit />
           <p>Fruits</p>
-        </AsterButton>
+        </Button>
       </div>
     </>
   );

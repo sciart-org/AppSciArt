@@ -1,11 +1,11 @@
 import { useNavigate } from "react-router";
 import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
-import tokenService from "../../../utils/token.service";
+import tokenService from "../../../utils/token.service.js";
 import SeedResources from "../components/SeedResources";
 import "./details.css";
-import RenderUrl from "../../../components/RenderUrl";
-import ImageRenderer from "../../../components/ImageRenderer";
+import RenderUrl from "../../../components/domain/RenderUrl";
+import ImageRenderer from "../../../components/ui/ImageRenderer";
 import logoSeedBlack from "../../../assets/logoSeedBlack.png";
 
 export default function SeedDetails({ seed, setSeed }) {
@@ -25,7 +25,7 @@ export default function SeedDetails({ seed, setSeed }) {
     const baseStyle = { width: "30vw", paddingLeft: "5vw" };
     const style = jwt
       ? { ...baseStyle }
-      : { ...baseStyle, color: "var(--aster-mid-gray)" };
+      : { ...baseStyle, color: "var(--color-border)" };
 
     const onClick = jwt
       ? seed?.isLiked

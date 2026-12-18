@@ -1,13 +1,13 @@
 import { useContext, useEffect, useState } from "react";
 import { HackathonContext } from "../components/HackathonContext";
 import "./ManagePresentations.css";
-import CreationProcessHeader from "../../../components/CreationProcessHeader";
+import CreationProcessHeader from "../../../components/domain/CreationProcessHeader";
 import { DiagramContext } from "../components/diagramming/DiagramContext";
 import Diagram from "../components/diagramming/Diagram";
 import useFetcher from "../../../utils/useFetcher";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import GroupSeedResources from "../components/GroupSeedResources";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import ConfirmPhaseChangeModal from "./components/ConfirmPhaseChangeModal";
 import GoBack from "./components/GoBack";
 import {
@@ -133,9 +133,9 @@ export default function ManageGroups() {
               delivered
             </p>
             {!isReadOnlyManagement && (
-              <AsterButton onClick={() => setOpenModal(true)}>
+              <Button onClick={() => setOpenModal(true)} variant="primary">
                 Start presentations
-              </AsterButton>
+              </Button>
             )}
           </>
         )}
@@ -202,9 +202,7 @@ export default function ManageGroups() {
         {isCurrentPhase && !isReadOnlyManagement && (
           <>
             <p>Do they need to modify it?</p>
-            <AsterButton onClick={undeliverGroupMap}>
-              Mark as undelivered
-            </AsterButton>
+            <Button onClick={undeliverGroupMap}>Mark as undelivered</Button>
           </>
         )}
       </>

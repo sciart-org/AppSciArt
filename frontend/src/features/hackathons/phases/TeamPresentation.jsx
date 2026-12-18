@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Participant from "../../../components/roles/Participant";
+import Participant from "../../../components/domain/roles/Participant";
 import useFetcher from "../../../utils/useFetcher";
 import { useEffect } from "react";
 import { useContext } from "react";
@@ -44,6 +44,7 @@ export default function TeamPresentation() {
 
   return (
     <div>
+      <h1 className="visually-hidden">Team presentations</h1>
       <div className="groups-container">
         {teams.map((team) => (
           <div>

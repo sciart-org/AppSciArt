@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { showErrorMessage } from "../components/messages/Message";
-import tokenService from "./token.service";
+import { showErrorMessage } from "../components/ui/Message";
+import tokenService from "./token.service.js";
 import { useNavigate } from "react-router";
 
 export default function useFetcher(error, setError) {

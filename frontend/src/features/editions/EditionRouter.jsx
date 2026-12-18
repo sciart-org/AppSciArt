@@ -2,9 +2,9 @@ import EditionDetails from "./EditionDetails";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import useFetcher from "../../utils/useFetcher";
-import Loading from "../../components/messages/Loading";
+import Loading from "../../components/ui/Loading";
 import EditionEdit from "./EditionEdit";
-import tokenService from "../../utils/token.service";
+import tokenService from "../../utils/token.service.js";
 
 export default function EditionRouter() {
   const params = useParams();

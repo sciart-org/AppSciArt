@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import useFetcher from "../../../utils/useFetcher";
-import Loading from "../../../components/messages/Loading";
-import AsterButton from "../../../components/buttons/AsterButton";
-import Seed from "../../../components/sciartProducts/Seed";
+import Loading from "../../../components/ui/Loading";
+import ImageRenderer from "../../../components/ui/ImageRenderer";
+import logoFlowerBlack from "../../../assets/logoFlowerBlack.png";
+import Button from "../../../components/ui/Button";
+import Seed from "../../../components/domain/products/Seed";
 
 import "./details.css";
 
@@ -36,9 +38,12 @@ export default function FlowerDetails() {
 
   return (
     <div>
-      <h1 style={{ width: "70vw", marginInline: "auto" }}>{flower?.title}</h1>
+      <h1>{flower?.title || "Untitled flower"}</h1>
       <div className="flower-details-container">
-        <img src={flower?.mainImage} />
+        <ImageRenderer
+          image={flower?.mainImage}
+          placeholder={logoFlowerBlack}
+        />
         <h3>Authors</h3>
         <ul>
           {flower?.authors?.map((a) => {
@@ -67,7 +72,7 @@ export default function FlowerDetails() {
       <hr style={{ width: "70vw" }} />
       <h2>More about this flower</h2>
       <div className="product-buttons-container">
-        <AsterButton to={`/seeds/${flower?.seed?.id}`}>
+        <Button to={`/seeds/${flower?.seed?.id}`}>
           <div className="button-container">
             <Seed className="seed" />
             <div>
@@ -75,7 +80,7 @@ export default function FlowerDetails() {
               <p>"{flower?.seed?.title}"</p>
             </div>
           </div>
-        </AsterButton>
+        </Button>
       </div>
     </div>
   );
