@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import HackathonCard from "../../components/cards/HackathonCard";
+import HackathonCard from "../../components/domain/HackathonCard";
 import useFetcher from "../../utils/useFetcher";
-import Loading from "../../components/messages/Loading";
-import AdminCreateButton from "../../components/buttons/AdminCreateButton";
-import tokenService from "../../utils/token.service";
+import Loading from "../../components/ui/Loading";
+import AdminCreateButton from "../../components/domain/AdminCreateButton";
+import tokenService from "../../utils/token.service.js";
 import "./Hackathons.css";
+import EmptyState from "../../components/ui/EmptyState";
 
 export default function Hackathons() {
   const [hackathons, setHackathons] = useState([]);
@@ -71,7 +72,7 @@ export default function Hackathons() {
       <>
         <h1>Hackathons</h1>
         <AdminCreateButton entity="Hackathon" />
-        <p className="empty-search">No hackathons found.</p>
+        <EmptyState>No hackathons found.</EmptyState>
       </>
     );
 
@@ -83,7 +84,7 @@ export default function Hackathons() {
         <div key={title} className="hackathon-list-group">
           <h2>{title}</h2>
           {Object.keys(hackathons).length === 0 ? (
-            <p className="empty-search">No hackathons found.</p>
+            <EmptyState>No hackathons found.</EmptyState>
           ) : (
             Object.entries(hackathons).map(([editionName, hackathonList]) => (
               <div key={editionName} className="hackathon-edition-group">

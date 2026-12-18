@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import Modal from "../../../components/Modal";
+import Modal from "../../../components/ui/Modal";
 import useFetcher from "../../../utils/useFetcher";
-import SubmitCancelButtons from "../../../components/buttons/SubmitCancelButtons";
+import SubmitCancelButtons from "../../../components/form/SubmitCancelButtons";
 
 export default function EditScientistModal({
   openModal,

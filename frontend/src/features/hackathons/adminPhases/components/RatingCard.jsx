@@ -21,17 +21,8 @@ export default function RatingCard({ group, ratings }) {
     <div className="manage-groups-card">
       <div className="manage-groups-header">
         <h2>Group {group.number}</h2>
-        <span style={{ fontSize: "1rem", fontWeight: "bold" }}>
-          {avg ?? "—"}{" "}
-          <span
-            style={{
-              fontSize: "0.8rem",
-              fontWeight: "normal",
-              color: "#666",
-            }}
-          >
-            / 5
-          </span>
+        <span>
+          <strong>{avg ?? "—"}</strong> <span className="small-text">/ 5</span>
         </span>
       </div>
       <p className="manage-groups-seed">{group.seedTitle}</p>

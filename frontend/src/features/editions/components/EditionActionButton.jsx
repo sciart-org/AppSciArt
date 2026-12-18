@@ -1,10 +1,10 @@
 import { createContext, useContext, useState } from "react";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import useFetcher from "../../../utils/useFetcher";
-import Modal from "../../../components/Modal";
+import Modal from "../../../components/ui/Modal";
 import { useNavigate } from "react-router";
-import Loading from "../../../components/messages/Loading";
-import { showSuccessMessage } from "../../../components/messages/Message";
+import Loading from "../../../components/ui/Loading";
+import { showSuccessMessage } from "../../../components/ui/Message";
 
 const EditionActionContext = createContext(null);
 
@@ -30,13 +30,12 @@ const EditionActionModal = () => {
               gap: "1rem",
             }}
           >
-            <AsterButton onClick={onAction}>{action}</AsterButton>
-            <AsterButton
-              variant="secondary"
-              onClick={() => setOpenModal(false)}
-            >
+            <Button onClick={onAction} variant="primary">
+              {action}
+            </Button>
+            <Button variant="secondary" onClick={() => setOpenModal(false)}>
               Cancel
-            </AsterButton>
+            </Button>
           </div>
         </>
       )}
@@ -73,9 +72,9 @@ export const EditionActionButton = ({ edition, ...props }) => {
         value={{ openModal, setOpenModal, action, onAction, loading }}
       >
         <EditionActionModal />
-        <AsterButton {...props} onClick={() => setOpenModal(true)}>
+        <Button {...props} onClick={() => setOpenModal(true)}>
           {action}
-        </AsterButton>
+        </Button>
       </EditionActionContext>
     );
   };
@@ -91,16 +90,16 @@ export const EditionActionButton = ({ edition, ...props }) => {
 
     case "ACTIVE":
       return (
-        <AsterButton {...props} onClick={() => console.log("Close")}>
+        <Button {...props} onClick={() => console.log("Close")}>
           Close
-        </AsterButton>
+        </Button>
       );
 
     case "CLOSED":
       return (
-        <AsterButton {...props} onClick={() => console.log("Publish")}>
+        <Button {...props} onClick={() => console.log("Publish")}>
           Publish
-        </AsterButton>
+        </Button>
       );
 
     default:

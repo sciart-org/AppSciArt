@@ -109,7 +109,8 @@ export default function SeedForm({
       )}
       {isCreating && (
         <p
-          style={{ textAlign: "start", marginLeft: "2rem", fontSize: "0.9rem" }}
+          className="small-text"
+          style={{ textAlign: "start", marginLeft: "2rem" }}
         >
           You will be able to change this information later
         </p>

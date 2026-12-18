@@ -1,0 +1,16 @@
+.socialNetworks {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.socialNetworks a {
+  display: inline-flex;
+  padding: var(--space-3xs);
+  border-radius: var(--radius-m);
+  color: var(--color-ink);
+  font-size: 1.75rem;
+}
+
+.socialNetworks a:hover {
+  background-color: var(--color-surface-sunken);
+}

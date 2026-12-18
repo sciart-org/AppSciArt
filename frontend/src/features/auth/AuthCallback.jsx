@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import tokenService from "../../utils/token.service";
+import tokenService from "../../utils/token.service.js";
 import useFetcher from "../../utils/useFetcher";
 
 export default function AuthCallback() {

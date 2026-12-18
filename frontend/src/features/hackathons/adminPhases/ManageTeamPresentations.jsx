@@ -2,11 +2,11 @@ import { useContext, useEffect, useState } from "react";
 import { HackathonContext } from "../components/HackathonContext";
 import ChangePresenterModal from "./components/ChangePresenterModal";
 import ConfirmPhaseChangeModal from "./components/ConfirmPhaseChangeModal";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import ItemSelectionCard from "./components/ItemSelectionCard";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import useFetcher from "../../../utils/useFetcher";
-import RenderUrl from "../../../components/RenderUrl";
+import RenderUrl from "../../../components/domain/RenderUrl";
 import FlowerPresentationCard from "../phases/components/FlowerPresentationCard";
 
 export default function ManageTeamPresentations() {
@@ -91,7 +91,7 @@ export default function ManageTeamPresentations() {
         />
         <div
           style={{
-            width: "12rem",
+            width: "14rem",
             flexShrink: 0,
             overflowY: "auto",
             padding: "1rem 0",
@@ -123,7 +123,7 @@ export default function ManageTeamPresentations() {
               url={showingRubric?.rubric}
               style={{
                 height: "90vh",
-                border: "solid 1px var(--aster-dark-gray)",
+                border: "solid 1px var(--color-border-strong)",
                 borderRadius: "1rem",
                 width: "80vw",
                 marginInline: "auto",
@@ -142,14 +142,15 @@ export default function ManageTeamPresentations() {
       {!isReadOnlyManagement && (
         <div>
           <p>Have all teams presented?</p>
-          <AsterButton
+          <Button
             onClick={() => {
               if (isReadOnlyManagement) return;
               setOpenPhaseChangeModal(true);
             }}
+            variant="primary"
           >
             Finish hackathon!
-          </AsterButton>
+          </Button>
         </div>
       )}
     </>

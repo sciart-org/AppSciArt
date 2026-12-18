@@ -8,7 +8,7 @@ import {
   toEnumValue,
   validateEmail,
 } from "../../utils/commonUtils.js";
-import AsterLink from "../../components/buttons/AsterLink.jsx";
+import TextLink from "../../components/ui/TextLink.jsx";
 
 export default function Register() {
   const [error, setError] = useState(null);
@@ -57,9 +57,9 @@ export default function Register() {
       <h1>Register now</h1>
       <div style={{ margin: "2rem" }}>
         <h3 style={{ margin: 0 }}>Already a member of AppSciArt?</h3>
-        <AsterLink to={"/signin"} style={{ margin: 0 }}>
+        <TextLink to={"/signin"} style={{ margin: 0 }}>
           Log in
-        </AsterLink>
+        </TextLink>
       </div>
       <div style={{ flex: 1 }}>
         <RegistrationForm

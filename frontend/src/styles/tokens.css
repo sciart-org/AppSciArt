@@ -1,0 +1,51 @@
+:root {
+  --color-ink: #1f2a37;
+  --color-ink-hover: #374151;
+  --color-text: #213547;
+  --color-text-muted: #5b6573;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f5;
+  --color-surface-sunken: #ebebeb;
+  --color-border: #d4d4d4;
+  --color-border-strong: #a3a3a3;
+  --color-focus: rgba(0, 103, 244, 0.5);
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+  --color-warning-surface: #fdf6d8;
+  --color-warning-border: #c8be64;
+  --color-warning-text: #6b5900;
+  --color-success: #1e7a46;
+
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+
+  --step--1: clamp(0.83rem, 0.81rem + 0.1vw, 0.89rem);
+  --step-0: clamp(1rem, 0.97rem + 0.13vw, 1.06rem);
+  --step-1: clamp(1.2rem, 1.14rem + 0.28vw, 1.36rem);
+  --step-2: clamp(1.44rem, 1.33rem + 0.53vw, 1.75rem);
+  --step-3: clamp(1.73rem, 1.54rem + 0.93vw, 2.28rem);
+  --step-4: clamp(2.07rem, 1.76rem + 1.55vw, 2.99rem);
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-m: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-l: 0 12px 32px rgba(0, 0, 0, 0.16);
+
+  --content-width: 72rem;
+  --form-width: 40rem;
+  --navbar-height: 3.5rem;
+}

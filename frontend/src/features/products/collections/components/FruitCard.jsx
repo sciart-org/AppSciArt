@@ -1,11 +1,17 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
+import Button from "../../../../components/ui/Button";
+import ImageRenderer from "../../../../components/ui/ImageRenderer";
+import logoFruitBlack from "../../../../assets/logoFruitBlack.png";
 
 export default function FruitCard({ item: fruit }) {
   return (
     <div className="collection-item">
-      <h2>{fruit?.title}</h2>
+      <h2>{fruit?.title || "Untitled fruit"}</h2>
       <div>
-        <img src={fruit?.mainImage} />
+        <ImageRenderer
+          image={fruit?.mainImage}
+          placeholder={logoFruitBlack}
+          height={"18rem"}
+        />
       </div>
       <div className="collection-item-details">
         <h4>Authors</h4>
@@ -19,7 +25,7 @@ export default function FruitCard({ item: fruit }) {
         <h4>Original seed</h4>
         <p>{fruit?.seed?.title}</p>
       </div>
-      <AsterButton to={`/fruits/${fruit?.id}`}>See more</AsterButton>
+      <Button to={`/fruits/${fruit?.id}`}>See more</Button>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import FormInput from "../../../components/form/FormInput.jsx";
 import FormSelect from "../../../components/form/FormSelect.jsx";
-import AsterButton from "../../../components/buttons/AsterButton.jsx";
+import Button from "../../../components/ui/Button.jsx";
 
 export default function JoinForm(props) {
   const { onSubmit, formData, setFormData, showButton } = props;
@@ -13,10 +13,7 @@ export default function JoinForm(props) {
 
   return (
     <form onSubmit={handleSubmit} className="register-form">
-      <div
-        className="input-box-container"
-        style={{ width: "70vw", gap: "5rem" }}
-      >
+      <div className="input-box-container">
         <FormSelect
           name={"What roles could you take on during the hackathon?"}
           options={["Artist", "Technologist", "Scientist", "Other"]}
@@ -27,7 +24,6 @@ export default function JoinForm(props) {
           required={true}
           multiple={true}
           placeholder={"Select roles..."}
-          style={{ alignItems: "center", flex: 1 }}
         />
         <FormInput
           name={"Why are you interested in this hackathon?"}
@@ -38,13 +34,12 @@ export default function JoinForm(props) {
           }
           placeholder={"Interests..."}
           multiline={true}
-          style={{ alignItems: "center", flex: 1 }}
         />
       </div>
       {showButton && (
-        <AsterButton type="submit" style={{ width: "10rem" }}>
-          <text>Join</text>
-        </AsterButton>
+        <Button type="submit" variant="primary">
+          Join
+        </Button>
       )}
     </form>
   );

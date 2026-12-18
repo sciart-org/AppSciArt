@@ -87,10 +87,32 @@ Style: ESLint `standard` (no semicolons, space before function parens), ES modul
 
 ## Frontend architecture
 
-- Pages are grouped by domain in `src/features/<domain>/` (auth, editions, hackathons, home, products, users), each with its own router component. Shared UI lives in `src/components/`.
+**Folders** (imports flow shared → features → app, D-090):
+
+| Folder | Holds |
+|---|---|
+| `src/app/` | `App.jsx`: shell (navbar, `<main>`, footer) and routes |
+| `src/styles/` | `tokens.css` (colours, type steps, spacing, radii, shadows), `base.css` (reset, typography, focus), `utilities.css` (shared helper classes) |
+| `src/components/ui/` | Generic parts with no domain words: `Button`, `TextLink`, `Table`, `Modal`, `Loading`, `EmptyState`, `Dropdown`, `ImageRenderer`… |
+| `src/components/form/` | `FormInput`, `FormSelect`, `EditableFormInput`/`EditableFormCreator`, `SubmitCancelButtons` |
+| `src/components/layout/` | `AppNavbar`, `AppFooter`, `SocialNetworks` |
+| `src/components/domain/` | SciArt parts used by several features: products, roles, `HackathonCard`, `ParticipantList`, admin buttons |
+| `src/features/<domain>/` | Pages by domain (auth, editions, errors, hackathons, home, products, users), each with its own router component and a `components/` folder for parts used only there |
+
+- Shared code (`components/`, `utils/`) never imports from `features/`. A part used by one feature lives in that
+  feature; when a second feature needs it, it moves to `components/domain/`.
 - API calls go through the `useFetcher` hook (`src/utils/useFetcher.js`). It attaches the JWT from `token.service.js`, handles expired sessions by redirecting to `/signin`, and shows errors. Use it instead of raw `fetch`.
 - Real-time features use `src/utils/useWebSockets.js`.
-- Plain CSS files sit next to components.
+
+**Styles** (D-090):
+- Use the tokens (`var(--color-ink)`, `var(--space-m)`, `var(--step-1)`), never raw colours or `vw` widths: widths
+  are `min(100%, …)` so screens work from 320px up.
+- New components use CSS Modules (`Name.module.css` next to `Name.jsx`). Older feature styles are plain CSS files
+  next to their components; move them, and inline `style={{}}`, to modules when touching a screen.
+- `Button`: `variant` is `primary` (one main action per section), `secondary` (default), `ghost` or `danger`;
+  `to="/path"` renders a link, `pressed` marks the selected option of a `SelectorBar`. `type` is the HTML type:
+  give non-submit buttons inside a form `type="button"`.
+- `Modal` is the native `<dialog>` opened with `showModal()`; Escape closes it only when `onClose` is given.
 
 ## Docs
 

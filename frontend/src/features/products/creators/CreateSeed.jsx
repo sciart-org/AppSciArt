@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useFetcher from "../../../utils/useFetcher";
 import { handleFormInputChange } from "../../../utils/commonUtils";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import SeedForm from "./components/SeedForm";
 import { useNavigate } from "react-router";
 

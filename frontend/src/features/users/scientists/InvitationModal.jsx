@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import Modal from "../../../components/Modal";
+import Modal from "../../../components/ui/Modal";
 import FormInput from "../../../components/form/FormInput";
 import { getFullUserName, validateEmail } from "../../../utils/commonUtils";
 import useFetcher from "../../../utils/useFetcher";
 import EditionPicker from "../../products/collections/components/EditionPicker";
-import SubmitCancelButtons from "../../../components/buttons/SubmitCancelButtons";
+import SubmitCancelButtons from "../../../components/form/SubmitCancelButtons";
 import FormSelect from "../../../components/form/FormSelect";
 
 export default function InvitationModal({ openModal, setOpenModal }) {

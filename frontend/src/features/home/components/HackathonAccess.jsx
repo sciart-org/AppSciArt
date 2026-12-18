@@ -1,4 +1,4 @@
-import GoogleMaps from "../components/GoogleMaps";
+import GoogleMaps from "./GoogleMaps";
 
 export default function HackathonAccess({ hackathon, localTime }) {
   const OnSitePlace = () => {

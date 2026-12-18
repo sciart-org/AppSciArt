@@ -3,7 +3,7 @@ import logoCatalog from "../../assets/logoCatalog.png";
 import Carousel from "../home/components/Carousel";
 import "./EditionDetails.css";
 import EditionCollectionButtons from "./components/EditionCollectionButtons";
-import ImageRenderer from "../../components/ImageRenderer";
+import ImageRenderer from "../../components/ui/ImageRenderer";
 import logoFlowerBlack from "../../assets/logoFlowerBlack.png";
 
 export default function EditionDetails({ edition }) {

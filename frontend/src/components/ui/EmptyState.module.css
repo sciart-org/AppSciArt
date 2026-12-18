@@ -1,0 +1,7 @@
+.emptyState {
+  margin: var(--space-m) auto;
+  max-width: 40rem;
+  color: var(--color-text-muted);
+  font-size: var(--step-0);
+  font-weight: var(--font-weight-regular);
+}

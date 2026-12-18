@@ -1,4 +1,4 @@
-import Flower from "../../../../components/sciartProducts/Flower";
+import Flower from "../../../../components/domain/products/Flower";
 import { getFullUserName } from "../../../../utils/commonUtils";
 import "../TeamPresentation.css";
 

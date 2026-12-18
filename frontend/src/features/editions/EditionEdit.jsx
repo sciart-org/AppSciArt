@@ -1,8 +1,8 @@
 import EditionCollectionButtons from "./components/EditionCollectionButtons";
-import AsterButton from "../../components/buttons/AsterButton";
+import Button from "../../components/ui/Button";
 import { useState } from "react";
 import useFetcher from "../../utils/useFetcher";
-import Loading from "../../components/messages/Loading";
+import Loading from "../../components/ui/Loading";
 import {
   fileToBase64,
   filterNotChangedFields,
@@ -12,8 +12,8 @@ import {
 import { EditionEditContext } from "./components/EditionEditContext";
 import "./EditionDetails.css";
 import EditionDetails from "./EditionDetails";
-import EditionCard from "../../components/cards/EditionCard";
-import SelectorBar from "../../components/buttons/SelectorBar";
+import EditionCard from "./components/EditionCard";
+import SelectorBar from "../../components/ui/SelectorBar";
 import EditionForm from "./EditionForm";
 import { EditionActionButton } from "./components/EditionActionButton";
 
@@ -86,22 +86,20 @@ export default function EditionEdit({ edition: editingEdition }) {
         }}
       >
         <h1>{edition?.name} (preview)</h1>
-        <AsterButton onClick={() => setPreviewItem(null)}>
-          Exit preview
-        </AsterButton>
+        <Button onClick={() => setPreviewItem(null)}>Exit preview</Button>
         <SelectorBar style={{ marginTop: "4vh" }}>
-          <AsterButton
+          <Button
             onClick={() => setPreviewItem(0)}
-            className={showDetailsPreview ? "aster-button-hover" : ""}
+            pressed={showDetailsPreview}
           >
             Details preview
-          </AsterButton>
-          <AsterButton
+          </Button>
+          <Button
             onClick={() => setPreviewItem(1)}
-            className={!showDetailsPreview ? "aster-button-hover" : ""}
+            pressed={!showDetailsPreview}
           >
             Card preview
-          </AsterButton>
+          </Button>
         </SelectorBar>
         <hr />
         {previewItem === 0 ? (
@@ -121,7 +119,7 @@ export default function EditionEdit({ edition: editingEdition }) {
     <EditionEditContext value={{ isEditing, handleInputChange }}>
       <div>
         <h1>{edition?.name}</h1>
-        <AsterButton
+        <Button
           onClick={() => {
             setPreviewItem(0);
           }}
@@ -130,7 +128,7 @@ export default function EditionEdit({ edition: editingEdition }) {
           style={{ marginBottom: "4vh" }}
         >
           Preview
-        </AsterButton>
+        </Button>
         <EditionForm
           handleInputChange={handleInputChange}
           handleSubmit={handleSubmit}
@@ -141,24 +139,17 @@ export default function EditionEdit({ edition: editingEdition }) {
             setFormData(getFormData(edition));
           }}
         />
-        <div
-          style={{
-            marginTop: "1rem",
-            gap: "5rem",
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
+        <div className="button-row">
           {!isEditing && (
             <>
-              <AsterButton
+              <Button
                 onClick={() => {
                   setIsEditing(true);
                   scrollToTop(window.innerHeight * 0.3);
                 }}
               >
                 Edit
-              </AsterButton>
+              </Button>
               <EditionActionButton
                 type="button"
                 variant="secondary"

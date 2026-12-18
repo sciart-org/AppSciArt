@@ -2,7 +2,7 @@ import { useState } from "react";
 import useFetcher from "../../utils/useFetcher";
 import { fileToBase64 } from "../../utils/commonUtils";
 import { useNavigate } from "react-router";
-import Loading from "../../components/messages/Loading";
+import Loading from "../../components/ui/Loading";
 import EditionForm from "./EditionForm";
 
 export default function EditionCreate() {

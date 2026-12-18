@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { io } from "socket.io-client";
-import { showErrorMessage } from "../components/messages/Message";
-import tokenService from "./token.service";
+import { showErrorMessage } from "../components/ui/Message";
+import tokenService from "./token.service.js";
 
 const SESSION_EXPIRED_MESSAGE =
   "Your session has expired. Please, log in again.";

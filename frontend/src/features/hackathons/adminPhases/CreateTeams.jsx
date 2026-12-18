@@ -1,17 +1,17 @@
 import { useContext, useEffect, useState } from "react";
 import { HackathonContext } from "../components/HackathonContext";
 import ConfirmPhaseChangeModal from "./components/ConfirmPhaseChangeModal";
-import ParticipantCard from "../../../components/drag-and-drop/ParticipantCard";
-import Column from "../../../components/drag-and-drop/Column";
-import AsterButton from "../../../components/buttons/AsterButton";
-import AggregationsSection from "../../../components/drag-and-drop/AggregationsSection";
+import ParticipantCard from "./components/drag-and-drop/ParticipantCard";
+import Column from "./components/drag-and-drop/Column";
+import Button from "../../../components/ui/Button";
+import AggregationsSection from "./components/drag-and-drop/AggregationsSection";
 import NewAggregationModal from "./components/NewAggregationModal";
 import useFetcher from "../../../utils/useFetcher";
-import WarningText from "../../../components/messages/WarningText";
+import WarningText from "../../../components/ui/WarningText";
 import MoveParticipantModal from "./components/MoveParticipantModal";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { useRef } from "react";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import { sortParticipantsBySurname } from "../../../utils/commonUtils";
 import ParticipantRatings from "./components/ParticipantRatings";
 
@@ -223,25 +223,25 @@ export default function CreateTeams() {
           {seedsWithoutTeam &&
             seedsWithoutTeam.length !== 0 &&
             isCurrentPhase && (
-              <AsterButton
+              <Button
                 onClick={() => setOpenNewTeamModal(true)}
                 style={{ width: "100%", borderRadius: 0 }}
               >
                 Assign seed to new team
-              </AsterButton>
+              </Button>
             )}
         </div>
       </div>
       {isCurrentPhase ? (
-        <AsterButton onClick={() => setOpenNextPhaseModal(true)}>
+        <Button onClick={() => setOpenNextPhaseModal(true)} variant="primary">
           Create
-        </AsterButton>
+        </Button>
       ) : (
         <>
           <p>Need a new team?</p>
-          <AsterButton onClick={() => setOpenNewTeamModal(!isCurrentPhase)}>
+          <Button onClick={() => setOpenNewTeamModal(!isCurrentPhase)}>
             Create team
-          </AsterButton>
+          </Button>
         </>
       )}
       <MoveParticipantModal

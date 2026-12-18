@@ -1,7 +1,7 @@
 .carousel-container {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--aster-gray);
+  border-bottom: 1px solid var(--color-surface-sunken);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
@@ -61,7 +61,7 @@
   position: absolute;
   cursor: pointer;
   transition: transform 0.15s ease-in-out;
-  color: var(--aster-dark-gray);
+  color: var(--color-border-strong);
 }
 
 .carousel-button.right {

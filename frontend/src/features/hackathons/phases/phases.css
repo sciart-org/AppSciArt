@@ -1,8 +1,9 @@
 .groups-container {
   display: flex;
-  width: 92vw;
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
   justify-content: space-evenly;
-  padding: 1.5vw 4vw;
+  padding: var(--space-m) var(--space-s);
   align-items: center;
 }
 

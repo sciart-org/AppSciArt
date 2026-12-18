@@ -1,5 +1,5 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
-import ImageRenderer from "../../../../components/ImageRenderer";
+import Button from "../../../../components/ui/Button";
+import ImageRenderer from "../../../../components/ui/ImageRenderer";
 import logoSeedBlack from "../../../../assets/logoSeedBlack.png";
 
 export default function SeedCard({ item: seed }) {
@@ -25,7 +25,7 @@ export default function SeedCard({ item: seed }) {
         <h4>Branches of knowledge</h4>
         <p>{seed?.branchesOfKnowledge?.join(", ")}</p>
       </div>
-      <AsterButton to={`/seeds/${seed?.id}`}>See more</AsterButton>
+      <Button to={`/seeds/${seed?.id}`}>See more</Button>
     </div>
   );
 }

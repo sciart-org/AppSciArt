@@ -1,15 +1,15 @@
 import { useContext, useEffect, useState } from "react";
-import AsterButton from "../../../components/buttons/AsterButton";
-import CreationProcessHeader from "../../../components/CreationProcessHeader";
-import RenderUrl from "../../../components/RenderUrl";
+import Button from "../../../components/ui/Button";
+import CreationProcessHeader from "../../../components/domain/CreationProcessHeader";
+import RenderUrl from "../../../components/domain/RenderUrl";
 import SeedResources from "../../products/components/SeedResources";
 import { DiagramGallery } from "../components/diagramming/DiagramGallery";
 import { HackathonContext } from "../components/HackathonContext";
 import ConfirmPhaseChangeModal from "./components/ConfirmPhaseChangeModal";
 import useFetcher from "../../../utils/useFetcher";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import GoBack from "./components/GoBack";
-import RedirectButton from "../../../components/buttons/RedirectButton";
+import RedirectButton from "../../../components/ui/RedirectButton";
 import {
   getFullUserName,
   sortUsersBySurname,
@@ -108,14 +108,15 @@ export default function ManageTeams() {
               {`${coCreationTeams.filter((t) => t.isDelivered).length} / ${coCreationTeams.length} flowers `}
               delivered
             </p>
-            <AsterButton
+            <Button
               onClick={() => {
                 if (isReadOnlyManagement) return;
                 setOpenModal(true);
               }}
+              variant="primary"
             >
               Start presentations
-            </AsterButton>
+            </Button>
           </>
         )}
       </>
@@ -162,7 +163,7 @@ export default function ManageTeams() {
           url={teamFlower?.template}
           style={{
             height: "90vh",
-            border: "solid 1px var(--aster-dark-gray)",
+            border: "solid 1px var(--color-border-strong)",
             borderRadius: "1rem",
             width: "85vw",
             marginInline: "auto",
@@ -190,9 +191,7 @@ export default function ManageTeams() {
         {isCurrentPhase && !isReadOnlyManagement && (
           <>
             <p>Do they need to modify it?</p>
-            <AsterButton onClick={undeliverFlower}>
-              Mark as undelivered
-            </AsterButton>
+            <Button onClick={undeliverFlower}>Mark as undelivered</Button>
           </>
         )}
       </>
@@ -206,12 +205,12 @@ export default function ManageTeams() {
       <h3>Additional information</h3>
       <p>Seed: {selectedTeam.seed.title}</p>
       <SeedResources seed={teamFlower.seed} isHorizontal includePdf />
-      <AsterButton
+      <Button
         onClick={() => setShowMap(!showMap)}
         style={{ margin: "1rem", width: "10rem" }}
       >
         {showMap ? "Hide" : "Show"} maps
-      </AsterButton>
+      </Button>
       <DiagramGallery showMap={showMap} seedId={selectedTeam.seed.id} />
     </div>
   );
