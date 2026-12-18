@@ -6,16 +6,16 @@ const DEFAULT_LEGAL_LANGUAGE = "es";
 const LEGAL_TEXT_FILES = {
   privacy: { es: "es/politica-privacidad.md", en: "en/privacy-policy.md" },
   terms: { es: "es/condiciones-uso.md", en: "en/terms-of-use.md" },
-  accessibility: {
-    es: "es/declaracion-accesibilidad.md",
-    en: "en/accessibility-statement.md",
-  },
 };
 
 const LEGAL_TEXTS_IMPORT_PREFIX = "../../../../docs/legal/";
 
 const LEGAL_TEXT_LOADERS = import.meta.glob(
-  "../../../../docs/legal/{es,en}/*.md",
+  [
+    "../../../../docs/legal/{es,en}/*.md",
+    "!**/declaracion-accesibilidad.md",
+    "!**/accessibility-statement.md",
+  ],
   { query: "?raw", import: "default" },
 );
 

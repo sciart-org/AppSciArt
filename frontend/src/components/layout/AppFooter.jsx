@@ -14,7 +14,6 @@ const PROJECT_CATEGORIES = [
 const LEGAL_LINKS = [
   { to: "/legal/privacy", label: "Privacy policy" },
   { to: "/legal/terms", label: "Terms of use" },
-  { to: "/legal/accessibility", label: "Accessibility" },
 ];
 
 export default function AppFooter() {
