@@ -100,5 +100,13 @@ Decisions: D-063.
 
 ## User profile data
 - Gender is optional. Values: female, male, non-binary, other.
+- Minimum age to sign up: 14 (User, 2026-12-04).
 
-Decisions: D-061.
+Decisions: D-061, D-091.
+
+## Hackathon enrolment
+- Taking part in a hackathon needs age 18 or older. People aged 14 to 17 can take part with the written
+  authorisation of their parent or legal guardian, sent to the support address before enrolling. Enrolment asks the
+  user to declare one of the two (User, 2026-12-18).
+
+Decisions: D-092.

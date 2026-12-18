@@ -112,3 +112,9 @@
     border-top: 1px solid var(--color-border);
   }
 }
+
+@media print {
+  .navbar {
+    display: none;
+  }
+}
