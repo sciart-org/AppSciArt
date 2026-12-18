@@ -50,6 +50,9 @@ transaction-scoped: `BEGIN READ ONLY … COMMIT` for read-only checks, `SET LOCA
 
 Seeders that create auth users go through `src/seeders/supabaseAdmin.js` (service-role key).
 
+The Google Drive root folder is the `DRIVE_FOLDER_ID` row of `app_configs`, not an env variable (D-088). The app
+reads it each time it creates an edition, so a change in Supabase Studio applies without a restart.
+
 Emails are sent with Resend (`src/emails/resend.js`). Outside production, set `EMAIL_REDIRECT_TO` in `backend/.env.<env>` to send every email to that one address instead of the real recipients. It is ignored when `NODE_ENV=production`.
 
 ## Backend architecture
