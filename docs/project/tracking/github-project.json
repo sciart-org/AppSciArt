@@ -2964,6 +2964,45 @@
       "issueNumber": 343,
       "itemId": "PVTI_lADODEgGw84BoNdFzhOHtoE",
       "synced": "2482583ef3652f0a"
+    },
+    {
+      "key": "W34",
+      "project": "public",
+      "parent": "P2",
+      "title": "Typing a year in the hackathon date fields doesn't keep it",
+      "body": "Creating or editing a hackathon, typing a date into Start date or End date doesn't keep the year: typing `14012027` leaves 14/01/0007, and typing the year again gives 0027. Choosing the date with the calendar picker works.\n\nSeen in production while creating a hackathon (2026-12-07).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W34",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhPQDVY",
+      "issueNumber": 353,
+      "synced": "968456a49b9fba8a"
+    },
+    {
+      "key": "3.18",
+      "project": "public",
+      "parent": "P3",
+      "title": "Drive root folder can be changed without a redeploy",
+      "body": "The Google Drive folder where editions get their folders is read from the app configuration in the database on each edition creation, instead of an environment variable. Staff can change it in Supabase Studio and the next edition uses it, with no redeploy or restart. If it isn't set, creating an edition is refused with a clear message and nothing is stored (D-088).\n\nReleased together with the legal documents (3.16).",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Done",
+      "ref": "3.18",
+      "commits": "df388a4, 543e6ac",
+      "labels": [
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhPRY4U",
+      "issueNumber": 354,
+      "synced": "2afc78cabfae8596"
     }
   ]
 }

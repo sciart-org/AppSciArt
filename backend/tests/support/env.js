@@ -19,7 +19,6 @@ const refuseToRunAgainstNonLocalStack = () => {
 
 const replaceThirdPartyCredentialsWithFakes = () => {
   process.env.RESEND_KEY = 're_fake_test_key'
-  process.env.DRIVE_FOLDER_ID = 'fakeRootFolderId0000000000000'
   process.env.GOOGLE_CLIENT_ID = 'fake-client-id'
   process.env.GOOGLE_CLIENT_SECRET = 'fake-client-secret'
   process.env.GOOGLE_REDIRECT_URI = 'http://127.0.0.1/oauth2callback'

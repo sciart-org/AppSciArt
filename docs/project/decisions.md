@@ -99,6 +99,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-082 | 2026-11-30 | Testing | Access rules are tested only in each use case's brief (a guest case and a wrong-role case per restricted operation); no separate RBAC matrix. Plan §4.10 becomes a checklist that every restricted operation has both cases in some brief. ([details](#d-082)) | — | in force |
 | D-086 | 2026-12-02 | Architecture | A user who is staff or evaluator and also enrolled in a hackathon uses one view at a time in the hackathon page, with a switch (Management / My participation). Each real-time connection enters the hackathon as one role, asked for by the screen and accepted by the server only if the user holds it there; with none asked for, the highest role is used (staff > evaluator > participant). The view is kept in the URL, so separate tabs also work. REST rights stay the sum of the user's roles. ([details](#d-086)) | — | in force |
 | D-087 | 2026-12-04 | Auth | Google sign-up is hidden in the first release: the button is removed from sign-in and sign-up, while the component, the backend route and the callback page stay. User profiles are created only by the backend: a reversible migration drops the hand-made `on_auth_user_created` trigger and `profiles.handle_new_user()`, which the hosted databases still ran in different versions, so every environment matches the migrations. Google sign-up comes back with its own profile step (#230). ([details](#d-087)) | — | in force |
+| D-088 | 2026-12-07 | Environments | The Google Drive root folder moves from the `DRIVE_FOLDER_ID` env variable to the `DRIVE_FOLDER_ID` row of `app_configs`. The app reads it on every edition creation, so a change in Supabase Studio applies without a redeploy. ([details](#d-088)) | — | in force |
 | D-089 | 2026-12-04 | Hosting | The backend is served from its own subdomains, `api.appsciart.ovh` (production) and `api.pre.appsciart.ovh` (pre-production), as custom domains of the Render services. It is not served under `appsciart.ovh/api` through a Netlify proxy. The docs site is served from `docs.appsciart.ovh` (GitHub Pages, domain verified in the organisation). ([details](#d-089)) | — | in force |
 
 ## Details
@@ -698,6 +699,23 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
   - Building Google sign-up now: see Why.
 - Sources: [Supabase, User Management](https://supabase.com/docs/guides/auth/managing-user-data) (docs, 2026): the
   trigger pattern, and its warning that a failing trigger blocks sign-ups.
+
+### D-088
+- Source: user, 2026-12-07. Production's root folder was wrong, and changing it needed a redeploy.
+- How it works:
+  - A migration copies each environment's env value into the row; `down` removes it.
+  - If the row is missing, edition creation answers 503 and stores nothing.
+  - The Drive refresh token is read the same way, from the same table.
+- Not adopted:
+  - Keeping the env variable: every change needs a redeploy.
+  - Caching the value in memory: a change would need a restart.
+  - A config service (AppConfig and similar): too much for one value.
+  - An admin endpoint: Studio is enough for staff for now.
+- Accepted: no validation step before a change applies. A wrong ID only fails at the next edition creation.
+- Sources: [AWS Well-Architected, DevOps Guidance DL.EAC.4](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.eac.4-implement-continuous-configuration-for-enhanced-application-management.html)
+  (docs, 2024): static vs dynamic configuration; [AWS Cloud Operations blog, decision-making framework for
+  configuration](https://aws.amazon.com/blogs/mt/decision-making-framework-for-configuration-with-aws-appconfig)
+  (2023): values worth changing at runtime are dynamic, environment-level values stay static.
 
 ### D-089
 - Why: the hackathon's real-time features run on Socket.IO, which needs a direct WebSocket.
