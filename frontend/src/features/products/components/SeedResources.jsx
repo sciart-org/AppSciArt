@@ -3,12 +3,12 @@ import { PiPresentationBold } from "react-icons/pi";
 import { MdPodcasts } from "react-icons/md";
 import { isValidUrl } from "../../../utils/commonUtils";
 import "./resources.css";
-import Seed from "../../../components/sciartProducts/Seed";
+import Seed from "../../../components/domain/products/Seed";
 
 const getComponentProps = (url) => {
   const style = isValidUrl(url)
     ? {}
-    : { cursor: "default", color: "var(--aster-mid-gray)" };
+    : { cursor: "default", color: "var(--color-border)" };
   const onClick = isValidUrl(url) ? () => window.open(url, "_blank") : () => {};
   return { style, onClick };
 };

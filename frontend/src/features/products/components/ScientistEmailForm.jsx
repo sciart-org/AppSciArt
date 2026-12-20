@@ -1,4 +1,5 @@
 import FormInput from "../../../components/form/FormInput";
+import Button from "../../../components/ui/Button";
 import { validateEmail } from "../../../utils/commonUtils";
 
 export default function ScientistEmailForm({
@@ -20,12 +21,10 @@ export default function ScientistEmailForm({
         onChange={(e) => handleChange("addingEmail", e)}
         style={style}
       />
-      <text
-        style={{
-          cursor: "pointer",
-          marginTop: "1.5rem",
-          maxWidth: "3rem",
-        }}
+      <Button
+        type="button"
+        size="sm"
+        style={{ marginTop: "1.5rem" }}
         onClick={() => {
           if (!submissionBody.addingEmail) return;
           if (!validateEmail(submissionBody.addingEmail)) {
@@ -45,7 +44,7 @@ export default function ScientistEmailForm({
         }}
       >
         Add
-      </text>
+      </Button>
     </div>
   );
 }

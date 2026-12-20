@@ -11,7 +11,7 @@ import { asGuest, as, facilitator, anAnnouncedEdition } from '../support/index.j
 Run them with `npm test` from `backend/`. Each test file starts from a clean state:
 - the database holds only the base users,
 - a fresh app is running,
-- the fake Drive is empty and the app's Drive access works,
+- the fake Drive is empty, the app's Drive access works and its Drive root folder is `FAKE_DRIVE_ROOT_FOLDER_ID`,
 - the email outbox is empty and email delivery works.
 
 Tests inside one file share that state, except email failures (`failEmailDelivery`) and recorded server crashes,
@@ -256,7 +256,8 @@ Seeds made without `edition` get a new edition of their own, so pass the hackath
 seed goes into a hackathon.
 
 ### Editions
-`anEdition({ state, name, year, shortDescription, longDescription, catalogLink, logo })`. Shortcuts:
+`anEdition({ state, name, year, shortDescription, longDescription, catalogLink, logo, primaryColor, secondaryColor })`.
+Shortcuts:
 
 | Fixture | Edition state |
 |---|---|
@@ -267,7 +268,8 @@ seed goes into a hackathon.
 
 To create an incomplete edition, pass `null` for a field, e.g. `aNotAnnouncedEdition({ longDescription: null })`.
 Every edition gets its empty seed master template and a logo image in its Drive folder. Pass `logo: false` for an
-edition without a logo.
+edition without a logo. Editions have no colours unless given, e.g. `anAnnouncedEdition({ primaryColor: '#4b1aa0',
+secondaryColor: '#f2a6d8' })` (lowercase `#rrggbb`, D-095).
 
 ### Inspiring scientists and seeds
 - `aScientistOf(edition, user)`: `user` is invited to `edition` as inspiring scientist. Returns `user`.
@@ -385,6 +387,17 @@ const api = await as(designer(1))
 revokeDriveAccess()
 const res = await api.post('/editions').send({ name: 'E1', year: 2026 })
 ```
+
+### Drive root folder
+The app reads its Drive root folder from the `DRIVE_FOLDER_ID` row of `app_configs` each time it creates an edition.
+
+| Helper | Effect |
+|---|---|
+| `setDriveRootFolder(folderId)` | the next editions get their folders under `folderId` |
+| `removeDriveRootFolder()` | the root folder is not configured |
+| `restoreDriveRootFolder()` | back to `FAKE_DRIVE_ROOT_FOLDER_ID` |
+
+- The root folder is restored at the start of every test without calling `restoreDriveRootFolder()`.
 
 ### Email service down
 | Helper | Effect |

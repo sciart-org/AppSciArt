@@ -2,7 +2,7 @@
   width: 80vw;
   max-width: 100%;
   min-height: 35rem;
-  border: solid 1px var(--aster-dark-gray);
+  border: solid 1px var(--color-border-strong);
   border-radius: 1rem;
   margin-inline: auto;
   padding: 2rem;

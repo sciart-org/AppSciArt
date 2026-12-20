@@ -7,7 +7,11 @@ import {
   driveFiles,
   revokeDriveAccess,
   restoreDriveAccess,
-  productionApp
+  productionApp,
+  drive,
+  FAKE_DRIVE_ROOT_FOLDER_ID,
+  setDriveRootFolder,
+  removeDriveRootFolder
 } from '../support/index.js'
 
 const EDITION_YEAR = 2026
@@ -23,6 +27,17 @@ const namesOf = (editions) => editions.map((edition) => edition.name)
 const idsOf = (editions) => editions.map((edition) => edition.id)
 
 const countOf = async (files) => (await files).length
+
+const ANOTHER_DRIVE_ROOT_FOLDER_ID = 'anotherFakeRootFolderId000000'
+
+const driveFileWithId = (fileId) => driveFiles().find((file) => file.id === fileId)
+
+const driveRootFolderOf = async (edition) => {
+  const seedMasterTemplate = await drive.seedMasterTemplateOf(edition)
+  const editionFolder = driveFileWithId(seedMasterTemplate.parents[0])
+  const editionsFolder = driveFileWithId(editionFolder.parents[0])
+  return editionsFolder.parents[0]
+}
 
 describe('GRQ-010 · NFRQ-015 · UC-029 · testing app with its Drive access expired', () => {
   afterEach(() => {
@@ -149,5 +164,40 @@ describe('GRQ-010 · NFRQ-015 · UC-029 · production instance with its Drive ac
 
     expect({ errorId: res.body.errorId }).toEqual({ errorId: undefined })
     expect({ error: res.body.error }).not.toEqual({ error: GENERIC_ERROR_MESSAGE })
+  })
+})
+
+describe('D-088 · Drive root folder read from the app configuration', () => {
+  it('D-088 · an edition created after the root folder changes gets its folder under the new root, without a restart', async () => {
+    const api = await as(designer(1))
+    const before = await api.post('/editions').send({ name: 'Root folder before change', year: EDITION_YEAR })
+
+    await setDriveRootFolder(ANOTHER_DRIVE_ROOT_FOLDER_ID)
+    const after = await api.post('/editions').send({ name: 'Root folder after change', year: EDITION_YEAR })
+
+    expect({
+      before: await driveRootFolderOf(before.body),
+      after: await driveRootFolderOf(after.body)
+    }).toEqual({ before: FAKE_DRIVE_ROOT_FOLDER_ID, after: ANOTHER_DRIVE_ROOT_FOLDER_ID })
+  })
+
+  it('D-088 · designer creating an edition while no root folder is configured gets 503', async () => {
+    const api = await as(designer(1))
+    await removeDriveRootFolder()
+
+    const res = await api.post('/editions').send({ name: 'No root folder status', year: EDITION_YEAR })
+
+    expect(res.status).toBe(503)
+  })
+
+  it('D-088 · the edition refused for a missing root folder is not listed to the designer', async () => {
+    const api = await as(designer(1))
+    const name = 'No root folder not listed'
+    await removeDriveRootFolder()
+
+    await api.post('/editions').send({ name, year: EDITION_YEAR })
+
+    const res = await api.get('/editions')
+    expect(namesOf(res.body)).not.toContain(name)
   })
 })

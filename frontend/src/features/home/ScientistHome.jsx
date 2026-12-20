@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import AsterButton from "../../components/buttons/AsterButton";
+import Button from "../../components/ui/Button";
 import useFetcher from "../../utils/useFetcher";
-import ScientistSeedCard from "../../components/cards/ScientistSeedCard.jsx";
+import ScientistSeedCard from "../../components/domain/ScientistSeedCard.jsx";
+import EmptyState from "../../components/ui/EmptyState";
 
 export default function ScientistHome({ editions }) {
   const [error, setError] = useState(null);
@@ -49,7 +50,7 @@ export default function ScientistHome({ editions }) {
             {!editionSeeds ? (
               <p>Loading...</p>
             ) : editionSeeds[edition.id]?.length === 0 ? (
-              <p className="empty-search">No seeds</p>
+              <EmptyState>No seeds</EmptyState>
             ) : (
               editionSeeds[edition.id]?.map((s) => (
                 <ScientistSeedCard key={s.id} seed={s} />
@@ -60,9 +61,9 @@ export default function ScientistHome({ editions }) {
       ))}
 
       <div style={{ marginTop: "2rem" }}>
-        <AsterButton style={{ width: "10rem" }} to="/seeds/create">
+        <Button style={{ width: "10rem" }} to="/seeds/create">
           Create seed
-        </AsterButton>
+        </Button>
       </div>
     </div>
   );

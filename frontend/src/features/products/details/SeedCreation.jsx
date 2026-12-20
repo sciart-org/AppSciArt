@@ -1,9 +1,9 @@
 import { useState } from "react";
-import AsterButton from "../../../components/buttons/AsterButton";
-import RedirectButton from "../../../components/buttons/RedirectButton";
-import SelectorBar from "../../../components/buttons/SelectorBar";
-import CreationProcessHeader from "../../../components/CreationProcessHeader";
-import RenderUrl from "../../../components/RenderUrl";
+import Button from "../../../components/ui/Button";
+import RedirectButton from "../../../components/ui/RedirectButton";
+import SelectorBar from "../../../components/ui/SelectorBar";
+import CreationProcessHeader from "../../../components/domain/CreationProcessHeader";
+import RenderUrl from "../../../components/domain/RenderUrl";
 import SeedForm from "../creators/components/SeedForm";
 import {
   filterNotChangedFields,
@@ -11,7 +11,7 @@ import {
   handleFormInputChange,
   scrollToTop,
 } from "../../../utils/commonUtils";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import useFetcher from "../../../utils/useFetcher";
 
 export default function SeedCreation({ seed: creatingSeed }) {
@@ -40,7 +40,7 @@ export default function SeedCreation({ seed: creatingSeed }) {
           url={seed?.template}
           style={{
             height: "90vh",
-            border: "solid 1px var(--aster-dark-gray)",
+            border: "solid 1px var(--color-border-strong)",
             borderRadius: "1rem",
             width: "85vw",
             marginInline: "auto",
@@ -97,18 +97,12 @@ export default function SeedCreation({ seed: creatingSeed }) {
         Seed: {seed?.title || "New Seed"}
       </CreationProcessHeader>
       <SelectorBar style={{ marginBottom: "4vh", width: "85vw" }}>
-        <AsterButton
-          onClick={() => setShowTemplate(true)}
-          className={showTemplate ? "aster-button-hover" : ""}
-        >
+        <Button onClick={() => setShowTemplate(true)} pressed={showTemplate}>
           Seed template
-        </AsterButton>
-        <AsterButton
-          onClick={() => setShowTemplate(false)}
-          className={!showTemplate ? "aster-button-hover" : ""}
-        >
+        </Button>
+        <Button onClick={() => setShowTemplate(false)} pressed={!showTemplate}>
           Seed information
-        </AsterButton>
+        </Button>
       </SelectorBar>
 
       {showTemplate ? (
@@ -125,23 +119,16 @@ export default function SeedCreation({ seed: creatingSeed }) {
               setFormData(getFormData(seed));
             }}
           />
-          <div
-            style={{
-              marginTop: "1rem",
-              gap: "5rem",
-              display: "flex",
-              justifyContent: "center",
-            }}
-          >
+          <div className="button-row">
             {!isEditing && (
-              <AsterButton
+              <Button
                 onClick={() => {
                   setIsEditing(true);
                   scrollToTop(window.innerHeight * 0.3);
                 }}
               >
                 Edit
-              </AsterButton>
+              </Button>
             )}
           </div>
         </>

@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
-import FormInput from "../../components/form/FormInput";
-import ImageRenderer from "../../components/ImageRenderer";
+import FormInput from "./FormInput";
+import ImageRenderer from "../ui/ImageRenderer";
 import { FormContext } from "./FormContext";
 import {
   formatReadableDate,
@@ -8,7 +8,7 @@ import {
 } from "../../utils/commonUtils";
 import FormSelect from "./FormSelect";
 
-const StyleWrapper = ({ children, style }) => {
+export const StyleWrapper = ({ children, style }) => {
   return (
     <div className="edition-wrapper">
       <div style={{ flex: 1, margin: "0 2rem", textAlign: "start", ...style }}>

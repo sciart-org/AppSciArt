@@ -2109,12 +2109,12 @@
       "kind": "Quality",
       "status": "Todo",
       "ref": "6.4",
-      "commits": "",
+      "commits": "c96fd75",
       "labels": [],
       "milestone": null,
       "issueNumber": 254,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCrPIQ",
-      "synced": "4c7f3be3ae54f622"
+      "synced": "f08c1263d5221f28"
     },
     {
       "key": "6.5",
@@ -2219,16 +2219,16 @@
       "body": "Move the docs site from `sciart-org.github.io/AppSciArt/` to `docs.appsciart.ovh`: org domain verification, Pages custom domain, site `url`/`baseUrl`, enforced HTTPS. Waits on the DNS records at the domain's registrar. Step 3.14.",
       "phase": "3",
       "kind": "Foundation",
-      "status": "Blocked",
+      "status": "Done",
       "ref": "3.14",
-      "commits": "",
+      "commits": "685b0c4",
       "labels": [
         "documentation"
       ],
       "milestone": "v1.0.0",
       "issueNumber": 283,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHAubI",
-      "synced": "4f48e1ebd2686e24"
+      "synced": "b2e7efce5a7d1b74"
     },
     {
       "key": "3.15",
@@ -2257,16 +2257,16 @@
       "body": "The legal documents the app needs, in place before the first testers' email (3.15) is sent. Which documents, and how they are shown, are decided when the task starts, together with the product owner's answer on real participants' personal data. Step 3.16.",
       "phase": "3",
       "kind": "Foundation",
-      "status": "Todo",
+      "status": "Done",
       "ref": "3.16",
-      "commits": "dc3a878",
+      "commits": "dc3a878, bca9831, 9cb3d8d, 30e845f, 1c4d651, c212c9c, fb798d9, 497b5be, 4f3a5c8, e6ab626, 2103439, b371f98",
       "labels": [
         "hackathon-prod"
       ],
       "milestone": "v1.0.0",
       "issueNumber": 327,
       "itemId": "PVTI_lADODEgGw84BoNdFzhNJUBA",
-      "synced": "9b76b879059a6cd1"
+      "synced": "fd3b3479aa0aee1f"
     },
     {
       "key": "4.7",
@@ -2314,7 +2314,7 @@
       "parent": "P3",
       "phase": "3",
       "kind": "Bug",
-      "status": "Blocked",
+      "status": "Done",
       "commits": "23d1ef7, 8fc0bdb",
       "labels": [
         "bug",
@@ -2325,7 +2325,7 @@
       "body": "The free Supabase projects pause after a week without activity, and the keep-alive workflow didn't stop it:\n\n- The production project paused in late June 2026; every scheduled ping failed from then on, unnoticed.\n- GitHub disabled the schedule after 60 days without activity on `main`, which only moves on releases (D-055). Scheduled runs also use `main`'s copy of the workflow.\n- Pre-production wasn't pinged.\n\nA ping for pre-production is added with the CI work (#235). The lasting fix (paid plan, or a pinger that doesn't depend on `main`) is decided at the ops step (D-056 step 5), with the backups (#237).",
       "issueNumber": 286,
       "itemId": "PVTI_lADODEgGw84BoNdFzhHla3Y",
-      "synced": "3b13302411392774"
+      "synced": "aa09bc689cc88714"
     },
     {
       "key": "F3",
@@ -2964,6 +2964,83 @@
       "issueNumber": 343,
       "itemId": "PVTI_lADODEgGw84BoNdFzhOHtoE",
       "synced": "2482583ef3652f0a"
+    },
+    {
+      "key": "W34",
+      "project": "public",
+      "parent": "P2",
+      "title": "Typing a year in the hackathon date fields doesn't keep it",
+      "body": "Creating or editing a hackathon, typing a date into Start date or End date doesn't keep the year: typing `14012027` leaves 14/01/0007, and typing the year again gives 0027. Choosing the date with the calendar picker works.\n\nSeen in production while creating a hackathon (2026-12-07).",
+      "phase": "2",
+      "kind": "Bug",
+      "status": "Todo",
+      "ref": "W34",
+      "commits": "",
+      "labels": [
+        "bug",
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhPQDVY",
+      "issueNumber": 353,
+      "synced": "968456a49b9fba8a"
+    },
+    {
+      "key": "3.18",
+      "project": "public",
+      "parent": "P3",
+      "title": "Drive root folder can be changed without a redeploy",
+      "body": "The Google Drive folder where editions get their folders is read from the app configuration in the database on each edition creation, instead of an environment variable. Staff can change it in Supabase Studio and the next edition uses it, with no redeploy or restart. If it isn't set, creating an edition is refused with a clear message and nothing is stored (D-088).\n\nReleased together with the legal documents (3.16).",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Done",
+      "ref": "3.18",
+      "commits": "df388a4, 543e6ac",
+      "labels": [
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhPRY4U",
+      "issueNumber": 354,
+      "synced": "2afc78cabfae8596"
+    },
+    {
+      "key": "3.19",
+      "project": "public",
+      "parent": "P3",
+      "title": "Remaining legal tasks in the app",
+      "body": "What the app still has to do for the legal texts (3.16, D-091, D-092) to be true, before the first testers' email (3.15) is sent:\n\n- Emails link to the privacy policy and the terms; invitation emails, and the first email to anyone whose data staff added, carry the short sign-up notice.\n- Enrolling in a hackathon asks for the age declaration (18 or older, or a guardian's written authorisation sent to ASTER+S); staff can record that an authorisation was received.\n- An account found to belong to someone under 14 can be deleted and the person told.\n- Account deletion: the profile is deleted, participation no longer shows the name, authorship of published work stays.\n- Invitations and early sign-ups are deleted once the account is created.\n- Fonts are self-hosted, so no request goes to Google when a page loads; the sign-in session is the only browser storage.\n- Staff can tell an author why their content was hidden, and the author can reply.\n- Changes to the terms can be emailed to all users at least 15 days in advance.",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Todo",
+      "ref": "3.19",
+      "commits": "",
+      "labels": [
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhTNybs",
+      "issueNumber": 363,
+      "synced": "9dfc32ff1997db0c"
+    },
+    {
+      "key": "4.14",
+      "project": "public",
+      "parent": "P4",
+      "title": "Theme the site with the active edition's colours",
+      "body": "Each edition has a primary and a secondary colour, taken from its cover. The newest active edition themes the site: buttons, links, focus rings, the navbar highlight, a band on Home, and the ASTER+S logos and loading flower. Every colour role is chosen by contrast so text stays readable whatever the colours are; with no active edition, the site keeps its neutral look.\n\n- Frontend: theme built from the two colours, Home band, logos as SVG\n- Backend: the two colours on editions, set by staff in the edition form",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Done",
+      "ref": "4.14",
+      "commits": "0ecae31, 59be655, 17291d2, d30f51b",
+      "labels": [
+        "enhancement"
+      ],
+      "milestone": null,
+      "issueNumber": 360,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhTNMus",
+      "synced": "ee5ec8461f36a087"
     }
   ]
 }

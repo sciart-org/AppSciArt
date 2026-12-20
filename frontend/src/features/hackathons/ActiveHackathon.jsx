@@ -7,7 +7,7 @@ import GroupPresentation from "./phases/GroupPresentation";
 import CreatingTeams from "./phases/CreatingTeams";
 import CreatedTeams from "./phases/CreatedTeams";
 import { HackathonContext } from "./components/HackathonContext";
-import { showErrorMessage } from "../../components/messages/Message";
+import { showErrorMessage } from "../../components/ui/Message";
 import useFetcher from "../../utils/useFetcher";
 import TeamPresentation from "./phases/TeamPresentation";
 
@@ -59,7 +59,7 @@ export default function ActiveHackathon() {
   }, [socket]);
 
   if (rawDays < 0) {
-    return <h2>This hackathon has not started yet.</h2>;
+    return <h1>This hackathon has not started yet.</h1>;
   }
 
   if (hackathon.phase === "PREPARING") {
@@ -77,6 +77,6 @@ export default function ActiveHackathon() {
   } else if (hackathon.phase === "TEAM_PRESENTATION") {
     return <TeamPresentation />;
   } else {
-    return <h2>Unknown phase: {hackathon.phase}</h2>;
+    return <h1>Unknown phase: {hackathon.phase}</h1>;
   }
 }

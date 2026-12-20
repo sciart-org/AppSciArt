@@ -1,4 +1,4 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
+import Button from "../../../../components/ui/Button";
 
 export default function ItemSelectionCard({
   itemName,
@@ -28,48 +28,26 @@ export default function ItemSelectionCard({
       <p
         style={{
           margin: 0,
-          fontWeight: isPresenting ? "bold" : "normal",
+          fontWeight: isPresenting
+            ? "var(--font-weight-bold)"
+            : "var(--font-weight-regular)",
         }}
       >
         {itemName} {itemNumber}
       </p>
-      <p
-        style={{
-          fontSize: "0.75rem",
-          margin: "0 0 0.4rem",
-          color: "#666",
-        }}
-      >
+      <p className="small-text" style={{ margin: "0 0 0.4rem" }}>
         {itemTitle}
       </p>
       {isPresenting ? (
-        <AsterButton
-          style={{
-            fontSize: "0.8rem",
-            background: "#222",
-            color: "#fff",
-            width: "auto",
-            height: "2rem",
-            paddingBlock: 0,
-            cursor: "default",
-          }}
-        >
+        <Button variant="primary" size="sm" style={{ cursor: "default" }}>
           ▶ Now presenting
-        </AsterButton>
+        </Button>
       ) : (
         <>
           {canChangePresenting && (
-            <AsterButton
-              onClick={onChangePresenting}
-              style={{
-                fontSize: "0.8rem",
-                width: "auto",
-                height: "2rem",
-                paddingBlock: 0,
-              }}
-            >
+            <Button onClick={onChangePresenting} size="sm">
               Set as presenting
-            </AsterButton>
+            </Button>
           )}
         </>
       )}

@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import tokenService from "../../utils/token.service";
-import AsterButton from "../../components/buttons/AsterButton";
+import tokenService from "../../utils/token.service.js";
+import Button from "../../components/ui/Button";
 import FormInput from "../../components/form/FormInput";
 import useFetcher from "../../utils/useFetcher";
-import Loading from "../../components/messages/Loading";
-import AsterLink from "../../components/buttons/AsterLink";
+import Loading from "../../components/ui/Loading";
+import TextLink from "../../components/ui/TextLink";
 
 export default function Login() {
   const [error, setError] = useState(null);
@@ -52,9 +52,9 @@ export default function Login() {
       <h1>Log in now</h1>
       <div style={{ margin: "2rem" }}>
         <h3 style={{ margin: 0 }}>Not a member of AppSciArt?</h3>
-        <AsterLink to={"/signup"} style={{ margin: 0 }}>
+        <TextLink to={"/signup"} style={{ margin: 0 }}>
           Register
-        </AsterLink>
+        </TextLink>
       </div>
       <div style={{ flex: 1 }}>
         <form onSubmit={handleSubmit} className="register-form">
@@ -74,9 +74,9 @@ export default function Login() {
               required={true}
             />
           </div>
-          <AsterButton type="submit" style={{ width: "10rem" }}>
-            <text>Log in</text>
-          </AsterButton>
+          <Button type="submit" variant="primary">
+            Log in
+          </Button>
         </form>
       </div>
     </div>

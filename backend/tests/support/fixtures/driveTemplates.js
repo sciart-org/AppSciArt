@@ -2,13 +2,12 @@ import { query } from '../db.js'
 import {
   childNamed, createDocument, createFolder, createImage, driveApi, folderIdFromLink, folderLink, DOCUMENT_MIME
 } from '../fakes/driveStore.js'
+import { FAKE_DRIVE_ROOT_FOLDER_ID } from '../driveRootFolder.js'
 
 export const SEED_TEMPLATE = 'seedTemplate'
 export const FLOWER_TEMPLATE = 'flowerTemplate'
 export const LOGO_IMAGE = 'logo.png'
 export const MAIN_IMAGE = 'mainImage.png'
-
-const rootFolderId = () => process.env.DRIVE_FOLDER_ID
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -21,7 +20,7 @@ const copyTemplateInto = async (sourceFolderId, templateName, targetFolderId) =>
 }
 
 export const createEditionFolders = ({ year, name, logo }) => {
-  const editionsFolder = existingOrNewFolder(rootFolderId(), 'editions')
+  const editionsFolder = existingOrNewFolder(FAKE_DRIVE_ROOT_FOLDER_ID, 'editions')
   const editionFolder = createFolder(`${year}-${slug(name)}`, editionsFolder.id)
   createFolder('seeds', editionFolder.id)
   createDocument(SEED_TEMPLATE, editionFolder.id)

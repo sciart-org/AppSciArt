@@ -1,16 +1,17 @@
 import React, { useState } from "react";
 import { useEffect } from "react";
-import CollectionsPagination from "../../../components/CollectionsPagination";
-import tokenService from "../../../utils/token.service";
+import CollectionsPagination from "./components/CollectionsPagination";
+import tokenService from "../../../utils/token.service.js";
 import "./Collection.css";
 import useFetcher from "../../../utils/useFetcher";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import FruitCard from "./components/FruitCard";
 import FlowerCard from "./components/FlowerCard";
 import EditionPicker from "./components/EditionPicker";
-import Loading from "../../../components/messages/Loading";
-import AdminCreateButton from "../../../components/buttons/AdminCreateButton";
+import Loading from "../../../components/ui/Loading";
+import AdminCreateButton from "../../../components/domain/AdminCreateButton";
 import SeedCard from "./components/SeedCard";
+import EmptyState from "../../../components/ui/EmptyState";
 
 export default function Collection({ itemName: itemNameRaw }) {
   const jwt = tokenService.getLocalAccessToken();
@@ -91,12 +92,12 @@ export default function Collection({ itemName: itemNameRaw }) {
         {!jwt && (
           <>
             <h2>You are not logged in! Want to get the full experience?</h2>
-            <AsterButton
+            <Button
               to={"/signin"}
               style={{ margin: "2rem", marginTop: "1rem" }}
             >
               Log in
-            </AsterButton>
+            </Button>
           </>
         )}
       </div>
@@ -123,9 +124,7 @@ export default function Collection({ itemName: itemNameRaw }) {
     return (
       <>
         <Header />
-        <p className="empty-search" style={{ fontWeight: "normal" }}>
-          No editions yet.
-        </p>
+        <EmptyState>No editions yet.</EmptyState>
       </>
     );
   }
@@ -135,9 +134,7 @@ export default function Collection({ itemName: itemNameRaw }) {
       <>
         <Header />
         <CreateButton />
-        <p className="empty-search" style={{ fontWeight: "normal" }}>
-          No {itemName}s found.
-        </p>
+        <EmptyState>No {itemName}s found.</EmptyState>
       </>
     );
   }

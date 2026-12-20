@@ -1,0 +1,96 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  min-width: min(100%, 12rem);
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-l);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  font-size: var(--step-0);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.05s ease;
+}
+
+.button > p,
+.button > h3 {
+  margin: 0;
+  font-size: inherit;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background-color: var(--color-edition-button);
+  color: var(--color-edition-button-ink);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--color-edition-button-hover);
+  color: var(--color-edition-button-ink);
+}
+
+.secondary {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-ink);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-border);
+  color: var(--color-ink);
+}
+
+.ghost {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-ink);
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.danger {
+  background-color: var(--color-danger);
+  color: var(--color-surface);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--color-danger-hover);
+  color: var(--color-surface);
+}
+
+.button[aria-pressed="true"],
+.button[aria-pressed="true"]:hover:not(:disabled) {
+  background-color: var(--color-edition-button);
+  color: var(--color-edition-button-ink);
+}
+
+.small {
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: var(--space-2xs) var(--space-s);
+  font-size: var(--step--1);
+}

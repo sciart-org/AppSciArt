@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Loading from "../../components/messages/Loading";
+import Loading from "../../components/ui/Loading";
 import useFetcher from "../../utils/useFetcher";
 import { handleFormInputChange, toEnumValue } from "../../utils/commonUtils";
 import { useNavigate } from "react-router";

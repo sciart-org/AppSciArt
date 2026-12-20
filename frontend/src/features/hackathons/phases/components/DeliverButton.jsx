@@ -1,4 +1,4 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
+import Button from "../../../../components/ui/Button";
 
 export default function DeliverButton({
   isVisible,
@@ -11,8 +11,8 @@ export default function DeliverButton({
   }
 
   return (
-    <AsterButton style={style} onClick={onClick}>
+    <Button style={style} onClick={onClick} variant="primary">
       Deliver {itemToSubmit.toLowerCase()}
-    </AsterButton>
+    </Button>
   );
 }

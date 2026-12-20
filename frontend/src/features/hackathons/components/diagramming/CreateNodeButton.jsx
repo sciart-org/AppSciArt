@@ -1,13 +1,13 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
+import Button from "../../../../components/ui/Button";
 
 export default function CreateNodeButton(props) {
   return (
-    <AsterButton
+    <Button
       onClick={props.onClick}
       className={"create-node-button"}
       style={props.style}
     >
       {props.children}
-    </AsterButton>
+    </Button>
   );
 }

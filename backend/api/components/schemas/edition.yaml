@@ -25,6 +25,14 @@ EditionDetails:
     state:
       type: string
       enum: [PLANNED, ACTIVE, CLOSED, PUBLISHED]
+    primaryColor:
+      type: string
+      pattern: "^#[0-9a-fA-F]{6}$"
+      nullable: true
+    secondaryColor:
+      type: string
+      pattern: "^#[0-9a-fA-F]{6}$"
+      nullable: true
 
 EditionSummary:
   type: object
@@ -53,6 +61,14 @@ EditionSummary:
     state:
       type: string
       enum: [PLANNED, ACTIVE, CLOSED, PUBLISHED]
+    primaryColor:
+      type: string
+      pattern: "^#[0-9a-fA-F]{6}$"
+      nullable: true
+    secondaryColor:
+      type: string
+      pattern: "^#[0-9a-fA-F]{6}$"
+      nullable: true
 
 EditionList:
   type: array

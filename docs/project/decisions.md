@@ -21,7 +21,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
   `testing/plan.md`, linked from the row (D-068).
 - **Topic** (D-068): a product owner answer takes its use case ID (`UC-006/007`), or `Product owner` when it spans
   several. Otherwise one of: Repository, Branching, Environments, Hosting, Priority, Testing, Test infrastructure,
-  Fixtures, Tracking, Docs, Tooling, CI, Auth, Requirement, Security, Architecture. Add a topic here only when none fits.
+  Fixtures, Tracking, Docs, Tooling, CI, Auth, Requirement, Security, Architecture, Legal. Add a topic here only when none fits.
 - **Answers in `clarifications/`** (D-081): the current answers live there. This log keeps the history only of the
   answers that got a row; the others' history is git.
   - An answer with a row goes into `clarifications/` in the same commit as its row, never "later".
@@ -99,6 +99,15 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-082 | 2026-11-30 | Testing | Access rules are tested only in each use case's brief (a guest case and a wrong-role case per restricted operation); no separate RBAC matrix. Plan §4.10 becomes a checklist that every restricted operation has both cases in some brief. ([details](#d-082)) | — | in force |
 | D-086 | 2026-12-02 | Architecture | A user who is staff or evaluator and also enrolled in a hackathon uses one view at a time in the hackathon page, with a switch (Management / My participation). Each real-time connection enters the hackathon as one role, asked for by the screen and accepted by the server only if the user holds it there; with none asked for, the highest role is used (staff > evaluator > participant). The view is kept in the URL, so separate tabs also work. REST rights stay the sum of the user's roles. ([details](#d-086)) | — | in force |
 | D-087 | 2026-12-04 | Auth | Google sign-up is hidden in the first release: the button is removed from sign-in and sign-up, while the component, the backend route and the callback page stay. User profiles are created only by the backend: a reversible migration drops the hand-made `on_auth_user_created` trigger and `profiles.handle_new_user()`, which the hosted databases still ran in different versions, so every environment matches the migrations. Google sign-up comes back with its own profile step (#230). ([details](#d-087)) | — | in force |
+| D-088 | 2026-12-07 | Environments | The Google Drive root folder moves from the `DRIVE_FOLDER_ID` env variable to the `DRIVE_FOLDER_ID` row of `app_configs`. The app reads it on every edition creation, so a change in Supabase Studio applies without a redeploy. ([details](#d-088)) | — | in force |
+| D-089 | 2026-12-04 | Hosting | The backend is served from its own subdomains, `api.appsciart.ovh` (production) and `api.pre.appsciart.ovh` (pre-production), as custom domains of the Render services. It is not served under `appsciart.ovh/api` through a Netlify proxy. The docs site is served from `docs.appsciart.ovh` (GitHub Pages, domain verified in the organisation). ([details](#d-089)) | — | in force |
+| D-090 | 2026-12-18 | Architecture | Frontend code is organised as `app/` (shell and routes), `components/` (shared: `ui/`, `form/`, `layout/`, `domain/`) and `features/<domain>/` (pages and parts used only there); shared code never imports from features. Styles come from design tokens (`styles/tokens.css`, CSS custom properties) with a fluid type scale, components use CSS Modules, and modals use the native `<dialog>`. ([details](#d-090)) | — | in force |
+| D-091 | 2026-12-18 | Legal | The app shows a privacy policy, terms of use, a short privacy notice on the sign-up forms and an accessibility statement, in Spanish and English; if they differ, the Spanish text prevails. The texts live in Markdown files in `docs/legal/`, read by the app and reusable in the docs. ([details](#d-091)) | — | in force |
+| D-092 | 2026-12-18 | Legal | Authors keep the ownership and moral rights of the work they publish on AppSciArt. Each author gives the University of Seville a free, non-exclusive licence to reproduce, distribute and publicly show the work, and to adapt its format, on AppSciArt and in ASTER+S catalogues, exhibitions, publications and promotion, worldwide, for as long as the rights last; the authors are always named. ([details](#d-092)) | — | in force |
+| D-093 | 2026-12-18 | Architecture | The frontend renders the legal texts (D-091) with `react-markdown`, loaded only on the legal pages, with raw HTML dropped (`skipHtml`) and links between the texts kept inside the app. Each text's "last updated" date is the date of the last commit that changed its file, read when the app is built; the build fails if a date is missing. ([details](#d-093)) | — | in force |
+| D-094 | 2026-12-20 | Legal | The accessibility statement (D-091) rests on a self-assessment following the OAW simplified monitoring method (UNE-EN 301549:2022): a sample of representative screens, checked with axe-core and by hand (keyboard, visible focus, reflow at 320px, contrast, forms, page titles and language). The results are kept in `docs/legal/accessibility-assessment.md`; failures are listed in the statement and tracked as board items. Repeated at least once a year. ([details](#d-094)) | — | in force |
+| D-095 | 2026-12-20 | Architecture | Editions get two optional colours from their cover, `primaryColor` (lettering) and `secondaryColor` (background), stored as `#rrggbb`. Staff set them when creating or modifying an edition. Every role gets them in the edition list and details, like the logo. The newest active edition with both colours themes the site; the frontend picks it from `GET /editions`, with no endpoint of its own. Only the two colours are stored: every other shade is derived, chosen by contrast. ([details](#d-095)) | — | in force |
+| D-096 | 2026-12-20 | Legal | Each user profile stores when its owner accepted the terms of use (`termsAcceptedAt`), set when the account is created. Only the date is kept: the accepted version is the one in force on that date (the terms' git history, D-093), and no IP address or browser data is kept. ([details](#d-096)) | — | in force |
 
 ## Details
 
@@ -697,3 +706,169 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
   - Building Google sign-up now: see Why.
 - Sources: [Supabase, User Management](https://supabase.com/docs/guides/auth/managing-user-data) (docs, 2026): the
   trigger pattern, and its warning that a failing trigger blocks sign-ups.
+
+### D-088
+- Source: user, 2026-12-07. Production's root folder was wrong, and changing it needed a redeploy.
+- How it works:
+  - A migration copies each environment's env value into the row; `down` removes it.
+  - If the row is missing, edition creation answers 503 and stores nothing.
+  - The Drive refresh token is read the same way, from the same table.
+- Not adopted:
+  - Keeping the env variable: every change needs a redeploy.
+  - Caching the value in memory: a change would need a restart.
+  - A config service (AppConfig and similar): too much for one value.
+  - An admin endpoint: Studio is enough for staff for now.
+- Accepted: no validation step before a change applies. A wrong ID only fails at the next edition creation.
+- Sources: [AWS Well-Architected, DevOps Guidance DL.EAC.4](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.eac.4-implement-continuous-configuration-for-enhanced-application-management.html)
+  (docs, 2024): static vs dynamic configuration; [AWS Cloud Operations blog, decision-making framework for
+  configuration](https://aws.amazon.com/blogs/mt/decision-making-framework-for-configuration-with-aws-appconfig)
+  (2023): values worth changing at runtime are dynamic, environment-level values stay static.
+
+### D-089
+- Why: the hackathon's real-time features run on Socket.IO, which needs a direct WebSocket.
+  - Netlify rewrites don't forward WebSocket upgrades. Socket.IO would fall back to long-polling.
+  - Proxied requests time out after about 26 s. A long-poll is held for up to 25 s, and a Render free
+    cold start takes longer than 26 s.
+  - On the subdomain, the upgrade answers 101 (checked on both environments, 2026-12-11).
+- Setup: DNS at OVH (CNAMEs `api`, `api.pre`, `docs`); `VITE_API_URL` per Netlify site; site `url` and
+  `baseUrl: '/'` in `website/docusaurus.config.js`. GitHub redirects the old
+  `sciart-org.github.io/AppSciArt/…` links on its own.
+- Not adopted: `appsciart.ovh/api` through a Netlify proxy: same origin, but the WebSocket and timeout limits above.
+- Sources:
+  - Netlify Docs, "Rewrites and proxies", limitations (2026).
+  - Netlify Docs, "Real time" (2026): WebSockets only for code that runs on Netlify itself.
+  - Netlify Support Forums, "Does Netlify support Websocket proxying", staff answer (undated; matches the 2026 docs).
+  - Socket.IO Docs v4, "Behind a reverse proxy" (2026): the proxy must forward `Upgrade`.
+  - Render Docs, "Custom domains" (2026); GitHub Docs, "Verifying your custom domain for GitHub Pages" (2026).
+
+### D-090
+- Why: shared parts were scattered by kind (`buttons/`, `cards/`, `messages/`) and styled with global class names,
+  raw colours and `vw` widths, so styles collided and screens broke on phones.
+- Rules: a part used by one feature lives in it and moves to `components/domain/` when a second feature needs it;
+  no barrel (`index.js`) files; inline `style={{}}` moves to modules when a screen is touched.
+- Below the bar: no brand palette yet (it needs the product owner); the accent is the existing heading ink colour.
+- Not adopted: Tailwind (new dependency, utility classes against the "plain CSS next to the component" rule);
+  runtime CSS-in-JS (falling out of use, runtime cost); folders by kind of component (see Why).
+- Sources:
+  - [Bulletproof React docs](https://github.com/alan2207/bulletproof-react/tree/master/docs) (maintained, read
+    2026-12): `app` / `components` / `features`, import direction, no barrel files.
+  - [Vite, CSS Modules](https://vite.dev/guide/features#css-modules) (docs, 2025): built in, no new dependency.
+  - [W3C Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/) (2025): tokens by role.
+  - [Utopia](https://utopia.fyi/) (2021, guides 2023–2024): fluid `clamp()` type steps instead of breakpoints.
+  - [MDN, `<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) (2025): `showModal()` gives
+    Escape, focus and an inert background.
+
+### D-091
+- Why these texts: ASTER+S is a University of Seville research project, and the University's instructions make it
+  the controller of any research processing personal data, application design included (decided 2026-12-04). Its
+  information clause sets the legal basis, the Data Protection Officer and the supervisory authority (CTPDA). The
+  accessibility statement is required of public universities' websites and apps (RD 1112/2018).
+- Both languages: the app's interface is in English. Spanish prevails: the provider is a Spanish public body.
+- Markdown files: edited without touching the code; values such as the support address and the date are filled in
+  by the app. Minimum age 14: LOPDGDD art. 7.
+- Not adopted: ASTER+S or the developer as controller (against the University's rules); a commercial template
+  generator; Spanish only (unreadable for part of the audience, GDPR art. 12).
+- Sources:
+  - University of Seville DPO, [personal data in research activities](https://osi.us.es/sites/osi/files/doc/pd/directrices/instruccionesactividadesinvestigacionpd.pdf)
+    (undated, current in 2026); [information clause ARS6/2023](https://osi.us.es/sites/osi/files/doc/pd/ciinvestigacionuniversitaria.pdf) (2023).
+  - CRUE, [data protection in research projects](https://www.crue.org/wp-content/uploads/2024/09/Doc.-2-Guia-Proyectos-Investigacion.pdf)
+    (2024): the university is the controller; minors consent from 14.
+  - EDPB, [transparency guidelines WP260 rev.01](https://www.edpb.europa.eu/system/files/2023-09/wp260rev01_en.pdf)
+    (2018, current): layered notices.
+  - PAe, [model accessibility statement](https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:da4785f6-6c22-4d67-a466-3b62c4f10056/RECOMENDACIONES-MODELO-EUROPEO-ACCESIBILIDAD-acc.pdf) (2020).
+
+### D-092
+- Why: a licence must state the rights, uses, duration and territory, or Spanish law limits it to 5 years and Spain
+  (LPI art. 43). The privacy policy already lists catalogues and exhibitions as a purpose.
+- Group work: each author grants the licence for their own part (LPI art. 7). Hackathon participants aged 14–17 need
+  a parent's or guardian's authorisation (`clarifications/general.md`).
+- Not adopted:
+  - Platform only: each catalogue or exhibition would need a separate agreement; widening it later needs every
+    author to accept again.
+  - An open licence (CC BY-NC): it cannot be withdrawn once works are published.
+- Sources: [OpenAI hackathon terms](https://openai.com/policies/hackathon-terms/) (current in 2026): entrants keep ownership,
+  moral rights included; [Google Open Source, participating in hackathons](https://opensource.google/docs/hackathons/)
+  (current in 2026): assignment of IP as a condition of entry is grounds to decline.
+
+### D-093
+- Why `react-markdown`:
+  - Safe by default: it builds React elements, with no `dangerouslySetInnerHTML`, so it needs no sanitizer.
+  - Its `components` option turns the links between texts into router links, so they don't reload the app.
+  - It belongs to the remark family that the docs site's Docusaurus also uses (D-054), so the texts can be reused
+    there (D-091).
+- Cost: a bigger bundle, paid only on the legal pages because they load lazily.
+- Date from git: it updates itself on every change to a text. Netlify keeps the full history (community answers;
+  Netlify's docs don't say). The build fails rather than show a wrong date.
+- Not adopted:
+  - `marked` + `dangerouslySetInnerHTML`: needs a sanitizer such as DOMPurify, and its links reload the app.
+  - Turning the Markdown into HTML at build time with a Vite plugin: the available plugins are small and little
+    maintained, or we'd write our own. Same HTML insertion and same reloading links, for little gain on 3 short pages.
+- Sources:
+  - [react-markdown 10.1.0 readme](https://fastly.jsdelivr.net/npm/react-markdown@10.1.0/readme.md) (2025)
+  - [markdown-it security](https://github.com/hackmdio/markdown-it/security) (current)
+  - [TanStack Markdown, security](https://tanstack.com/markdown/latest/docs/core-concepts/security) (current)
+  - [Vite features: glob import](https://vitejs.dev/guide/features) (current)
+  - [Netlify forum: clones are not shallow](https://answers.netlify.com/t/please-confirm-repo-clones-are-not-shallow/86587)
+    (2023)
+
+### D-094
+- Why:
+  - RD 1112/2018 allows a self-assessment.
+  - The OAW method is how Spain applies the EU's simplified monitoring (Decision 2018/1524).
+  - Automated tools find only part of the issues, so manual checks are needed.
+- Failures are listed, not fixed first: the statement can be published sooner as "partially compliant", and the
+  fixes are planned on the board.
+- Not adopted:
+  - An in-depth review of every requirement: too much for one developer before the first testers.
+  - A certification by an accredited body (RD art. 17.5): it costs money and isn't required.
+- Sources:
+  - OAW, [simplified monitoring method](https://working.mde.es/Galerias/defensadocs/ACC-OAW-Metodologia-Seguimiento-Simplificado-UNE-EN301549.pdf)
+    (2022)
+  - GOV.UK, [public sector monitoring](https://www.gov.uk/guidance/public-sector-website-and-mobile-application-accessibility-monitoring)
+    (2024)
+  - UK Department for Education, [tools and testing](https://accessibility.education.gov.uk/knowledge-hub/tools-testing)
+    (current): tools catch about 30–40% of issues
+  - Deque, [automated testing coverage](https://www.deque.com/de/automated-accessibility-testing-coverage/) (2021,
+    vendor)
+
+### D-095
+- Why: each edition already has its own look on its cover. Two stored colours are all staff enter; everything else
+  is generated, so a new edition needs no design work.
+- Rules: each colour is optional on its own, and the site is themed only when both are set; values are stored
+  lowercase; every role sees them, since every visitor sees the theme. How the theme is built: `CLAUDE.md`,
+  "Edition theme".
+- Not adopted: a `/editions/active` endpoint (Home already loads the list; user's call); storing a full palette
+  (12+ values per edition for staff to enter); colours extracted from the logo image (unreliable, needs a Drive
+  fetch); one global theme in `app_configs` (the colours belong to each edition).
+- Sources: all derive every colour role from one seed colour, so only the seeds are stored.
+  - [Material Design 3, dynamic color](https://m3.material.io/styles/color/dynamic/user-generated-source) (Google,
+    2021, docs read 2026-12): roles mapped from tones of a source colour.
+  - [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) (docs
+    2023–2025): 12-step scales, one job per step.
+  - [Adobe Leonardo](https://leonardocolor.io/) (2020, maintained 2024): colours generated to reach a target contrast.
+  - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C, 2023): 4.5:1 for text, 3:1 for large text and graphics.
+  - [CSS Color 4, `oklch()`](https://www.w3.org/TR/css-color-4/#ok-lab) (W3C, 2025): perceptually even lightness.
+
+### D-096
+- Why:
+  - Accepting the terms is a contract: relying on it means showing who accepted which version, and when.
+  - Re-acceptance after a change to the terms (terms of use §12) needs to know who accepted before the change.
+  - The same checkbox declares the user is at least 14, so the date also records that declaration.
+- Only the date: the version follows from it, and nothing more is needed to prove acceptance (data minimisation,
+  GDPR art. 5.1.c). The privacy policy lists the date among the account data.
+- Not adopted:
+  - Checking the checkbox without storing anything: nothing to show later, and past acceptances can't be recovered.
+  - IP address and user agent, as clickwrap vendors suggest: more personal data than proving acceptance needs.
+  - A table of acceptances per terms version: not needed until re-acceptance is built.
+- Sources (below the usual bar: no EU or Spanish authority found that addresses acceptance records directly; the
+  clickwrap sources are vendors writing on US law):
+  - Ironclad, [clickwrap legal cases](https://ironcladapp.com/journal/legal-operations/clickwrap-legal-cases/)
+    (current, vendor): proof of a given user accepting a given version at a given time
+  - DocuSign, [click legality white paper](https://www.docusign.com/en-ca/sites/default/files/resource_event_files/click_legality_white_paper.pdf)
+    (undated, vendor)
+  - EDPB, [accountability](https://www.edpb.europa.eu/topics/accountability-and-compliance-tools/accountability_en)
+    (current)
+  - EDPB, [Guidelines 4/2019 on data protection by design and by default](https://edpb.europa.eu/sites/default/files/consultation/edpb_guidelines_201904_dataprotection_by_design_and_by_default.pdf)
+    (2020)
+  - Mastodon, [TermsOfService entity](https://docs.joinmastodon.org/entities/TermsOfService/) (4.4, 2025): terms
+    kept as dated versions

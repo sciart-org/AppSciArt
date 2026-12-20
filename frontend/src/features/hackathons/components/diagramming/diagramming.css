@@ -4,7 +4,7 @@
   height: 75vh;
   border: 1px solid black;
   margin: 1rem auto;
-  border: solid 1px var(--aster-dark-gray);
+  border: solid 1px var(--color-border-strong);
   border-radius: 1rem;
 }
 
@@ -27,13 +27,17 @@
   background: rgba(0, 0, 0, 0.2);
 }
 
-.create-node-button {
-  margin: 0.5rem;
-  width: 4rem;
-  height: 4rem;
+.diagram-container .create-node-button {
+  margin: var(--space-2xs);
+  width: 3rem;
+  min-width: 0;
+  height: 3rem;
+  min-height: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--shadow-s);
 }
 
 .create-node-buttons-container {

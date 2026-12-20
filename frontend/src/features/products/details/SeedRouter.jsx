@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import useFetcher from "../../../utils/useFetcher";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import SeedCreation from "./SeedCreation";
 import SeedDetails from "./SeedDetails";
-import tokenService from "../../../utils/token.service";
+import tokenService from "../../../utils/token.service.js";
 
 export default function SeedRouter() {
   const params = useParams();

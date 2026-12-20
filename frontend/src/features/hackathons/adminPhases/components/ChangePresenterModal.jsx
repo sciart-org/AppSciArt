@@ -1,5 +1,5 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
-import Modal from "../../../../components/Modal";
+import Button from "../../../../components/ui/Button";
+import Modal from "../../../../components/ui/Modal";
 
 export default function ChangePresenterModal({
   openCondition,
@@ -22,10 +22,12 @@ export default function ChangePresenterModal({
           gap: "1rem",
         }}
       >
-        <AsterButton onClick={onChange}>Confirm</AsterButton>
-        <AsterButton variant="secondary" onClick={onCancel}>
+        <Button onClick={onChange} variant="primary">
+          Confirm
+        </Button>
+        <Button variant="secondary" onClick={onCancel}>
           Cancel
-        </AsterButton>
+        </Button>
       </div>
     </Modal>
   );

@@ -4,12 +4,18 @@
   gap: 0.65rem;
   padding: 0.6rem 1.25rem 0.6rem 0.85rem;
   cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: var(--step-0);
+  font-weight: var(--font-weight-medium);
 }
 
 .meet-button__icon {
   width: 2rem;
   height: 2rem;
   flex-shrink: 0;
+}
+
+.meet-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-s) var(--space-s) 0;
 }

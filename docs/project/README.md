@@ -10,11 +10,10 @@ Security work is tracked privately and only described here in generic terms unti
 - **Milestone:** Hackathon in production (D-052, D-056, D-078, D-079, `roadmap.md`): the flow CLOSED / PREPARING → FINISHED ready
   in production
 - **Done:** Hackathon MVP on pre-production (D-048–D-051); CI with a test baseline and branch protection (D-055);
-  walkthrough checklist on pre-production (#275); registration and login fixes from the pre-release check (#348)
-- **Now:** the first deploy, with staff accounts made by hand (D-079)
-- **Next:** right after the deploy,
-  the legal documents and the first testers' guide (3.16, 3.15); then the journey test (#218) and the seeder (#279)
-  (D-078)
+  walkthrough checklist on pre-production (#275); registration and login fixes (#348); first production deploy
+  (#350, 2026-12-04); legal documents in the app (3.16)
+- **Now:** the remaining legal tasks and the first testers' guide (3.19, 3.15) (D-078)
+- **Next:** the journey test (#218) and the seeder (#279) (D-078)
 - **Paused:** Phase 1a after UC-006 / UC-007; next there: FRQ-001 authentication
 
 ## Phases
@@ -22,7 +21,7 @@ Security work is tracked privately and only described here in generic terms unti
 |---|---|---|---|
 | 0 | Repository baseline | #164 | done |
 | 1a | Acceptance tests from the SRS | #165 | in progress |
-| 1 | Security fixes (tracked privately) | — | in progress |
+| 1 | Security fixes (tracked privately; released so far: #352) | — | in progress |
 | 2 | Functional bugs | #166 | todo |
 | 3 | Production foundations (CI, ops, hardening) | #167 | todo |
 | 4 | Finish mocked basics | #168 | todo |

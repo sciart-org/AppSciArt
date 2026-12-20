@@ -1,23 +1,24 @@
 import { useContext, useRef, useState } from "react";
 import useWebSockets, { ACTING_ROLES } from "../../utils/useWebSockets";
-import tokenService from "../../utils/token.service";
+import tokenService from "../../utils/token.service.js";
 import { HackathonContext } from "./components/HackathonContext";
 import PrepareHackathon from "./adminPhases/PrepareHackathon";
 import { useEffect } from "react";
 import CreateGroups from "./adminPhases/CreateGroups";
 import "./adminPhases/adminPhases.css";
-import SelectorBar from "../../components/buttons/SelectorBar";
-import AsterButton from "../../components/buttons/AsterButton";
+import SelectorBar from "../../components/ui/SelectorBar";
+import Button from "../../components/ui/Button";
 import { parseEnumValue } from "../../utils/commonUtils";
 import ManageGroups from "./adminPhases/ManageGroups";
 import ManageGroupPresentations from "./adminPhases/ManageGroupPresentations";
-import { showErrorMessage } from "../../components/messages/Message";
+import { showErrorMessage } from "../../components/ui/Message";
 import CreateTeams from "./adminPhases/CreateTeams";
-import WarningText from "../../components/messages/WarningText";
+import WarningText from "../../components/ui/WarningText";
 import useFetcher from "../../utils/useFetcher";
-import Loading from "../../components/messages/Loading";
+import Loading from "../../components/ui/Loading";
 import ManageTeams from "./adminPhases/ManageTeams";
 import ManageTeamPresentations from "./adminPhases/ManageTeamPresentations";
+import EmptyState from "../../components/ui/EmptyState";
 
 export default function HackathonManagement({
   updateParticipationState,
@@ -159,7 +160,7 @@ export default function HackathonManagement({
       selectedPhase < hackathonPhases.indexOf(hackathon.phase);
 
     if (isFuturePhase) {
-      return <p className="empty-search">Phase not yet started</p>;
+      return <EmptyState>Phase not yet started</EmptyState>;
     }
 
     const screens = {
@@ -212,20 +213,16 @@ export default function HackathonManagement({
 
           return (
             <div style={{ position: "relative", flex: 1 }}>
-              <AsterButton
+              <Button
                 onClick={() => setSelectedPhase(hackathonPhases.indexOf(p))}
-                style={{ borderRadius: 0, width: "100%" }}
+                pressed={isSelected}
                 className={[
                   isCurrent ? "current-hackathon-phase" : "",
-                  isSelected
-                    ? "aster-button-hover"
-                    : isPast
-                      ? "past-hackathon-phase"
-                      : "",
+                  isPast ? "past-hackathon-phase" : "",
                 ].join(" ")}
               >
                 {parseEnumValue(p)}
-              </AsterButton>
+              </Button>
               {isPast && isSelected && (
                 <WarningText className="hackathon-warning-phase">
                   ⚠ This is a past phase

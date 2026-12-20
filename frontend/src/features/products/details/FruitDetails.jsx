@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import useFetcher from "../../../utils/useFetcher";
-import Loading from "../../../components/messages/Loading";
-import AsterButton from "../../../components/buttons/AsterButton";
-import Seed from "../../../components/sciartProducts/Seed";
-import Flower from "../../../components/sciartProducts/Flower";
+import Loading from "../../../components/ui/Loading";
+import ImageRenderer from "../../../components/ui/ImageRenderer";
+import logoFruitBlack from "../../../assets/logoFruitBlack.png";
+import Button from "../../../components/ui/Button";
+import Seed from "../../../components/domain/products/Seed";
+import Flower from "../../../components/domain/products/Flower";
 
 import "./details.css";
 
@@ -37,9 +39,9 @@ export default function FruitDetails() {
 
   return (
     <div>
-      <h1 style={{ width: "70vw", marginInline: "auto" }}>{fruit?.title}</h1>
+      <h1>{fruit?.title || "Untitled fruit"}</h1>
       <div className="fruit-details-container">
-        <img src={fruit?.mainImage} />
+        <ImageRenderer image={fruit?.mainImage} placeholder={logoFruitBlack} />
         <h3>Authors</h3>
         <ul>
           {fruit?.authors?.map((a) => {
@@ -74,7 +76,7 @@ export default function FruitDetails() {
       <hr style={{ width: "70vw" }} />
       <h2>More about this fruit</h2>
       <div className="product-buttons-container">
-        <AsterButton to={`/seeds/${fruit?.seed?.id}`}>
+        <Button to={`/seeds/${fruit?.seed?.id}`}>
           <div className="button-container">
             <Seed className="seed" />
             <div>
@@ -82,8 +84,8 @@ export default function FruitDetails() {
               <p>"{fruit?.seed?.title}"</p>
             </div>
           </div>
-        </AsterButton>
-        <AsterButton to={`/flowers/${fruit?.flower?.id}`}>
+        </Button>
+        <Button to={`/flowers/${fruit?.flower?.id}`}>
           <div className="button-container">
             <Flower className="seed" />
             <div>
@@ -91,7 +93,7 @@ export default function FruitDetails() {
               <p>"{fruit?.flower?.title}"</p>
             </div>
           </div>
-        </AsterButton>
+        </Button>
       </div>
     </div>
   );

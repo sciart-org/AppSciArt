@@ -50,6 +50,9 @@ transaction-scoped: `BEGIN READ ONLY … COMMIT` for read-only checks, `SET LOCA
 
 Seeders that create auth users go through `src/seeders/supabaseAdmin.js` (service-role key).
 
+The Google Drive root folder is the `DRIVE_FOLDER_ID` row of `app_configs`, not an env variable (D-088). The app
+reads it each time it creates an edition, so a change in Supabase Studio applies without a restart.
+
 Emails are sent with Resend (`src/emails/resend.js`). Outside production, set `EMAIL_REDIRECT_TO` in `backend/.env.<env>` to send every email to that one address instead of the real recipients. It is ignored when `NODE_ENV=production`.
 
 ## Backend architecture
@@ -87,10 +90,49 @@ Style: ESLint `standard` (no semicolons, space before function parens), ES modul
 
 ## Frontend architecture
 
-- Pages are grouped by domain in `src/features/<domain>/` (auth, editions, hackathons, home, products, users), each with its own router component. Shared UI lives in `src/components/`.
+**Folders** (imports flow shared → features → app, D-090):
+
+| Folder | Holds |
+|---|---|
+| `src/app/` | `App.jsx`: shell (navbar, `<main>`, footer) and routes |
+| `src/styles/` | `tokens.css` (colours, type steps, spacing, radii, shadows), `base.css` (reset, typography, focus), `utilities.css` (shared helper classes) |
+| `src/components/ui/` | Generic parts with no domain words: `Button`, `TextLink`, `Table`, `Modal`, `Loading`, `EmptyState`, `Dropdown`, `ImageRenderer`… |
+| `src/components/form/` | `FormInput`, `FormSelect`, `EditableFormInput`/`EditableFormCreator`, `SubmitCancelButtons` |
+| `src/components/layout/` | `AppNavbar`, `AppFooter`, `SocialNetworks` |
+| `src/components/domain/` | SciArt parts used by several features: products, roles, `HackathonCard`, `ParticipantList`, admin buttons |
+| `src/features/<domain>/` | Pages by domain (auth, editions, errors, hackathons, home, products, users), each with its own router component and a `components/` folder for parts used only there |
+
+- Shared code (`components/`, `utils/`) never imports from `features/`. A part used by one feature lives in that
+  feature; when a second feature needs it, it moves to `components/domain/`.
 - API calls go through the `useFetcher` hook (`src/utils/useFetcher.js`). It attaches the JWT from `token.service.js`, handles expired sessions by redirecting to `/signin`, and shows errors. Use it instead of raw `fetch`.
 - Real-time features use `src/utils/useWebSockets.js`.
-- Plain CSS files sit next to components.
+- Legal pages (`features/legal/`) read the Markdown texts in `docs/legal/` with `react-markdown` (`remark-gfm` for
+  tables) and fill in their placeholders; the "last updated" dates come from git at build time (D-091, D-093).
+
+**Styles** (D-090):
+- Use the tokens (`var(--color-ink)`, `var(--space-m)`, `var(--step-1)`), never raw colours or `vw` widths: widths
+  are `min(100%, …)` so screens work from 320px up.
+- New components use CSS Modules (`Name.module.css` next to `Name.jsx`). Older feature styles are plain CSS files
+  next to their components; move them, and inline `style={{}}`, to modules when touching a screen.
+- `Button`: `variant` is `primary` (one main action per section), `secondary` (default), `ghost` or `danger`;
+  `to="/path"` renders a link, `pressed` marks the selected option of a `SelectorBar`. `type` is the HTML type:
+  give non-submit buttons inside a form `type="button"`.
+- `Modal` is the native `<dialog>` opened with `showModal()`; Escape closes it only when `onClose` is given.
+
+**Edition theme** (D-095): the newest active edition's two colours theme the site.
+- Primary is the cover lettering colour, secondary the cover background. `useEditionTheme` (in `App.jsx`) picks the
+  edition and sets the `--color-edition-*` and `--color-logo-*` tokens on `<html>`; components read only those
+  tokens. Their defaults in `tokens.css` are the neutral look, kept when no edition is themed.
+- No flash of the neutral look: the theme edition is saved in `localStorage` and applied before the first paint.
+  With nothing saved, `App` renders only once `GET /editions` settles, or after 1.5 s at most so a sleeping backend
+  never blanks the page; the response always refreshes the saved theme.
+- `utils/editionTheme.js` builds each colour's 12-step OKLCH scale and gives each role the shade that meets WCAG 2.2
+  AA on its background (4.5:1 text, 3:1 large text and graphics). A colour moves only in lightness, only when text on
+  it would fail.
+- Logos (`components/ui/logos/`) are SVG: petals in primary, centre and accents in secondary. When the primary is
+  under 3:1 on white and the secondary isn't, the two swap.
+- Colour stays in brand and main-action places: navbar badge and current item, primary buttons, links, focus rings,
+  Home band, footer line, logos and loading flower. Cards, tables, forms and secondary buttons stay neutral.
 
 ## Docs
 

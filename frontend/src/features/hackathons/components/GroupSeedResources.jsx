@@ -1,4 +1,4 @@
-import RenderUrl from "../../../components/RenderUrl";
+import RenderUrl from "../../../components/domain/RenderUrl";
 import SeedResources from "../../products/components/SeedResources";
 
 export default function GroupSeedResources({ pdf, seed }) {

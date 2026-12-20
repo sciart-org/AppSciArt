@@ -3,13 +3,13 @@ import { HackathonContext } from "../components/HackathonContext";
 import useFetcher from "../../../utils/useFetcher";
 import ConfirmPhaseChangeModal from "./components/ConfirmPhaseChangeModal";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import ParticipantCard from "../../../components/drag-and-drop/ParticipantCard";
-import Column from "../../../components/drag-and-drop/Column";
-import AsterButton from "../../../components/buttons/AsterButton";
+import ParticipantCard from "./components/drag-and-drop/ParticipantCard";
+import Column from "./components/drag-and-drop/Column";
+import Button from "../../../components/ui/Button";
 import MoveParticipantModal from "./components/MoveParticipantModal";
 import NewAggregationModal from "./components/NewAggregationModal";
-import AggregationsSection from "../../../components/drag-and-drop/AggregationsSection";
-import WarningText from "../../../components/messages/WarningText";
+import AggregationsSection from "./components/drag-and-drop/AggregationsSection";
+import WarningText from "../../../components/ui/WarningText";
 import { sortParticipantsBySurname } from "../../../utils/commonUtils";
 
 export default function CreateGroups() {
@@ -187,13 +187,15 @@ export default function CreateGroups() {
         </div>
       </div>
       {isCurrentPhase ? (
-        <AsterButton onClick={() => setOpenModal(true)}>Create</AsterButton>
+        <Button onClick={() => setOpenModal(true)} variant="primary">
+          Create
+        </Button>
       ) : (
         <>
           <p>Need a new group?</p>
-          <AsterButton onClick={() => setOpenNewGroupModal(!isCurrentPhase)}>
+          <Button onClick={() => setOpenNewGroupModal(!isCurrentPhase)}>
             Create group
-          </AsterButton>
+          </Button>
         </>
       )}
       <MoveParticipantModal

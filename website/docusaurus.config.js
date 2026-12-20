@@ -23,8 +23,8 @@ const config = {
     v4: true
   },
 
-  url: 'https://sciart-org.github.io',
-  baseUrl: '/AppSciArt/',
+  url: 'https://docs.appsciart.ovh',
+  baseUrl: '/',
   organizationName: 'sciart-org',
   projectName: 'AppSciArt',
   trailingSlash: true,

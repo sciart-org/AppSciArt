@@ -1,6 +1,6 @@
 import { useState } from "react";
-import AsterButton from "../../components/buttons/AsterButton";
-import NextHackathon from "../../components/cards/NextHackathon";
+import Button from "../../components/ui/Button";
+import NextHackathon from "../../components/domain/NextHackathon";
 import { IoChevronBack } from "react-icons/io5";
 import CompleteRegistration from "./CompleteRegistration";
 import Register from "./Register";
@@ -22,15 +22,11 @@ export default function RegistrationEntry(props) {
         <div className="registration-options">
           <div className="registration-option">
             <h3>Looking for past examples?</h3>
-            <AsterButton to={"/editions"}>
-              <text>Our editions</text>
-            </AsterButton>
+            <Button to={"/editions"}>Our editions</Button>
           </div>
           <div className="registration-option">
             <h3>Need more information?</h3>
-            <AsterButton to={"/about-the-hackathon"}>
-              <text>Our format</text>
-            </AsterButton>
+            <Button to={"/about-the-hackathon"}>Our format</Button>
           </div>
         </div>
         <div className="registration-actions">
@@ -55,12 +51,8 @@ export default function RegistrationEntry(props) {
         <h2>Join one of our next hackathons!</h2>
         <NextHackathon />
         <div className="registration-actions">
-          <AsterButton to={"/hackathons"}>
-            <text>See our hackathons</text>
-          </AsterButton>
-          <AsterButton to={"/about-the-hackathon"}>
-            <text>What is a hackathon?</text>
-          </AsterButton>
+          <Button to={"/hackathons"}>See our hackathons</Button>
+          <Button to={"/about-the-hackathon"}>What is a hackathon?</Button>
         </div>
         <button className="text-button" onClick={() => setMaybeLater(true)}>
           Maybe later
