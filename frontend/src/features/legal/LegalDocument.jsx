@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Markdown from "react-markdown";
 import { Link, useParams, useSearchParams } from "react-router";
+import remarkGfm from "remark-gfm";
 import Button from "../../components/ui/Button";
 import Loading from "../../components/ui/Loading";
 import NotFound from "../errors/NotFound";
@@ -12,7 +13,6 @@ import {
   loadLegalDocument,
 } from "./legalDocuments";
 import styles from "./LegalDocument.module.css";
-import remarkGfm from "remark-gfm";
 
 const PRINT_LABEL = {
   es: "Imprimir o guardar en PDF",
