@@ -32,11 +32,21 @@ import CreateSeed from "../features/products/creators/CreateSeed";
 import useEditionTheme from "./useEditionTheme";
 import { EditionThemeContext } from "./EditionThemeContext";
 
+function ScrollToTopWrapper({ children }) {
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    scrollToTop(0);
+  }, [location.pathname]);
+
+  return children;
+}
+
 function App() {
   const [user, setUser] = useState(tokenService.getUser());
   const [justRegistered, setJustRegistered] = useState(false);
   const location = useLocation();
-  const themeEdition = useEditionTheme();
+  const { themeEdition, themeReady } = useEditionTheme();
 
   useEffect(() => {
     if (!tokenService.checkToken()) {
@@ -48,16 +58,6 @@ function App() {
     const foundUser = tokenService.getUser();
     setUser(foundUser);
     setJustRegistered(true);
-  };
-
-  const ScrollToTopWrapper = ({ children }) => {
-    const location = useLocation();
-
-    useLayoutEffect(() => {
-      scrollToTop(0);
-    }, [location.pathname]);
-
-    return children;
   };
 
   const publicRoutes = (
@@ -149,6 +149,8 @@ function App() {
       )}
     </>
   );
+
+  if (!themeReady) return null;
 
   return (
     <EditionThemeContext.Provider value={themeEdition}>

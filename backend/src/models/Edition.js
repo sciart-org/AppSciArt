@@ -1,6 +1,16 @@
 import { DataTypes, Model, Op } from 'sequelize'
 import { sequelize } from '../config/sequelize.js'
 
+const HEX_COLOUR = /^#[0-9a-f]{6}$/
+
+const colourAttribute = (attribute) => ({
+  type: DataTypes.STRING(7),
+  validate: { is: HEX_COLOUR },
+  set (colour) {
+    this.setDataValue(attribute, colour?.toLowerCase() ?? null)
+  }
+})
+
 const publicScope = {
   attributes: { exclude: ['createdAt', 'updatedAt', 'driveLink', 'longDescription', 'catalogLink'] },
   where: {
@@ -45,7 +55,9 @@ export const Edition = sequelize.define(
       type: DataTypes.ENUM('PLANNED', 'ACTIVE', 'CLOSED', 'PUBLISHED'),
       allowNull: false,
       defaultValue: 'PLANNED'
-    }
+    },
+    primaryColor: colourAttribute('primaryColor'),
+    secondaryColor: colourAttribute('secondaryColor')
   },
   {
     defaultScope: publicScope,

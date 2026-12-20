@@ -1,25 +1,42 @@
-import { useLayoutEffect, useState } from "react";
-import { useLocation } from "react-router";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { editionThemeTokens, pickThemeEdition } from "../utils/editionTheme";
-import { MOCK_EDITIONS_BY_THEME } from "../features/editions/mockEditionThemes";
+import useFetcher from "../utils/useFetcher";
 
-const THEME_PARAM = "theme";
-const THEME_STORAGE_KEY = "mockEditionTheme";
-const NO_THEME = "none";
-const readMockThemeKey = (search) => {
-  const themeKeyFromUrl = new URLSearchParams(search).get(THEME_PARAM);
-  if (themeKeyFromUrl) {
-    sessionStorage.setItem(THEME_STORAGE_KEY, themeKeyFromUrl);
-    return themeKeyFromUrl;
+const NO_ERROR = null;
+const ignoreError = () => {};
+const SAVED_THEME_KEY = "editionTheme";
+const MAX_WAIT_FOR_THEME_MS = 1500;
+
+const readSavedThemeEdition = () => {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_THEME_KEY));
+  } catch {
+    return null;
   }
-  return sessionStorage.getItem(THEME_STORAGE_KEY) ?? NO_THEME;
 };
 
-const mockActiveEditions = (themeKey) => {
-  const mockEdition = MOCK_EDITIONS_BY_THEME[themeKey];
-  if (!mockEdition) return [];
-  return [mockEdition];
+const saveThemeEdition = (edition) => {
+  if (!edition) {
+    localStorage.removeItem(SAVED_THEME_KEY);
+    return;
+  }
+  const { id, name, year, shortDescription, primaryColor, secondaryColor } =
+    edition;
+  localStorage.setItem(
+    SAVED_THEME_KEY,
+    JSON.stringify({
+      id,
+      name,
+      year,
+      shortDescription,
+      primaryColor,
+      secondaryColor,
+    }),
+  );
 };
+
+const isSameThemeEdition = (edition, otherEdition) =>
+  JSON.stringify(edition) === JSON.stringify(otherEdition);
 
 const applyTokens = (tokens) => {
   Object.entries(tokens).forEach(([token, value]) =>
@@ -34,19 +51,41 @@ const removeTokens = (tokens) => {
 };
 
 export default function useEditionTheme() {
-  const location = useLocation();
-  const [themeEdition, setThemeEdition] = useState(null);
+  const [themeEdition, setThemeEdition] = useState(readSavedThemeEdition);
+  const [themeReady, setThemeReady] = useState(() => themeEdition !== null);
+  const { fetcher } = useFetcher(NO_ERROR, ignoreError);
+
+  useEffect(() => {
+    const stopWaiting = setTimeout(
+      () => setThemeReady(true),
+      MAX_WAIT_FOR_THEME_MS,
+    );
+    Promise.resolve(
+      fetcher({
+        url: "editions",
+        asGuest: true,
+        onSuccess: (editions) => {
+          const edition = pickThemeEdition(editions);
+          saveThemeEdition(edition);
+          const savedEdition = readSavedThemeEdition();
+          setThemeEdition((current) =>
+            isSameThemeEdition(current, savedEdition) ? current : savedEdition,
+          );
+        },
+      }),
+    ).finally(() => {
+      clearTimeout(stopWaiting);
+      setThemeReady(true);
+    });
+    return () => clearTimeout(stopWaiting);
+  }, []);
 
   useLayoutEffect(() => {
-    const themeKey = readMockThemeKey(location.search);
-    const edition = pickThemeEdition(mockActiveEditions(themeKey));
-    setThemeEdition(edition);
-    if (!edition) return;
-
-    const tokens = editionThemeTokens(edition);
+    if (!themeEdition) return;
+    const tokens = editionThemeTokens(themeEdition);
     applyTokens(tokens);
     return () => removeTokens(tokens);
-  }, [location.search]);
+  }, [themeEdition]);
 
-  return themeEdition;
+  return { themeEdition, themeReady };
 }
