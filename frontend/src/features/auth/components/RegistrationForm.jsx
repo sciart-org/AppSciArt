@@ -2,6 +2,7 @@ import React from "react";
 import Button from "../../../components/ui/Button.jsx";
 import FormInput from "../../../components/form/FormInput.jsx";
 import FormSelect from "../../../components/form/FormSelect.jsx";
+import SignupNotice from "../../legal/SignupNotice.jsx";
 
 export default function RegistrationForm(props) {
   const { formData, setFormData, onSubmit, hasEmail, isProvider } = props;
@@ -116,6 +117,12 @@ export default function RegistrationForm(props) {
           multiple={false}
         />
       </div>
+      <SignupNotice
+        acceptedTerms={formData.acceptedTerms}
+        setAcceptedTerms={(acceptedTerms) => {
+          setFormData({ ...formData, acceptedTerms });
+        }}
+      />
       <Button type="submit" variant="primary">
         Register
       </Button>

@@ -1,16 +1,12 @@
-**Responsable:** Universidad de Sevilla. Delegada de Protección de Datos: dpd@us.es.
+**Responsable:** Universidad de Sevilla (Delegada de Protección de Datos: dpd@us.es)
 
-**Finalidad:** gestionar la plataforma y las ediciones en las que participas, mostrar tu trabajo con tu nombre y
-elaborar estadísticas anónimas.
+**Finalidad:** gestionar la plataforma y mostrar tu trabajo con tu nombre
 
-**Legitimación:** la misión de investigación y divulgación de la Universidad, una misión realizada en interés
-público.
+**Legitimación:** interés público (investigación y divulgación de la Universidad)
 
-**Destinatarios:** tu trabajo es público con tu nombre; las demás personas participantes y las evaluadoras ven tu
-nombre en los hackathons. Los proveedores de servicios tratan los datos por cuenta de la Universidad, algunos desde
-fuera de la Unión Europea con garantías aprobadas.
+**Destinatarios:** el público ve tu trabajo y tu nombre; proveedores de servicios, algunos fuera de la UE con garantías
 
-**Derechos:** acceso, rectificación, supresión, limitación y oposición, como se explica en la política de privacidad.
+**Derechos:** acceso, rectificación, supresión, limitación y oposición
 
 **Más información:** [política de privacidad]({{privacyPolicyUrl}})
 

@@ -39,10 +39,15 @@ const validateAreasOfInterest = (areasOfInterest) => {
   return validateEnumList(areasOfInterest, acceptedAreas, 'areasOfInterest')
 }
 
+const TERMS_NOT_ACCEPTED_MESSAGE = 'You must be at least 14 years old and accept the terms of use.'
+
 const authBodyValidator = (body) => {
-  const { gender, affiliations, areasOfInterest, ageRange } = body
+  const { acceptedTerms, gender, affiliations, areasOfInterest, ageRange } = body
   let errorMessage = null
 
+  if (acceptedTerms !== true) {
+    return TERMS_NOT_ACCEPTED_MESSAGE
+  }
   if (checkExists(gender)) {
     errorMessage = validateGender(gender)
   }

@@ -20,7 +20,8 @@ policy means any of them.
 
 ## 2. What data we process
 
-- **Account data (required):** email, name, surname and password. The password is stored only as a hash.
+- **Account data (required):** email, name, surname and password, and the date you accepted the terms of use. The
+  password is stored only as a hash.
 - **Profile data (optional):** gender, age range, affiliations, areas of interest, a short text about you, social
   networks and websites.
 - **Your work on the platform:** the seeds, flowers, fruits and conceptual maps you take part in, with you named as

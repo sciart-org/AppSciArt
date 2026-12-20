@@ -1,7 +1,11 @@
 SignUpRequest:
   type: object
-  required: [email, name, surname, password]
+  required: [email, name, surname, password, acceptedTerms]
   properties:
+    acceptedTerms:
+      type: boolean
+      enum: [true]
+      description: The user is at least 14 years old and accepts the terms of use.
     email:
       type: string
       pattern: '^[a-zA-Z0-9._%+-ñÑáéíóúüÁÉÍÓÚÜ]+@[a-zA-Z0-9.-ñÑáéíóúüÁÉÍÓÚÜ]+\.[a-zA-Z]{2,}$'
@@ -70,8 +74,12 @@ QuickSignUpRequest:
 
 CompleteSignUpRequest:
   type: object
-  required: [email, name, surname]
+  required: [email, name, surname, acceptedTerms]
   properties:
+    acceptedTerms:
+      type: boolean
+      enum: [true]
+      description: The user is at least 14 years old and accepts the terms of use.
     email:
       type: string
       pattern: '^[a-zA-Z0-9._%+-ñÑáéíóúüÁÉÍÓÚÜ]+@[a-zA-Z0-9.-ñÑáéíóúüÁÉÍÓÚÜ]+\.[a-zA-Z]{2,}$'

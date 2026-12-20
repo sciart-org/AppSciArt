@@ -15,21 +15,37 @@ The content listed below is not accessible for the following reasons:
 
 **Non-compliance with RD 1112/2018:**
 
-- [To decide: self-assessment results, one per item, with the criterion of standard UNE-EN 301549:2022 not met.]
+- Some images have no text alternative: the seed, flower and fruit icons, and the images of flowers and of their seed
+  (requirement 9.1.1.1 of standard UNE-EN 301549:2022).
+- Some fields and buttons have no label or accessible name: the edition selector in the collections, the staff's
+  attendance checkboxes, and the icon buttons and text field of the concept map editor (9.1.3.1 and 9.4.1.2).
+- Some functions can only be used with a mouse: liking a seed and opening its resources, opening the middle edition
+  of the home carousel, some group and team cards, moving participants between groups and teams (drag only),
+  connecting elements of the concept map, and rating with stars in group ratings and flower rubrics (9.2.1.1).
+- Some text does not have enough contrast: "Like" on a seed when not signed in, the group voice badge, and past
+  phases in the staff's phase bar (9.1.4.3).
+- The document viewer embedded in each seed page has no title (9.4.1.2).
+- Every page has the same title, which does not describe its content (9.2.4.2).
+- Documents published by participants and scientists, such as the seed PDFs, have not been reviewed and may not be
+  accessible.
 
 **Disproportionate burden:** not applicable.
 
 **Content outside the scope of the applicable legislation:**
 
-- [To decide: excluded content, if any.]
+- The Google Docs editor in which teams work on their flower, and the Google Drive viewer for seed documents: they are
+  third-party interfaces, not funded or developed by the University of Seville and not under its control. In the
+  editor, the Tab key types a tab, so it can be hard to leave it using only the keyboard.
 
 ## Preparation of this accessibility statement
 
-This statement was prepared on [To decide: date].
+This statement was prepared on 20 December 2026.
 
 The method used to prepare the statement was a self-assessment carried out by the organisation itself.
+The self-assessment followed the simplified monitoring method of Spain's Web Accessibility Observatory, with an
+automated tool and manual review. Fruit pages were not assessed, as they have no content yet.
 
-Last review of the statement: [To decide: date].
+Last review of the statement: 20 December 2026.
 
 ## Feedback and contact details
 
