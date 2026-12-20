@@ -27,7 +27,7 @@
   text-decoration: none;
 }
 
-.brand img {
+.brandLogo {
   width: 1.75rem;
   height: 1.75rem;
 }
@@ -64,7 +64,18 @@
 }
 
 .link[aria-current="page"] {
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-edition-active);
+  color: var(--color-edition-active-ink);
+}
+
+.editionBadge {
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: 999px;
+  background-color: var(--color-edition-band);
+  color: var(--color-edition-band-ink);
+  font-size: var(--step--1);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
 }
 
 .menuButton {

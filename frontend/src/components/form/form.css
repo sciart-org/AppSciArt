@@ -80,8 +80,8 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:checked {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
+  background-color: var(--color-edition-button);
+  border-color: var(--color-edition-button);
 }
 
 input[type="checkbox"]:checked::after {
@@ -91,7 +91,7 @@ input[type="checkbox"]:checked::after {
   left: 50%;
   width: 4px;
   height: 8px;
-  border: 2px solid var(--color-surface);
+  border: 2px solid var(--color-edition-button-ink);
   border-top: none;
   border-left: none;
   transform: translate(-50%, -60%) rotate(45deg);
@@ -171,7 +171,7 @@ input[type="checkbox"]:checked::after {
 }
 
 .image-picker__button:focus-within {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-edition-focus);
   outline-offset: 2px;
 }
 

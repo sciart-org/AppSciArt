@@ -1,0 +1,12 @@
+.petals {
+  fill: var(--color-logo-petals);
+}
+
+.centre,
+.accents {
+  fill: var(--color-logo-centre);
+}
+
+.text {
+  fill: var(--color-logo-text);
+}

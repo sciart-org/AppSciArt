@@ -8,7 +8,9 @@ export const anEdition = ({
   shortDescription = 'A short description of the edition',
   longDescription = 'A long description of the edition, with everything about it.',
   catalogLink = state === 'PUBLISHED' ? `https://example.com/catalogue-${uniqueSuffix()}.pdf` : null,
-  logo = true
+  logo = true,
+  primaryColor = null,
+  secondaryColor = null
 } = {}) => insertTimestampedRow('public.editions', {
   name,
   year,
@@ -16,6 +18,8 @@ export const anEdition = ({
   longDescription,
   catalogLink,
   state,
+  primaryColor,
+  secondaryColor,
   driveLink: createEditionFolders({ year, name, logo })
 })
 

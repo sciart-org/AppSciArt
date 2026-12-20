@@ -41,13 +41,13 @@
 }
 
 .primary {
-  background-color: var(--color-ink);
-  color: var(--color-surface);
+  background-color: var(--color-edition-button);
+  color: var(--color-edition-button-ink);
 }
 
 .primary:hover:not(:disabled) {
-  background-color: var(--color-ink-hover);
-  color: var(--color-surface);
+  background-color: var(--color-edition-button-hover);
+  color: var(--color-edition-button-ink);
 }
 
 .secondary {
@@ -84,8 +84,8 @@
 
 .button[aria-pressed="true"],
 .button[aria-pressed="true"]:hover:not(:disabled) {
-  background-color: var(--color-ink);
-  color: var(--color-surface);
+  background-color: var(--color-edition-button);
+  color: var(--color-edition-button-ink);
 }
 
 .small {

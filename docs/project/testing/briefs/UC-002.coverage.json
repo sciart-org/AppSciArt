@@ -57,5 +57,17 @@
     "UC-002 · BRU-004 · designer sees the missing short description and logo absent or null",
     "UC-002 · BRU-004 · facilitator sees the missing short description and logo absent or null",
     "UC-002 · BRU-004 · administrator sees the missing short description and logo absent or null"
+  ],
+  "B15": [
+    "UC-002 · guest sees primaryColor and secondaryColor equal to the edition's colours",
+    "UC-002 · participant sees primaryColor and secondaryColor equal to the edition's colours",
+    "UC-002 · designer sees primaryColor and secondaryColor equal to the edition's colours",
+    "UC-002 · facilitator sees primaryColor and secondaryColor equal to the edition's colours",
+    "UC-002 · administrator sees primaryColor and secondaryColor equal to the edition's colours",
+    "UC-002 · guest sees primaryColor and secondaryColor absent or null for an edition without colours",
+    "UC-002 · participant sees primaryColor and secondaryColor absent or null for an edition without colours",
+    "UC-002 · designer sees primaryColor and secondaryColor absent or null for an edition without colours",
+    "UC-002 · facilitator sees primaryColor and secondaryColor absent or null for an edition without colours",
+    "UC-002 · administrator sees primaryColor and secondaryColor absent or null for an edition without colours"
   ]
 }

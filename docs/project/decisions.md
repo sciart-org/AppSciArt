@@ -106,6 +106,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-092 | 2026-12-18 | Legal | Authors keep the ownership and moral rights of the work they publish on AppSciArt. Each author gives the University of Seville a free, non-exclusive licence to reproduce, distribute and publicly show the work, and to adapt its format, on AppSciArt and in ASTER+S catalogues, exhibitions, publications and promotion, worldwide, for as long as the rights last; the authors are always named. ([details](#d-092)) | — | in force |
 | D-093 | 2026-12-18 | Architecture | The frontend renders the legal texts (D-091) with `react-markdown`, loaded only on the legal pages, with raw HTML dropped (`skipHtml`) and links between the texts kept inside the app. Each text's "last updated" date is the date of the last commit that changed its file, read when the app is built; the build fails if a date is missing. ([details](#d-093)) | — | in force |
 | D-094 | 2026-12-20 | Legal | The accessibility statement (D-091) rests on a self-assessment following the OAW simplified monitoring method (UNE-EN 301549:2022): a sample of representative screens, checked with axe-core and by hand (keyboard, visible focus, reflow at 320px, contrast, forms, page titles and language). The results are kept in `docs/legal/accessibility-assessment.md`; failures are listed in the statement and tracked as board items. Repeated at least once a year. ([details](#d-094)) | — | in force |
+| D-095 | 2026-12-20 | Architecture | Editions get two optional colours from their cover, `primaryColor` (lettering) and `secondaryColor` (background), stored as `#rrggbb`. Staff set them when creating or modifying an edition. Every role gets them in the edition list and details, like the logo. The newest active edition with both colours themes the site; the frontend picks it from `GET /editions`, with no endpoint of its own. Only the two colours are stored: every other shade is derived, chosen by contrast. ([details](#d-095)) | — | in force |
 | D-096 | 2026-12-20 | Legal | Each user profile stores when its owner accepted the terms of use (`termsAcceptedAt`), set when the account is created. Only the date is kept: the accepted version is the one in force on that date (the terms' git history, D-093), and no IP address or browser data is kept. ([details](#d-096)) | — | in force |
 
 ## Details
@@ -829,6 +830,24 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
     (current): tools catch about 30–40% of issues
   - Deque, [automated testing coverage](https://www.deque.com/de/automated-accessibility-testing-coverage/) (2021,
     vendor)
+
+### D-095
+- Why: each edition already has its own look on its cover. Two stored colours are all staff enter; everything else
+  is generated, so a new edition needs no design work.
+- Rules: each colour is optional on its own, and the site is themed only when both are set; values are stored
+  lowercase; every role sees them, since every visitor sees the theme. How the theme is built: `CLAUDE.md`,
+  "Edition theme".
+- Not adopted: a `/editions/active` endpoint (Home already loads the list; user's call); storing a full palette
+  (12+ values per edition for staff to enter); colours extracted from the logo image (unreliable, needs a Drive
+  fetch); one global theme in `app_configs` (the colours belong to each edition).
+- Sources: all derive every colour role from one seed colour, so only the seeds are stored.
+  - [Material Design 3, dynamic color](https://m3.material.io/styles/color/dynamic/user-generated-source) (Google,
+    2021, docs read 2026-12): roles mapped from tones of a source colour.
+  - [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) (docs
+    2023–2025): 12-step scales, one job per step.
+  - [Adobe Leonardo](https://leonardocolor.io/) (2020, maintained 2024): colours generated to reach a target contrast.
+  - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C, 2023): 4.5:1 for text, 3:1 for large text and graphics.
+  - [CSS Color 4, `oklch()`](https://www.w3.org/TR/css-color-4/#ok-lab) (W3C, 2025): perceptually even lightness.
 
 ### D-096
 - Why:

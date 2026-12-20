@@ -110,6 +110,8 @@ Tracked privately; described here only once released, in one issue per productio
 - [ ] Frontend: `AuthContext`, `<ProtectedRoute role>`, `useFetcher` (loading, `response.ok`, AbortController)
 - [ ] Session refresh: HTTP calls refresh the session before it expires, then real-time connections reconnect
   silently with the refreshed session instead of sending the user to sign in
+- [x] Edition colour themes: the newest active edition's two colours theme the site, roles chosen by contrast
+  (#360, D-095)
 
 ## Phase 5 — Complete SRS workflows (sub-plan each)
 - [ ] 5a Seed lifecycle

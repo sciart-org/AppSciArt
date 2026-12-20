@@ -16,6 +16,24 @@
   --color-warning-text: #6b5900;
   --color-success: #1e7a46;
 
+  --color-edition-button: var(--color-ink);
+  --color-edition-button-ink: var(--color-surface);
+  --color-edition-button-hover: var(--color-ink-hover);
+  --color-edition-link: var(--color-ink);
+  --color-edition-active: var(--color-surface-sunken);
+  --color-edition-active-ink: var(--color-ink);
+  --color-edition-focus: var(--color-focus);
+  --color-edition-band: var(--color-surface-muted);
+  --color-edition-band-ink: var(--color-text);
+  --color-edition-band-title: var(--color-ink);
+  --color-edition-dots: var(--color-ink);
+  --space-edition-band: var(--space-xl);
+  --color-logo-petals: var(--color-ink);
+  --color-logo-centre: var(--color-ink);
+  --color-logo-text: var(--color-ink);
+  --color-edition-footer-line: var(--color-border);
+  --edition-footer-line-width: 1px;
+
   --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
