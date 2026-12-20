@@ -11,8 +11,8 @@ Security work is tracked privately and only described here in generic terms unti
   in production
 - **Done:** Hackathon MVP on pre-production (D-048–D-051); CI with a test baseline and branch protection (D-055);
   walkthrough checklist on pre-production (#275); registration and login fixes (#348); first production deploy
-  (#350, 2026-12-04)
-- **Now:** the legal documents and the first testers' guide (3.16, 3.15) (D-078)
+  (#350, 2026-12-04); legal documents in the app (3.16)
+- **Now:** the remaining legal tasks and the first testers' guide (3.19, 3.15) (D-078)
 - **Next:** the journey test (#218) and the seeder (#279) (D-078)
 - **Paused:** Phase 1a after UC-006 / UC-007; next there: FRQ-001 authentication
 
