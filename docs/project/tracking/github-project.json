@@ -3012,16 +3012,16 @@
       "body": "Each edition has a primary and a secondary colour, taken from its cover. The newest active edition themes the site: buttons, links, focus rings, the navbar highlight, a band on Home, and the ASTER+S logos and loading flower. Every colour role is chosen by contrast so text stays readable whatever the colours are; with no active edition, the site keeps its neutral look.\n\n- Frontend: theme built from the two colours, Home band, logos as SVG\n- Backend: the two colours on editions, set by staff in the edition form",
       "phase": "4",
       "kind": "Feature",
-      "status": "Todo",
+      "status": "Done",
       "ref": "4.14",
-      "commits": "0ecae31, 59be655",
+      "commits": "0ecae31, 59be655, 17291d2, d30f51b",
       "labels": [
         "enhancement"
       ],
       "milestone": null,
       "issueNumber": 360,
       "itemId": "PVTI_lADODEgGw84BoNdFzhTNMus",
-      "synced": "361b9b14aadb8872"
+      "synced": "ee5ec8461f36a087"
     }
   ]
 }
