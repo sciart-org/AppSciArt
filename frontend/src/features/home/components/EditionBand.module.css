@@ -1,0 +1,49 @@
+.band {
+  width: min(100% - 2 * var(--space-m), var(--content-width));
+  margin: var(--space-l) auto;
+  padding: var(--space-edition-band) var(--space-m);
+  border-radius: var(--radius-l);
+  background-color: var(--color-edition-band);
+  color: var(--color-edition-band-ink);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+}
+
+.dots {
+  align-self: stretch;
+  height: 0.75rem;
+  background: radial-gradient(
+      circle,
+      var(--color-edition-dots) 0.22rem,
+      transparent 0.26rem
+    )
+    0 50% / 0.75rem 0.75rem repeat-x;
+}
+
+.label {
+  margin: 0;
+  font-size: var(--step--1);
+  font-weight: var(--font-weight-medium);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-edition-band-title);
+  font-family: "Doto", "Courier New", monospace;
+  font-size: var(--step-4);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.description {
+  max-width: 60ch;
+  margin: 0 0 var(--space-xs);
+}

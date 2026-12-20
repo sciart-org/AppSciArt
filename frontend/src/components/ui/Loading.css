@@ -8,6 +8,8 @@
 }
 
 .spinner-flower {
+  width: 5rem;
+  height: 5rem;
   animation: spin-loading 2s linear infinite;
   margin-bottom: 0.5rem;
 }

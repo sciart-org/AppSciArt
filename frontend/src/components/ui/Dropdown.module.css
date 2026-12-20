@@ -49,9 +49,13 @@
   text-decoration: none;
 }
 
-.menu > a:hover,
-.menu > a[aria-current="page"] {
+.menu > a:hover {
   background-color: var(--color-surface-muted);
+}
+
+.menu > a[aria-current="page"] {
+  background-color: var(--color-edition-active);
+  color: var(--color-edition-active-ink);
 }
 
 @media (max-width: 48rem) {

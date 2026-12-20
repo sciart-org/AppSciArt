@@ -29,11 +29,14 @@ import HackathonCreate from "../features/hackathons/HackathonCreate";
 import HackathonRouter from "../features/hackathons/HackathonRouter";
 import { scrollToTop } from "../utils/commonUtils";
 import CreateSeed from "../features/products/creators/CreateSeed";
+import useEditionTheme from "./useEditionTheme";
+import { EditionThemeContext } from "./EditionThemeContext";
 
 function App() {
   const [user, setUser] = useState(tokenService.getUser());
   const [justRegistered, setJustRegistered] = useState(false);
   const location = useLocation();
+  const themeEdition = useEditionTheme();
 
   useEffect(() => {
     if (!tokenService.checkToken()) {
@@ -148,20 +151,22 @@ function App() {
   );
 
   return (
-    <ScrollToTopWrapper>
-      <Message />
-      <AppNavbar />
-      <main className={styles.main}>
-        <Routes>
-          {publicRoutes}
-          {unauthenticatedRoutes}
-          {authenticatedRoutes}
-          {scientistRoutes}
-          {staffRoutes}
-        </Routes>
-      </main>
-      <AppFooter />
-    </ScrollToTopWrapper>
+    <EditionThemeContext.Provider value={themeEdition}>
+      <ScrollToTopWrapper>
+        <Message />
+        <AppNavbar />
+        <main className={styles.main}>
+          <Routes>
+            {publicRoutes}
+            {unauthenticatedRoutes}
+            {authenticatedRoutes}
+            {scientistRoutes}
+            {staffRoutes}
+          </Routes>
+        </main>
+        <AppFooter />
+      </ScrollToTopWrapper>
+    </EditionThemeContext.Provider>
   );
 }
 

@@ -1,4 +1,4 @@
-import logoAstersBlack from "../../assets/logoAstersBlack.png";
+import AstersLogo from "../ui/logos/AstersLogo";
 import SocialNetworks from "./SocialNetworks";
 import styles from "./AppFooter.module.css";
 
@@ -13,7 +13,7 @@ const PROJECT_CATEGORIES = [
 export default function AppFooter() {
   return (
     <footer className={styles.footer}>
-      <img src={logoAstersBlack} alt="ASTER+S" className={styles.logo} />
+      <AstersLogo title="ASTER+S" className={styles.logo} />
       <div>
         <h2 className={styles.title}>The ASTER+S Project</h2>
         <p className={styles.text}>

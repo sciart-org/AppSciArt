@@ -117,6 +117,18 @@ Style: ESLint `standard` (no semicolons, space before function parens), ES modul
   give non-submit buttons inside a form `type="button"`.
 - `Modal` is the native `<dialog>` opened with `showModal()`; Escape closes it only when `onClose` is given.
 
+**Edition theme** (#360): the newest active edition's two colours theme the site.
+- Primary is the cover lettering colour, secondary the cover background. `useEditionTheme` (in `App.jsx`) picks the
+  edition and sets the `--color-edition-*` and `--color-logo-*` tokens on `<html>`; components read only those
+  tokens. Their defaults in `tokens.css` are the neutral look, kept when no edition is themed.
+- `utils/editionTheme.js` builds each colour's 12-step OKLCH scale and gives each role the shade that meets WCAG 2.2
+  AA on its background (4.5:1 text, 3:1 large text and graphics). A colour moves only in lightness, only when text on
+  it would fail.
+- Logos (`components/ui/logos/`) are SVG: petals in primary, centre and accents in secondary. When the primary is
+  under 3:1 on white and the secondary isn't, the two swap.
+- Colour stays in brand and main-action places: navbar badge and current item, primary buttons, links, focus rings,
+  Home band, footer line, logos and loading flower. Cards, tables, forms and secondary buttons stay neutral.
+
 ## Docs
 
 - `docs/project/`: production roadmap, decisions, product owner clarifications per use case, and the acceptance
