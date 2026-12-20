@@ -38,9 +38,22 @@
   font-weight: var(--font-weight-medium);
 }
 
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-m);
+  margin-top: var(--space-s);
+}
+
 @media (max-width: 48rem) {
   .footer {
     grid-template-columns: 1fr;
     padding-inline: var(--space-m);
+  }
+}
+
+@media print {
+  .footer {
+    display: none;
   }
 }

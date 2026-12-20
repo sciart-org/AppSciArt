@@ -1,5 +1,6 @@
 import AstersLogo from "../ui/logos/AstersLogo";
 import SocialNetworks from "./SocialNetworks";
+import TextLink from "../ui/TextLink";
 import styles from "./AppFooter.module.css";
 
 const PROJECT_CATEGORIES = [
@@ -8,6 +9,11 @@ const PROJECT_CATEGORIES = [
   "Resources",
   "Hackathon",
   "Impact",
+];
+
+const LEGAL_LINKS = [
+  { to: "/legal/privacy", label: "Privacy policy" },
+  { to: "/legal/terms", label: "Terms of use" },
 ];
 
 export default function AppFooter() {
@@ -29,6 +35,13 @@ export default function AppFooter() {
             <li key={category}>{category}</li>
           ))}
         </ul>
+        <nav aria-label="Legal" className={styles.legal}>
+          {LEGAL_LINKS.map(({ to, label }) => (
+            <TextLink key={to} to={to}>
+              {label}
+            </TextLink>
+          ))}
+        </nav>
       </div>
       <SocialNetworks />
     </footer>

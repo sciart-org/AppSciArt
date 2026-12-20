@@ -21,7 +21,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
   `testing/plan.md`, linked from the row (D-068).
 - **Topic** (D-068): a product owner answer takes its use case ID (`UC-006/007`), or `Product owner` when it spans
   several. Otherwise one of: Repository, Branching, Environments, Hosting, Priority, Testing, Test infrastructure,
-  Fixtures, Tracking, Docs, Tooling, CI, Auth, Requirement, Security, Architecture. Add a topic here only when none fits.
+  Fixtures, Tracking, Docs, Tooling, CI, Auth, Requirement, Security, Architecture, Legal. Add a topic here only when none fits.
 - **Answers in `clarifications/`** (D-081): the current answers live there. This log keeps the history only of the
   answers that got a row; the others' history is git.
   - An answer with a row goes into `clarifications/` in the same commit as its row, never "later".
@@ -102,6 +102,9 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-088 | 2026-12-07 | Environments | The Google Drive root folder moves from the `DRIVE_FOLDER_ID` env variable to the `DRIVE_FOLDER_ID` row of `app_configs`. The app reads it on every edition creation, so a change in Supabase Studio applies without a redeploy. ([details](#d-088)) | — | in force |
 | D-089 | 2026-12-04 | Hosting | The backend is served from its own subdomains, `api.appsciart.ovh` (production) and `api.pre.appsciart.ovh` (pre-production), as custom domains of the Render services. It is not served under `appsciart.ovh/api` through a Netlify proxy. The docs site is served from `docs.appsciart.ovh` (GitHub Pages, domain verified in the organisation). ([details](#d-089)) | — | in force |
 | D-090 | 2026-12-18 | Architecture | Frontend code is organised as `app/` (shell and routes), `components/` (shared: `ui/`, `form/`, `layout/`, `domain/`) and `features/<domain>/` (pages and parts used only there); shared code never imports from features. Styles come from design tokens (`styles/tokens.css`, CSS custom properties) with a fluid type scale, components use CSS Modules, and modals use the native `<dialog>`. ([details](#d-090)) | — | in force |
+| D-091 | 2026-12-18 | Legal | The app shows a privacy policy, terms of use, a short privacy notice on the sign-up forms and an accessibility statement, in Spanish and English; if they differ, the Spanish text prevails. The texts live in Markdown files in `docs/legal/`, read by the app and reusable in the docs. ([details](#d-091)) | — | in force |
+| D-092 | 2026-12-18 | Legal | Authors keep the ownership and moral rights of the work they publish on AppSciArt. Each author gives the University of Seville a free, non-exclusive licence to reproduce, distribute and publicly show the work, and to adapt its format, on AppSciArt and in ASTER+S catalogues, exhibitions, publications and promotion, worldwide, for as long as the rights last; the authors are always named. ([details](#d-092)) | — | in force |
+| D-093 | 2026-12-18 | Architecture | The frontend renders the legal texts (D-091) with `react-markdown`, loaded only on the legal pages, with raw HTML dropped (`skipHtml`) and links between the texts kept inside the app. Each text's "last updated" date is the date of the last commit that changed its file, read when the app is built; the build fails if a date is missing. ([details](#d-093)) | — | in force |
 | D-095 | 2026-12-20 | Architecture | Editions get two optional colours from their cover, `primaryColor` (lettering) and `secondaryColor` (background), stored as `#rrggbb`. Staff set them when creating or modifying an edition. Every role gets them in the edition list and details, like the logo. The newest active edition with both colours themes the site; the frontend picks it from `GET /editions`, with no endpoint of its own. Only the two colours are stored: every other shade is derived, chosen by contrast. ([details](#d-095)) | — | in force |
 
 ## Details
@@ -752,6 +755,59 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
   - [Utopia](https://utopia.fyi/) (2021, guides 2023–2024): fluid `clamp()` type steps instead of breakpoints.
   - [MDN, `<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) (2025): `showModal()` gives
     Escape, focus and an inert background.
+
+### D-091
+- Why these texts: ASTER+S is a University of Seville research project, and the University's instructions make it
+  the controller of any research processing personal data, application design included (decided 2026-12-04). Its
+  information clause sets the legal basis, the Data Protection Officer and the supervisory authority (CTPDA). The
+  accessibility statement is required of public universities' websites and apps (RD 1112/2018).
+- Both languages: the app's interface is in English. Spanish prevails: the provider is a Spanish public body.
+- Markdown files: edited without touching the code; values such as the support address and the date are filled in
+  by the app. Minimum age 14: LOPDGDD art. 7.
+- Not adopted: ASTER+S or the developer as controller (against the University's rules); a commercial template
+  generator; Spanish only (unreadable for part of the audience, GDPR art. 12).
+- Sources:
+  - University of Seville DPO, [personal data in research activities](https://osi.us.es/sites/osi/files/doc/pd/directrices/instruccionesactividadesinvestigacionpd.pdf)
+    (undated, current in 2026); [information clause ARS6/2023](https://osi.us.es/sites/osi/files/doc/pd/ciinvestigacionuniversitaria.pdf) (2023).
+  - CRUE, [data protection in research projects](https://www.crue.org/wp-content/uploads/2024/09/Doc.-2-Guia-Proyectos-Investigacion.pdf)
+    (2024): the university is the controller; minors consent from 14.
+  - EDPB, [transparency guidelines WP260 rev.01](https://www.edpb.europa.eu/system/files/2023-09/wp260rev01_en.pdf)
+    (2018, current): layered notices.
+  - PAe, [model accessibility statement](https://administracionelectronica.gob.es/pae_Home/va/dam/jcr:da4785f6-6c22-4d67-a466-3b62c4f10056/RECOMENDACIONES-MODELO-EUROPEO-ACCESIBILIDAD-acc.pdf) (2020).
+
+### D-092
+- Why: a licence must state the rights, uses, duration and territory, or Spanish law limits it to 5 years and Spain
+  (LPI art. 43). The privacy policy already lists catalogues and exhibitions as a purpose.
+- Group work: each author grants the licence for their own part (LPI art. 7). Hackathon participants aged 14–17 need
+  a parent's or guardian's authorisation (`clarifications/general.md`).
+- Not adopted:
+  - Platform only: each catalogue or exhibition would need a separate agreement; widening it later needs every
+    author to accept again.
+  - An open licence (CC BY-NC): it cannot be withdrawn once works are published.
+- Sources: [OpenAI hackathon terms](https://openai.com/policies/hackathon-terms/) (current in 2026): entrants keep ownership,
+  moral rights included; [Google Open Source, participating in hackathons](https://opensource.google/docs/hackathons/)
+  (current in 2026): assignment of IP as a condition of entry is grounds to decline.
+
+### D-093
+- Why `react-markdown`:
+  - Safe by default: it builds React elements, with no `dangerouslySetInnerHTML`, so it needs no sanitizer.
+  - Its `components` option turns the links between texts into router links, so they don't reload the app.
+  - It belongs to the remark family that the docs site's Docusaurus also uses (D-054), so the texts can be reused
+    there (D-091).
+- Cost: a bigger bundle, paid only on the legal pages because they load lazily.
+- Date from git: it updates itself on every change to a text. Netlify keeps the full history (community answers;
+  Netlify's docs don't say). The build fails rather than show a wrong date.
+- Not adopted:
+  - `marked` + `dangerouslySetInnerHTML`: needs a sanitizer such as DOMPurify, and its links reload the app.
+  - Turning the Markdown into HTML at build time with a Vite plugin: the available plugins are small and little
+    maintained, or we'd write our own. Same HTML insertion and same reloading links, for little gain on 3 short pages.
+- Sources:
+  - [react-markdown 10.1.0 readme](https://fastly.jsdelivr.net/npm/react-markdown@10.1.0/readme.md) (2025)
+  - [markdown-it security](https://github.com/hackmdio/markdown-it/security) (current)
+  - [TanStack Markdown, security](https://tanstack.com/markdown/latest/docs/core-concepts/security) (current)
+  - [Vite features: glob import](https://vitejs.dev/guide/features) (current)
+  - [Netlify forum: clones are not shallow](https://answers.netlify.com/t/please-confirm-repo-clones-are-not-shallow/86587)
+    (2023)
 
 ### D-095
 - Why: each edition already has its own look on its cover. Two stored colours are all staff enter; everything else

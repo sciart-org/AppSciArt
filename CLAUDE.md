@@ -106,6 +106,8 @@ Style: ESLint `standard` (no semicolons, space before function parens), ES modul
   feature; when a second feature needs it, it moves to `components/domain/`.
 - API calls go through the `useFetcher` hook (`src/utils/useFetcher.js`). It attaches the JWT from `token.service.js`, handles expired sessions by redirecting to `/signin`, and shows errors. Use it instead of raw `fetch`.
 - Real-time features use `src/utils/useWebSockets.js`.
+- Legal pages (`features/legal/`) read the Markdown texts in `docs/legal/` with `react-markdown` and fill in their
+  placeholders; the "last updated" dates come from git at build time (D-091, D-093).
 
 **Styles** (D-090):
 - Use the tokens (`var(--color-ink)`, `var(--space-m)`, `var(--step-1)`), never raw colours or `vw` widths: widths
