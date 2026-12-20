@@ -12,6 +12,11 @@ const LEGAL_TEXT_FILES = {
   },
 };
 
+const SIGNUP_NOTICE_FILES = {
+  es: "es/aviso-registro.md",
+  en: "en/signup-notice.md",
+};
+
 const LEGAL_TEXTS_IMPORT_PREFIX = "../../../../docs/legal/";
 
 const LEGAL_TEXT_LOADERS = import.meta.glob(
@@ -58,14 +63,21 @@ function placeholderValues(legalTextFile, language) {
   };
 }
 
-export async function loadLegalDocument(documentName, language) {
-  const legalTextFile = LEGAL_TEXT_FILES[documentName][language];
-  const loadLegalText =
+async function loadLegalText(legalTextFile, language) {
+  const loadLegalTextFile =
     LEGAL_TEXT_LOADERS[LEGAL_TEXTS_IMPORT_PREFIX + legalTextFile];
-  const text = await loadLegalText();
+  const text = await loadLegalTextFile();
   const values = placeholderValues(legalTextFile, language);
   return text.replace(
     PLACEHOLDER,
     (placeholder, name) => values[name] ?? placeholder,
   );
+}
+
+export function loadLegalDocument(documentName, language) {
+  return loadLegalText(LEGAL_TEXT_FILES[documentName][language], language);
+}
+
+export function loadSignupNotice(language) {
+  return loadLegalText(SIGNUP_NOTICE_FILES[language], language);
 }

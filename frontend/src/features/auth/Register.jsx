@@ -21,6 +21,7 @@ export default function Register() {
     ageRange: null,
     affiliations: null,
     areasOfInterest: null,
+    acceptedTerms: false,
   };
   const [formData, setFormData] = useState(initialFormData);
 
