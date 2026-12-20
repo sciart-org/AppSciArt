@@ -105,6 +105,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-091 | 2026-12-18 | Legal | The app shows a privacy policy, terms of use, a short privacy notice on the sign-up forms and an accessibility statement, in Spanish and English; if they differ, the Spanish text prevails. The texts live in Markdown files in `docs/legal/`, read by the app and reusable in the docs. ([details](#d-091)) | — | in force |
 | D-092 | 2026-12-18 | Legal | Authors keep the ownership and moral rights of the work they publish on AppSciArt. Each author gives the University of Seville a free, non-exclusive licence to reproduce, distribute and publicly show the work, and to adapt its format, on AppSciArt and in ASTER+S catalogues, exhibitions, publications and promotion, worldwide, for as long as the rights last; the authors are always named. ([details](#d-092)) | — | in force |
 | D-093 | 2026-12-18 | Architecture | The frontend renders the legal texts (D-091) with `react-markdown`, loaded only on the legal pages, with raw HTML dropped (`skipHtml`) and links between the texts kept inside the app. Each text's "last updated" date is the date of the last commit that changed its file, read when the app is built; the build fails if a date is missing. ([details](#d-093)) | — | in force |
+| D-094 | 2026-12-20 | Legal | The accessibility statement (D-091) rests on a self-assessment following the OAW simplified monitoring method (UNE-EN 301549:2022): a sample of representative screens, checked with axe-core and by hand (keyboard, visible focus, reflow at 320px, contrast, forms, page titles and language). The results are kept in `docs/legal/accessibility-assessment.md`; failures are listed in the statement and tracked as board items. Repeated at least once a year. ([details](#d-094)) | — | in force |
 
 ## Details
 
@@ -807,3 +808,23 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
   - [Vite features: glob import](https://vitejs.dev/guide/features) (current)
   - [Netlify forum: clones are not shallow](https://answers.netlify.com/t/please-confirm-repo-clones-are-not-shallow/86587)
     (2023)
+
+### D-094
+- Why:
+  - RD 1112/2018 allows a self-assessment.
+  - The OAW method is how Spain applies the EU's simplified monitoring (Decision 2018/1524).
+  - Automated tools find only part of the issues, so manual checks are needed.
+- Failures are listed, not fixed first: the statement can be published sooner as "partially compliant", and the
+  fixes are planned on the board.
+- Not adopted:
+  - An in-depth review of every requirement: too much for one developer before the first testers.
+  - A certification by an accredited body (RD art. 17.5): it costs money and isn't required.
+- Sources:
+  - OAW, [simplified monitoring method](https://working.mde.es/Galerias/defensadocs/ACC-OAW-Metodologia-Seguimiento-Simplificado-UNE-EN301549.pdf)
+    (2022)
+  - GOV.UK, [public sector monitoring](https://www.gov.uk/guidance/public-sector-website-and-mobile-application-accessibility-monitoring)
+    (2024)
+  - UK Department for Education, [tools and testing](https://accessibility.education.gov.uk/knowledge-hub/tools-testing)
+    (current): tools catch about 30–40% of issues
+  - Deque, [automated testing coverage](https://www.deque.com/de/automated-accessibility-testing-coverage/) (2021,
+    vendor)
