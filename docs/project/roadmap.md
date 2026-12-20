@@ -37,7 +37,10 @@ After the deploy, each before its deadline (D-078):
 - [ ] Drive root folder in `app_configs`, changeable at runtime (D-088, #354, code done): verified on pre-production first, then
   released to `main` together with the frontend rework and 3.16; then the production edition and hackathon are
   deleted and created again
-- [ ] 3.16 Legal documents the app needs (D-091, D-092; texts in `docs/legal/`): before the testers' email is sent
+- [x] 3.16 Legal documents the app needs (D-091, D-092; texts in `docs/legal/`): texts, legal pages, accessibility
+  statement, required terms acceptance on sign-up
+- [ ] 3.19 Remaining legal tasks in the app (emails, hackathon age declaration, deletions, self-hosted fonts, hidden
+  content, terms changes): before the testers' email is sent
   - Before the processing form goes to the University's Data Protection Officer, and before any edition with real
     participants: the production Drive folders move to an organisation's Google Workspace account, so Google works
     under a data processing agreement (GDPR art. 28). Until then, testers use only fictitious content
@@ -110,6 +113,8 @@ Tracked privately; described here only once released, in one issue per productio
 - [ ] Frontend: `AuthContext`, `<ProtectedRoute role>`, `useFetcher` (loading, `response.ok`, AbortController)
 - [ ] Session refresh: HTTP calls refresh the session before it expires, then real-time connections reconnect
   silently with the refreshed session instead of sending the user to sign in
+- [x] Edition colour themes: the newest active edition's two colours theme the site, roles chosen by contrast
+  (#360, D-095)
 
 ## Phase 5 — Complete SRS workflows (sub-plan each)
 - [ ] 5a Seed lifecycle

@@ -17,22 +17,40 @@ El contenido que se recoge a continuación no es accesible por lo siguiente:
 
 **Falta de conformidad con el RD 1112/2018:**
 
-- [Por decidir: resultados de la autoevaluación, uno por punto, con el criterio de la norma UNE-EN 301549:2022 que
-  no se cumple.]
+- Algunas imágenes no tienen alternativa textual: los iconos de semillas, flores y frutos, y las imágenes de las
+  flores y de su semilla (requisito 9.1.1.1 de la norma UNE-EN 301549:2022).
+- Algunos campos y botones no tienen etiqueta ni nombre accesible: el selector de edición de las colecciones, las
+  casillas de asistencia del personal, y los botones de icono y el campo de texto del editor de mapas conceptuales
+  (9.1.3.1 y 9.4.1.2).
+- Algunas funciones solo pueden usarse con ratón: indicar que te gusta una semilla y abrir sus recursos, abrir la
+  edición central del carrusel de inicio, algunas tarjetas de grupos y equipos, mover participantes entre grupos y
+  equipos (solo arrastrando), conectar elementos del mapa conceptual y puntuar con estrellas en las valoraciones de
+  grupos y en las rúbricas de flores (9.2.1.1).
+- Algunos textos no tienen contraste suficiente: "Me gusta" en una semilla sin haber iniciado sesión, la insignia de
+  portavoz del grupo y las fases ya pasadas en la barra de fases del personal (9.1.4.3).
+- El visor de documentos integrado en la página de cada semilla no tiene título (9.4.1.2).
+- Todas las páginas tienen el mismo título, que no describe su contenido (9.2.4.2).
+- Los documentos que publican participantes y científicos, como los PDF de las semillas, no se han revisado y pueden
+  no ser accesibles.
 
 **Carga desproporcionada:** no aplica.
 
 **El contenido no entra dentro del ámbito de la legislación aplicable:**
 
-- [Por decidir: contenido excluido, si lo hay.]
+- El editor de Google Docs en el que los equipos trabajan su flor y el visor de Google Drive de los documentos de las
+  semillas: son interfaces de un tercero, que la Universidad de Sevilla no ha financiado ni desarrollado y que no
+  están bajo su control. En el editor, la tecla Tab escribe una tabulación, por lo que puede ser difícil salir de él
+  usando solo el teclado.
 
 ## Preparación de la presente declaración de accesibilidad
 
-La presente declaración fue preparada el [Por decidir: fecha].
+La presente declaración fue preparada el 20 de diciembre de 2026.
 
 El método empleado para preparar la declaración ha sido una autoevaluación llevada a cabo por el propio organismo.
+La autoevaluación siguió la metodología de seguimiento simplificado del Observatorio de Accesibilidad Web, con una
+herramienta automática y revisión manual. No se evaluaron las páginas de frutos, que aún no tienen contenido.
 
-Última revisión de la declaración: [Por decidir: fecha].
+Última revisión de la declaración: 20 de diciembre de 2026.
 
 ## Observaciones y datos de contacto
 

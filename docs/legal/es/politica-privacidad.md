@@ -20,8 +20,8 @@ En AppSciArt, el trabajo crece en tres etapas: semillas, que se convierten en fl
 
 ## 2. Qué datos tratamos
 
-- **Datos de la cuenta (obligatorios):** correo electrónico, nombre, apellidos y contraseña. La contraseña solo se
-  guarda cifrada (como hash).
+- **Datos de la cuenta (obligatorios):** correo electrónico, nombre, apellidos y contraseña, y la fecha en que aceptaste
+  las condiciones de uso. La contraseña solo se guarda cifrada (como hash).
 - **Datos del perfil (opcionales):** género, rango de edad, afiliaciones, áreas de interés, un texto breve sobre ti,
   redes sociales y sitios web.
 - **Tu trabajo en la plataforma:** las semillas, flores, frutos y mapas conceptuales en los que participas, con tu

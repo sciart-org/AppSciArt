@@ -256,7 +256,8 @@ Seeds made without `edition` get a new edition of their own, so pass the hackath
 seed goes into a hackathon.
 
 ### Editions
-`anEdition({ state, name, year, shortDescription, longDescription, catalogLink, logo })`. Shortcuts:
+`anEdition({ state, name, year, shortDescription, longDescription, catalogLink, logo, primaryColor, secondaryColor })`.
+Shortcuts:
 
 | Fixture | Edition state |
 |---|---|
@@ -267,7 +268,8 @@ seed goes into a hackathon.
 
 To create an incomplete edition, pass `null` for a field, e.g. `aNotAnnouncedEdition({ longDescription: null })`.
 Every edition gets its empty seed master template and a logo image in its Drive folder. Pass `logo: false` for an
-edition without a logo.
+edition without a logo. Editions have no colours unless given, e.g. `anAnnouncedEdition({ primaryColor: '#4b1aa0',
+secondaryColor: '#f2a6d8' })` (lowercase `#rrggbb`, D-095).
 
 ### Inspiring scientists and seeds
 - `aScientistOf(edition, user)`: `user` is invited to `edition` as inspiring scientist. Returns `user`.

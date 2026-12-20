@@ -3,8 +3,9 @@ import { NavLink, useLocation } from "react-router";
 import { IoClose, IoMenu } from "react-icons/io5";
 import tokenService from "../../utils/token.service";
 import Dropdown from "../ui/Dropdown";
-import logoFlowerBlack from "../../assets/logoFlowerBlack.png";
+import FlowerLogo from "../ui/logos/FlowerLogo";
 import styles from "./AppNavbar.module.css";
+import { useThemeEdition } from "../../app/EditionThemeContext";
 
 function NavItem({ to, end, children }) {
   return (
@@ -17,6 +18,7 @@ function NavItem({ to, end, children }) {
 }
 
 export default function AppNavbar() {
+  const themeEdition = useThemeEdition();
   const user = tokenService.getUser();
   const isStaff = Boolean(user?.roles.includes("staff"));
   const username = [user?.name, user?.surname].filter(Boolean).join(" ");
@@ -32,9 +34,12 @@ export default function AppNavbar() {
   return (
     <header className={styles.navbar}>
       <NavLink to="/" className={styles.brand}>
-        <img src={logoFlowerBlack} alt="" />
+        <FlowerLogo className={styles.brandLogo} />
         AppSciArt
       </NavLink>
+      {themeEdition && (
+        <span className={styles.editionBadge}>{themeEdition.name}</span>
+      )}
 
       <button
         type="button"

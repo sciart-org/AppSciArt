@@ -25,6 +25,7 @@ export default function CompleteRegistration() {
     ageRange: null,
     affiliations: null,
     areasOfInterest: null,
+    acceptedTerms: false,
   };
   const [formData, setFormData] = useState(initialFormData);
 

@@ -54,7 +54,9 @@ export const EDITION = {
   year: 2026,
   catalogLink: null,
   shortDescription: 'Focusing on genetics and molecular biology, this edition brings together artists and scientists to co-create projects exploring life sciences concepts and ethical dimensions.',
-  state: 'ACTIVE'
+  state: 'ACTIVE',
+  primaryColor: '#4b1aa0',
+  secondaryColor: '#f2a6d8'
 }
 
 export const SEEDS = [

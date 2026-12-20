@@ -29,14 +29,27 @@ import HackathonCreate from "../features/hackathons/HackathonCreate";
 import HackathonRouter from "../features/hackathons/HackathonRouter";
 import { scrollToTop } from "../utils/commonUtils";
 import CreateSeed from "../features/products/creators/CreateSeed";
+import useEditionTheme from "./useEditionTheme";
+import { EditionThemeContext } from "./EditionThemeContext";
 import Loading from "../components/ui/Loading";
 
 const LegalDocument = lazy(() => import("../features/legal/LegalDocument"));
+
+function ScrollToTopWrapper({ children }) {
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    scrollToTop(0);
+  }, [location.pathname]);
+
+  return children;
+}
 
 function App() {
   const [user, setUser] = useState(tokenService.getUser());
   const [justRegistered, setJustRegistered] = useState(false);
   const location = useLocation();
+  const { themeEdition, themeReady } = useEditionTheme();
 
   useEffect(() => {
     if (!tokenService.checkToken()) {
@@ -48,16 +61,6 @@ function App() {
     const foundUser = tokenService.getUser();
     setUser(foundUser);
     setJustRegistered(true);
-  };
-
-  const ScrollToTopWrapper = ({ children }) => {
-    const location = useLocation();
-
-    useLayoutEffect(() => {
-      scrollToTop(0);
-    }, [location.pathname]);
-
-    return children;
   };
 
   const publicRoutes = (
@@ -151,23 +154,27 @@ function App() {
     </>
   );
 
+  if (!themeReady) return null;
+
   return (
-    <ScrollToTopWrapper>
-      <Message />
-      <AppNavbar />
-      <main className={styles.main}>
-        <Suspense fallback={<Loading />}>
-          <Routes>
-            {publicRoutes}
-            {unauthenticatedRoutes}
-            {authenticatedRoutes}
-            {scientistRoutes}
-            {staffRoutes}
-          </Routes>
-        </Suspense>
-      </main>
-      <AppFooter />
-    </ScrollToTopWrapper>
+    <EditionThemeContext.Provider value={themeEdition}>
+      <ScrollToTopWrapper>
+        <Message />
+        <AppNavbar />
+        <main className={styles.main}>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              {publicRoutes}
+              {unauthenticatedRoutes}
+              {authenticatedRoutes}
+              {scientistRoutes}
+              {staffRoutes}
+            </Routes>
+          </Suspense>
+        </main>
+        <AppFooter />
+      </ScrollToTopWrapper>
+    </EditionThemeContext.Provider>
   );
 }
 

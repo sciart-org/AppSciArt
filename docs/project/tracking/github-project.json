@@ -2109,12 +2109,12 @@
       "kind": "Quality",
       "status": "Todo",
       "ref": "6.4",
-      "commits": "",
+      "commits": "c96fd75",
       "labels": [],
       "milestone": null,
       "issueNumber": 254,
       "itemId": "PVTI_lADODEgGw84BoNdFzhCrPIQ",
-      "synced": "4c7f3be3ae54f622"
+      "synced": "f08c1263d5221f28"
     },
     {
       "key": "6.5",
@@ -2257,16 +2257,16 @@
       "body": "The legal documents the app needs, in place before the first testers' email (3.15) is sent. Which documents, and how they are shown, are decided when the task starts, together with the product owner's answer on real participants' personal data. Step 3.16.",
       "phase": "3",
       "kind": "Foundation",
-      "status": "Todo",
+      "status": "Done",
       "ref": "3.16",
-      "commits": "dc3a878, bca9831, 9cb3d8d, 30e845f, 1c4d651",
+      "commits": "dc3a878, bca9831, 9cb3d8d, 30e845f, 1c4d651, c212c9c, fb798d9, 497b5be, 4f3a5c8, e6ab626, 2103439, b371f98",
       "labels": [
         "hackathon-prod"
       ],
       "milestone": "v1.0.0",
       "issueNumber": 327,
       "itemId": "PVTI_lADODEgGw84BoNdFzhNJUBA",
-      "synced": "baea2f89b8a68784"
+      "synced": "fd3b3479aa0aee1f"
     },
     {
       "key": "4.7",
@@ -3003,6 +3003,44 @@
       "itemId": "PVTI_lADODEgGw84BoNdFzhPRY4U",
       "issueNumber": 354,
       "synced": "2afc78cabfae8596"
+    },
+    {
+      "key": "3.19",
+      "project": "public",
+      "parent": "P3",
+      "title": "Remaining legal tasks in the app",
+      "body": "What the app still has to do for the legal texts (3.16, D-091, D-092) to be true, before the first testers' email (3.15) is sent:\n\n- Emails link to the privacy policy and the terms; invitation emails, and the first email to anyone whose data staff added, carry the short sign-up notice.\n- Enrolling in a hackathon asks for the age declaration (18 or older, or a guardian's written authorisation sent to ASTER+S); staff can record that an authorisation was received.\n- An account found to belong to someone under 14 can be deleted and the person told.\n- Account deletion: the profile is deleted, participation no longer shows the name, authorship of published work stays.\n- Invitations and early sign-ups are deleted once the account is created.\n- Fonts are self-hosted, so no request goes to Google when a page loads; the sign-in session is the only browser storage.\n- Staff can tell an author why their content was hidden, and the author can reply.\n- Changes to the terms can be emailed to all users at least 15 days in advance.",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Todo",
+      "ref": "3.19",
+      "commits": "",
+      "labels": [
+        "hackathon-prod"
+      ],
+      "milestone": "v1.0.0",
+      "itemId": "PVTI_lADODEgGw84BoNdFzhTNybs",
+      "issueNumber": 363,
+      "synced": "9dfc32ff1997db0c"
+    },
+    {
+      "key": "4.14",
+      "project": "public",
+      "parent": "P4",
+      "title": "Theme the site with the active edition's colours",
+      "body": "Each edition has a primary and a secondary colour, taken from its cover. The newest active edition themes the site: buttons, links, focus rings, the navbar highlight, a band on Home, and the ASTER+S logos and loading flower. Every colour role is chosen by contrast so text stays readable whatever the colours are; with no active edition, the site keeps its neutral look.\n\n- Frontend: theme built from the two colours, Home band, logos as SVG\n- Backend: the two colours on editions, set by staff in the edition form",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Done",
+      "ref": "4.14",
+      "commits": "0ecae31, 59be655, 17291d2, d30f51b",
+      "labels": [
+        "enhancement"
+      ],
+      "milestone": null,
+      "issueNumber": 360,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhTNMus",
+      "synced": "ee5ec8461f36a087"
     }
   ]
 }

@@ -8,7 +8,7 @@ import {
 } from "../../utils/commonUtils";
 import FormSelect from "./FormSelect";
 
-const StyleWrapper = ({ children, style }) => {
+export const StyleWrapper = ({ children, style }) => {
   return (
     <div className="edition-wrapper">
       <div style={{ flex: 1, margin: "0 2rem", textAlign: "start", ...style }}>

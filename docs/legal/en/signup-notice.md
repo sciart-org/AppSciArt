@@ -1,14 +1,12 @@
-**Controller:** University of Seville. Data Protection Officer: dpd@us.es.
+**Controller:** University of Seville (Data Protection Officer: dpd@us.es)
 
-**Purpose:** running the platform and the editions you take part in, showing your work with your name, and anonymous
-statistics.
+**Purpose:** running the platform and showing your work with your name
 
-**Legal basis:** the University's research and outreach mission, a task in the public interest.
+**Legal basis:** public interest (the University's research and outreach)
 
-**Recipients:** your work is public with your name; other participants and evaluators see your name in hackathons.
-Service providers process the data on the University's behalf, some from outside the EU with approved safeguards.
+**Recipients:** the public sees your work and name; service providers, some outside the EU with safeguards
 
-**Rights:** access, rectification, erasure, restriction and objection, as explained in the privacy policy.
+**Rights:** access, rectification, erasure, restriction and objection
 
 **More information:** [privacy policy]({{privacyPolicyUrl}})
 

@@ -102,6 +102,7 @@ async function completeProviderRegistration (body) {
 async function createUserProfile (body) {
   const data = {
     ...body,
+    termsAcceptedAt: Date.now(),
     ...(checkExists(body.ageRange) && { rangeSetAt: Date.now() })
   }
 

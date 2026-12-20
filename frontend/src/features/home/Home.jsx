@@ -5,6 +5,8 @@ import tokenService from "../../utils/token.service.js";
 import InspiringScientist from "../../components/domain/roles/InspiringScientist.jsx";
 import Participant from "../../components/domain/roles/Participant.jsx";
 import NextHackathon from "../../components/domain/NextHackathon.jsx";
+import EditionBand from "./components/EditionBand.jsx";
+import { useThemeEdition } from "../../app/EditionThemeContext";
 
 function Roles() {
   return (
@@ -37,9 +39,14 @@ function MoreInfoSection() {
 
 export default function Home() {
   const jwt = tokenService.getLocalAccessToken();
+  const themeEdition = useThemeEdition();
   return (
     <>
-      <h1>This is SciArt</h1>
+      {themeEdition ? (
+        <EditionBand edition={themeEdition} />
+      ) : (
+        <h1>This is SciArt</h1>
+      )}
       <SciArtProducts fixed={true} />
       <Roles />
       <hr />

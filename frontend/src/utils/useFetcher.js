@@ -24,8 +24,9 @@ export default function useFetcher(error, setError) {
     body = null,
     onSuccess = () => {},
     onError = () => {},
+    asGuest = false,
   }) {
-    if (!!jwt && !tokenService.checkToken()) {
+    if (!asGuest && !!jwt && !tokenService.checkToken()) {
       jwt = undefined;
       tokenService.removeUser();
       setTimeout(() => {
@@ -43,11 +44,12 @@ export default function useFetcher(error, setError) {
       return;
     }
 
-    const authHeader = jwt
-      ? {
-          Authorization: `Bearer ${jwt}`,
-        }
-      : {};
+    const authHeader =
+      jwt && !asGuest
+        ? {
+            Authorization: `Bearer ${jwt}`,
+          }
+        : {};
     const requestBody = body
       ? {
           body: JSON.stringify(body),
@@ -63,6 +65,7 @@ export default function useFetcher(error, setError) {
       ...requestBody,
     })
       .then((response) => {
+        if (asGuest) return response.json();
         if (response.status === 401) {
           navigate("/unauthorized");
         }
