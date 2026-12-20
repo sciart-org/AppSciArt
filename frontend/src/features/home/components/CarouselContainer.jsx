@@ -1,4 +1,4 @@
-import { GrCaretNext } from "react-icons/gr";
+import { IoChevronBack, IoChevronForward } from "react-icons/io5";
 
 export default function CarouselContainer({
   children,
@@ -28,24 +28,26 @@ export default function CarouselContainer({
       </div>
       {showButtons && (
         <>
-          <GrCaretNext
+          <button
+            type="button"
             className={
-              small
-                ? "disable-select carousel-button left small"
-                : "disable-select carousel-button left"
+              small ? "carousel-button left small" : "carousel-button left"
             }
-            size={"8vh"}
+            aria-label="Previous"
             onClick={() => handleSlide("left")}
-          />
-          <GrCaretNext
+          >
+            <IoChevronBack aria-hidden="true" />
+          </button>
+          <button
+            type="button"
             className={
-              small
-                ? "disable-select carousel-button right small"
-                : "disable-select carousel-button right"
+              small ? "carousel-button right small" : "carousel-button right"
             }
-            size={"8vh"}
+            aria-label="Next"
             onClick={() => handleSlide("right")}
-          />
+          >
+            <IoChevronForward aria-hidden="true" />
+          </button>
         </>
       )}
     </div>
