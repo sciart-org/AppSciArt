@@ -106,6 +106,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-092 | 2026-12-18 | Legal | Authors keep the ownership and moral rights of the work they publish on AppSciArt. Each author gives the University of Seville a free, non-exclusive licence to reproduce, distribute and publicly show the work, and to adapt its format, on AppSciArt and in ASTER+S catalogues, exhibitions, publications and promotion, worldwide, for as long as the rights last; the authors are always named. ([details](#d-092)) | — | in force |
 | D-093 | 2026-12-18 | Architecture | The frontend renders the legal texts (D-091) with `react-markdown`, loaded only on the legal pages, with raw HTML dropped (`skipHtml`) and links between the texts kept inside the app. Each text's "last updated" date is the date of the last commit that changed its file, read when the app is built; the build fails if a date is missing. ([details](#d-093)) | — | in force |
 | D-094 | 2026-12-20 | Legal | The accessibility statement (D-091) rests on a self-assessment following the OAW simplified monitoring method (UNE-EN 301549:2022): a sample of representative screens, checked with axe-core and by hand (keyboard, visible focus, reflow at 320px, contrast, forms, page titles and language). The results are kept in `docs/legal/accessibility-assessment.md`; failures are listed in the statement and tracked as board items. Repeated at least once a year. ([details](#d-094)) | — | in force |
+| D-096 | 2026-12-20 | Legal | Each user profile stores when its owner accepted the terms of use (`termsAcceptedAt`), set when the account is created. Only the date is kept: the accepted version is the one in force on that date (the terms' git history, D-093), and no IP address or browser data is kept. ([details](#d-096)) | — | in force |
 
 ## Details
 
@@ -828,3 +829,27 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
     (current): tools catch about 30–40% of issues
   - Deque, [automated testing coverage](https://www.deque.com/de/automated-accessibility-testing-coverage/) (2021,
     vendor)
+
+### D-096
+- Why:
+  - Accepting the terms is a contract: relying on it means showing who accepted which version, and when.
+  - Re-acceptance after a change to the terms (terms of use §12) needs to know who accepted before the change.
+  - The same checkbox declares the user is at least 14, so the date also records that declaration.
+- Only the date: the version follows from it, and nothing more is needed to prove acceptance (data minimisation,
+  GDPR art. 5.1.c). The privacy policy lists the date among the account data.
+- Not adopted:
+  - Checking the checkbox without storing anything: nothing to show later, and past acceptances can't be recovered.
+  - IP address and user agent, as clickwrap vendors suggest: more personal data than proving acceptance needs.
+  - A table of acceptances per terms version: not needed until re-acceptance is built.
+- Sources (below the usual bar: no EU or Spanish authority found that addresses acceptance records directly; the
+  clickwrap sources are vendors writing on US law):
+  - Ironclad, [clickwrap legal cases](https://ironcladapp.com/journal/legal-operations/clickwrap-legal-cases/)
+    (current, vendor): proof of a given user accepting a given version at a given time
+  - DocuSign, [click legality white paper](https://www.docusign.com/en-ca/sites/default/files/resource_event_files/click_legality_white_paper.pdf)
+    (undated, vendor)
+  - EDPB, [accountability](https://www.edpb.europa.eu/topics/accountability-and-compliance-tools/accountability_en)
+    (current)
+  - EDPB, [Guidelines 4/2019 on data protection by design and by default](https://edpb.europa.eu/sites/default/files/consultation/edpb_guidelines_201904_dataprotection_by_design_and_by_default.pdf)
+    (2020)
+  - Mastodon, [TermsOfService entity](https://docs.joinmastodon.org/entities/TermsOfService/) (4.4, 2025): terms
+    kept as dated versions
