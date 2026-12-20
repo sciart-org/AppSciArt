@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { HackathonContext } from "../../components/HackathonContext";
-import StarRating from "../../../../components/buttons/StarRating";
+import StarRating from "../../../../components/ui/StarRating";
 import "./ParticipantRatings.css";
 
 export default function ParticipantRatings({ userRatings }) {

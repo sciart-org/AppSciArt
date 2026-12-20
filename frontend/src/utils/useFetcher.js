@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { showErrorMessage } from "../components/messages/Message";
-import tokenService from "./token.service";
+import { showErrorMessage } from "../components/ui/Message";
+import tokenService from "./token.service.js";
 import { useNavigate } from "react-router";
 
 export default function useFetcher(error, setError) {
@@ -24,8 +24,9 @@ export default function useFetcher(error, setError) {
     body = null,
     onSuccess = () => {},
     onError = () => {},
+    asGuest = false,
   }) {
-    if (!!jwt && !tokenService.checkToken()) {
+    if (!asGuest && !!jwt && !tokenService.checkToken()) {
       jwt = undefined;
       tokenService.removeUser();
       setTimeout(() => {
@@ -43,11 +44,12 @@ export default function useFetcher(error, setError) {
       return;
     }
 
-    const authHeader = jwt
-      ? {
-          Authorization: `Bearer ${jwt}`,
-        }
-      : {};
+    const authHeader =
+      jwt && !asGuest
+        ? {
+            Authorization: `Bearer ${jwt}`,
+          }
+        : {};
     const requestBody = body
       ? {
           body: JSON.stringify(body),
@@ -63,6 +65,7 @@ export default function useFetcher(error, setError) {
       ...requestBody,
     })
       .then((response) => {
+        if (asGuest) return response.json();
         if (response.status === 401) {
           navigate("/unauthorized");
         }

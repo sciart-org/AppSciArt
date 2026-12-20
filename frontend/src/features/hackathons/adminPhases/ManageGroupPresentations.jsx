@@ -3,11 +3,11 @@ import { HackathonContext } from "../components/HackathonContext";
 import { DiagramContext } from "../components/diagramming/DiagramContext";
 import Diagram from "../components/diagramming/Diagram";
 import useFetcher from "../../../utils/useFetcher";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import "./ManagePresentations.css";
 import ConfirmPhaseChangeModal from "./components/ConfirmPhaseChangeModal";
 import RatingCard from "./components/RatingCard";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import ChangePresenterModal from "./components/ChangePresenterModal";
 import ItemSelectionCard from "./components/ItemSelectionCard";
 
@@ -111,14 +111,15 @@ export default function ManageGroupPresentations() {
         {isCurrentPhase && !isReadOnlyManagement && (
           <>
             <p>All ratings submitted?</p>
-            <AsterButton
+            <Button
               onClick={() => {
                 if (isReadOnlyManagement) return;
                 setOpenPhaseChangeModal(true);
               }}
+              variant="primary"
             >
               Create teams
-            </AsterButton>
+            </Button>
           </>
         )}
       </div>
@@ -142,7 +143,7 @@ export default function ManageGroupPresentations() {
 
         <div
           style={{
-            width: "12rem",
+            width: "14rem",
             flexShrink: 0,
             overflowY: "auto",
             padding: "1rem 0",
@@ -177,15 +178,16 @@ export default function ManageGroupPresentations() {
       {!isReadOnlyManagement && (
         <div>
           <p>Have all groups presented?</p>
-          <AsterButton
+          <Button
             onClick={() => {
               if (isReadOnlyManagement) return;
               socket.emit("enable_ratings_submission");
               setCanSubmitRatings(true);
             }}
+            variant="primary"
           >
             Start ratings submission
-          </AsterButton>
+          </Button>
         </div>
       )}
     </>

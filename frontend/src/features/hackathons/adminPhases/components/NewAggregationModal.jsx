@@ -1,9 +1,9 @@
 import { useState } from "react";
 import FormSelect from "../../../../components/form/FormSelect";
-import Modal from "../../../../components/Modal";
-import AsterButton from "../../../../components/buttons/AsterButton";
-import { showErrorMessage } from "../../../../components/messages/Message";
-import SubmitCancelButtons from "../../../../components/buttons/SubmitCancelButtons";
+import Modal from "../../../../components/ui/Modal";
+import Button from "../../../../components/ui/Button";
+import { showErrorMessage } from "../../../../components/ui/Message";
+import SubmitCancelButtons from "../../../../components/form/SubmitCancelButtons";
 
 export default function NewAggregationModal({
   openCondition,
@@ -41,9 +41,9 @@ export default function NewAggregationModal({
           All participants are already assigned. Unassign one to create a new{" "}
           {lowerCaseName}.
         </p>
-        <AsterButton type="secondary" onClick={onClose}>
+        <Button type="button" onClick={onClose}>
           Go back
-        </AsterButton>
+        </Button>
       </Modal>
     );
   }

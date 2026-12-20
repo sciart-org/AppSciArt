@@ -1,4 +1,4 @@
-import SciArtProducts from "../../../components/sciartProducts/SciArtProducts";
+import SciArtProducts from "../../../components/domain/products/SciArtProducts";
 
 export default function HackathonDescription({ hackathon }) {
   if (!hackathon) return null;

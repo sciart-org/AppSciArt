@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import tokenService from "../../utils/token.service";
+import tokenService from "../../utils/token.service.js";
 import ActiveHackathon from "./ActiveHackathon";
-import Loading from "../../components/messages/Loading";
+import Loading from "../../components/ui/Loading";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import useFetcher from "../../utils/useFetcher";
 import HackathonEdit from "./HackathonEdit";
@@ -57,11 +57,11 @@ export default function HackathonRouter() {
   }
 
   if (!hackathon) {
-    return <h2>No hackathon found.</h2>;
+    return <h1>No hackathon found.</h1>;
   }
 
   if (hackathon.state === "FINISHED") {
-    return <h2>This hackathon has finished. Thanks for coming!</h2>;
+    return <h1>This hackathon has finished. Thanks for coming!</h1>;
   }
 
   const isInManagement = isStaff || isEvaluatorOfHackathon;
@@ -98,16 +98,11 @@ export default function HackathonRouter() {
         }}
       >
         {hackathon.phase !== "PREPARING" && (
-          <Meet
-            style={{
-              position: "absolute",
-              right: 0,
-              margin: "1rem",
-              width: "auto",
-            }}
-          >
-            <span>Meet</span>
-          </Meet>
+          <div className="meet-row">
+            <Meet>
+              <span>Meet</span>
+            </Meet>
+          </div>
         )}
         {viewSwitch}
         <ActiveHackathon />

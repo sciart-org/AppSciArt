@@ -1,8 +1,9 @@
 import { useState } from "react";
 import "./Carousel.css";
-import ImageRenderer from "../../../components/ImageRenderer";
+import ImageRenderer from "../../../components/ui/ImageRenderer";
 import logoFlowerBlack from "../../../assets/logoFlowerBlack.png";
 import CarouselContainer from "./CarouselContainer";
+import EmptyState from "../../../components/ui/EmptyState";
 
 const IMAGE_HEIGHT = "40vh";
 
@@ -38,7 +39,7 @@ export default function Carousel({
         showButtons={!noItems}
         style={{ height: IMAGE_HEIGHT }}
       >
-        <p className="empty-search">No items to display</p>
+        <EmptyState>No items to display</EmptyState>
       </CarouselContainer>
     );
   }

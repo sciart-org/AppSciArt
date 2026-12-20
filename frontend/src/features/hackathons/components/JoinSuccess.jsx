@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import AsterButton from "../../../components/buttons/AsterButton";
-import Clickable from "../../../components/buttons/Clickable";
+import Button from "../../../components/ui/Button";
+import Clickable from "../../../components/ui/Clickable";
 import useFetcher from "../../../utils/useFetcher";
 import Carousel from "../../home/components/Carousel";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import { useNavigate } from "react-router";
 
 export default function JoinSuccess({ hackathonId }) {
@@ -36,7 +36,7 @@ export default function JoinSuccess({ hackathonId }) {
       </div>
       <div style={{ marginTop: "10vh" }}>
         <h3>Curious to see what you will be working on?</h3>
-        <AsterButton to="/seeds">Seed collection</AsterButton>
+        <Button to="/seeds">Seed collection</Button>
       </div>
       <div>
         <p>See an example here</p>

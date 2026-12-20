@@ -1,8 +1,10 @@
 import { PassThrough } from 'stream'
 import { loadDriveAuthConfig } from '../config/drive.js'
 import { toPlainObject } from './mappers/utils.js'
+import { AppConfig } from '../models/AppConfig.js'
 
-const ROOT_FOLDER_ID = process.env.DRIVE_FOLDER_ID
+const DRIVE_ROOT_FOLDER_KEY = 'DRIVE_FOLDER_ID'
+const DRIVE_ROOT_FOLDER_MISSING_MESSAGE = 'The Google Drive root folder is not configured. An administrator must set it.'
 const DRIVE_REAUTH_REQUIRED_MESSAGE = 'Google Drive access has expired. An administrator must re-authorise it.'
 const SERVICE_UNAVAILABLE = 503
 
@@ -12,6 +14,15 @@ const driveReauthRequiredError = () => Object.assign(new Error(DRIVE_REAUTH_REQU
   { status: SERVICE_UNAVAILABLE, expose: true, driveReauthRequired: true })
 
 const isDriveReauthRequired = (error) => error.driveReauthRequired === true
+
+const driveRootFolderMissingError = () => Object.assign(new Error(DRIVE_ROOT_FOLDER_MISSING_MESSAGE),
+  { status: SERVICE_UNAVAILABLE, expose: true })
+
+const driveRootFolderId = async () => {
+  const rootFolderConfig = await AppConfig.findByPk(DRIVE_ROOT_FOLDER_KEY)
+  if (!rootFolderConfig?.value) throw driveRootFolderMissingError()
+  return rootFolderConfig.value
+}
 
 let driveInstance = await loadDriveAuthConfig()
 
@@ -227,7 +238,7 @@ const createFolderGeneric = async (folderName, parentId) => {
 }
 
 const createEditionFolder = async (folderName) => {
-  const editionsFolderId = await getOrCreateFolder(ROOT_FOLDER_ID, 'editions')
+  const editionsFolderId = await getOrCreateFolder(await driveRootFolderId(), 'editions')
   const editionFolder = await createFolderGeneric(folderName, editionsFolderId)
   await createReaderLink(editionFolder.data.id)
   return editionFolder.data

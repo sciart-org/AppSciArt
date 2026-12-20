@@ -2,20 +2,21 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-inline: var(--space-s);
 }
 
 .hackathon-list-group > h3,
 .hackathon-list-group > h2 {
   text-align: start;
   justify-self: center;
-  width: 70vw;
+  width: min(100%, 56rem);
 }
 
 .hackathon-list-group > h2 {
   display: flex;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--aster-mid-gray);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .hackathon-edition-group {
@@ -23,7 +24,7 @@
 }
 
 .hackathon-edition-group > h3 {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.1em;
 }
 
@@ -32,12 +33,12 @@
   top: 110%;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgb(245, 245, 200);
-  border: 1px solid rgb(200, 190, 100);
-  color: rgb(120, 100, 0);
+  background-color: var(--color-warning-surface);
+  border: 1px solid var(--color-warning-border);
+  color: var(--color-warning-text);
   padding: 0.25rem 0.75rem;
   border-radius: 4px;
-  font-size: 0.85rem;
+  font-size: var(--step--1);
   margin: 0;
   white-space: nowrap;
   z-index: 10;

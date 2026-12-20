@@ -1,10 +1,12 @@
-import AsterButton from "../../components/buttons/AsterButton.jsx";
-import SciArtProducts from "../../components/sciartProducts/SciArtProducts.jsx";
+import Button from "../../components/ui/Button.jsx";
+import SciArtProducts from "../../components/domain/products/SciArtProducts.jsx";
 import QuickRegisterBar from "./components/QuickRegisterBar.jsx";
 import tokenService from "../../utils/token.service.js";
-import InspiringScientist from "../../components/roles/InspiringScientist.jsx";
-import Participant from "../../components/roles/Participant.jsx";
-import NextHackathon from "../../components/cards/NextHackathon.jsx";
+import InspiringScientist from "../../components/domain/roles/InspiringScientist.jsx";
+import Participant from "../../components/domain/roles/Participant.jsx";
+import NextHackathon from "../../components/domain/NextHackathon.jsx";
+import EditionBand from "./components/EditionBand.jsx";
+import { useThemeEdition } from "../../app/EditionThemeContext";
 
 function Roles() {
   return (
@@ -29,9 +31,7 @@ function MoreInfoSection() {
     <>
       <h2>Want to dive deeper into the process?</h2>
       <div>
-        <AsterButton to={"/about-the-hackathon"}>
-          <text>Find all the details here</text>
-        </AsterButton>
+        <Button to={"/about-the-hackathon"}>Find all the details here</Button>
       </div>
     </>
   );
@@ -39,9 +39,14 @@ function MoreInfoSection() {
 
 export default function Home() {
   const jwt = tokenService.getLocalAccessToken();
+  const themeEdition = useThemeEdition();
   return (
     <>
-      <h1>This is SciArt</h1>
+      {themeEdition ? (
+        <EditionBand edition={themeEdition} />
+      ) : (
+        <h1>This is SciArt</h1>
+      )}
       <SciArtProducts fixed={true} />
       <Roles />
       <hr />

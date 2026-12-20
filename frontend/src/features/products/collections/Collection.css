@@ -1,31 +1,50 @@
 .collection-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 22rem));
+  justify-content: center;
+  gap: var(--space-l);
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding-inline: var(--space-s);
 }
 
 .collection-item {
   display: flex;
-  border: 1px solid var(--aster-mid-gray);
-  border-radius: 1rem;
-  justify-self: center;
-  align-items: center;
-  width: 25vw;
-  margin-bottom: 2.5rem;
-  display: flex;
   flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-l);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-s);
+  overflow: hidden;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.collection-item:hover {
+  box-shadow: var(--shadow-m);
+  transform: translateY(-2px);
 }
 
 .collection-item h2 {
-  min-height: 3em;
-  line-height: 1.5em;
-  align-content: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(3 * 1.25em);
+  margin: var(--space-m) var(--space-s) var(--space-s);
+  font-size: var(--step-1);
+  line-height: 1.25;
 }
 
 .collection-header {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
+  gap: var(--space-s);
+  padding-inline: var(--space-s);
 }
 
 .collection-header-container h2 {
@@ -33,13 +52,14 @@
 }
 
 .collection-grid img {
-  max-width: 20vw;
-  max-height: 40vh;
+  max-width: 100%;
+  max-height: 16rem;
   object-fit: contain;
 }
 
 .collection-item-details {
-  width: 20vw;
+  width: 100%;
+  padding-inline: var(--space-m);
 }
 
 .collection-item-details > * {
@@ -48,20 +68,22 @@
 
 .collection-item-details h4 {
   margin-bottom: 0;
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
 }
 
 .collection-item-details p {
-  margin-top: 0;
+  margin-top: var(--space-3xs);
 }
 
-.collection-grid button {
-  margin: 1rem;
-  margin-top: auto;
-  width: 20vw;
+.collection-grid .collection-item > :is(button, a):last-child {
+  width: calc(100% - 2 * var(--space-m));
+  margin: auto var(--space-m) var(--space-m);
 }
 
 .edition-picker {
-  font-size: 1.5rem;
-  width: 30rem;
-  margin-left: 1rem;
+  width: min(100%, 24rem);
+  font-size: var(--step-1);
 }

@@ -1,5 +1,5 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
-import Modal from "../../../../components/Modal";
+import Button from "../../../../components/ui/Button";
+import Modal from "../../../../components/ui/Modal";
 
 export default function ConfirmDeliveryModal({
   openCondition,
@@ -24,8 +24,10 @@ export default function ConfirmDeliveryModal({
           gap: "1rem",
         }}
       >
-        <AsterButton onClick={onDeliver}>Submit</AsterButton>
-        <AsterButton onClick={onCancel}>Cancel</AsterButton>
+        <Button onClick={onDeliver} variant="primary">
+          Submit
+        </Button>
+        <Button onClick={onCancel}>Cancel</Button>
       </div>
     </Modal>
   );

@@ -1,4 +1,4 @@
-import SubmitCancelButtons from "../../components/buttons/SubmitCancelButtons";
+import SubmitCancelButtons from "./SubmitCancelButtons";
 import { FormContext } from "./FormContext";
 
 export default function EditableFormCreator({
@@ -12,12 +12,11 @@ export default function EditableFormCreator({
     <FormContext value={{ handleInputChange, isEditable }}>
       <form onSubmit={handleSubmit} className="editable-form-creator">
         <div
-          className="details-container"
-          style={{
-            border: "1px solid var(--aster-mid-gray)",
-            borderRadius: "1rem",
-            paddingTop: isEditable ? "1.2rem" : 0,
-          }}
+          className={
+            isEditable
+              ? "details-container"
+              : "details-container details-container--readonly"
+          }
         >
           {children}
         </div>

@@ -1,16 +1,16 @@
 import { useContext, useEffect, useState } from "react";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import useFetcher from "../../../utils/useFetcher";
-import ParticipantList from "../components/ParticipantList";
+import ParticipantList from "../../../components/domain/ParticipantList";
 import Diagram from "../components/diagramming/Diagram";
 import "./phases.css";
 import { DiagramContext } from "../components/diagramming/DiagramContext";
-import CreationProcessHeader from "../../../components/CreationProcessHeader";
+import CreationProcessHeader from "../../../components/domain/CreationProcessHeader";
 import { HackathonContext } from "../components/HackathonContext";
 import GroupSeedResources from "../components/GroupSeedResources";
 import ConfirmDeliveryModal from "./components/ConfirmDeliveryModal";
 import DeliverButton from "./components/DeliverButton";
-import Loading from "../../../components/messages/Loading";
+import Loading from "../../../components/ui/Loading";
 import { ACTING_ROLES } from "../../../utils/useWebSockets";
 
 export default function CreatedGroups() {
@@ -49,7 +49,7 @@ export default function CreatedGroups() {
   }, [mapId, socket, isPhaseActive]);
 
   if (!isPhaseActive) {
-    return <h2>This phase is not active</h2>;
+    return <h1>This phase is not active</h1>;
   }
 
   if (!participation?.groupSeed) {
@@ -89,14 +89,15 @@ export default function CreatedGroups() {
             justifyContent: "center",
           }}
         />
-        <AsterButton
+        <Button
           style={{ marginTop: "2rem" }}
+          variant="primary"
           onClick={() => {
             setJustEntered(false);
           }}
         >
           <p>Enter exploring group</p>
-        </AsterButton>
+        </Button>
       </>
     );
   }

@@ -7,7 +7,7 @@ export default function PreparingHackathon() {
 
   return (
     <>
-      <h2>Welcome! We are getting started...</h2>
+      <h1>Welcome! We are getting started...</h1>
       {hackathon.type !== "ON_SITE" && <Meet />}
     </>
   );

@@ -1,7 +1,7 @@
-import AsterButton from "../../components/buttons/AsterButton";
+import Button from "../../components/ui/Button";
 import { useState } from "react";
 import useFetcher from "../../utils/useFetcher";
-import Loading from "../../components/messages/Loading";
+import Loading from "../../components/ui/Loading";
 import {
   filterNotChangedFields,
   getFormData,
@@ -11,8 +11,8 @@ import {
   toEnumValue,
 } from "../../utils/commonUtils";
 import { HackathonEditContext } from "./components/HackathonEditContext";
-import HackathonCard from "../../components/cards/HackathonCard";
-import SelectorBar from "../../components/buttons/SelectorBar";
+import HackathonCard from "../../components/domain/HackathonCard";
+import SelectorBar from "../../components/ui/SelectorBar";
 import HackathonForm from "./HackathonForm";
 import HackathonDescription from "./components/HackathonDescription";
 
@@ -94,22 +94,20 @@ export default function HackathonEdit({ hackathon: editingHackathon }) {
         }}
       >
         <h1>{hackathon?.internalName} (preview)</h1>
-        <AsterButton onClick={() => setPreviewItem(null)}>
-          Exit preview
-        </AsterButton>
+        <Button onClick={() => setPreviewItem(null)}>Exit preview</Button>
         <SelectorBar style={{ marginTop: "4vh" }}>
-          <AsterButton
+          <Button
             onClick={() => setPreviewItem(0)}
-            className={showDetailsPreview ? "aster-button-hover" : ""}
+            pressed={showDetailsPreview}
           >
             Details preview
-          </AsterButton>
-          <AsterButton
+          </Button>
+          <Button
             onClick={() => setPreviewItem(1)}
-            className={!showDetailsPreview ? "aster-button-hover" : ""}
+            pressed={!showDetailsPreview}
           >
             Card preview
-          </AsterButton>
+          </Button>
         </SelectorBar>
         <hr />
         {previewItem === 0 ? (
@@ -129,7 +127,7 @@ export default function HackathonEdit({ hackathon: editingHackathon }) {
     <HackathonEditContext value={{ isEditing, handleInputChange }}>
       <div>
         <h1>{hackathon?.internalName}</h1>
-        <AsterButton
+        <Button
           onClick={() => {
             setPreviewItem(0);
           }}
@@ -138,7 +136,7 @@ export default function HackathonEdit({ hackathon: editingHackathon }) {
           style={{ marginBottom: "4vh" }}
         >
           Preview
-        </AsterButton>
+        </Button>
         <HackathonForm
           handleInputChange={handleInputChange}
           handleSubmit={handleSubmit}
@@ -149,23 +147,16 @@ export default function HackathonEdit({ hackathon: editingHackathon }) {
             setFormData(getHackathonFormData(hackathon));
           }}
         />
-        <div
-          style={{
-            marginTop: "1rem",
-            gap: "5rem",
-            display: "flex",
-            justifyContent: "center",
-          }}
-        >
+        <div className="button-row">
           {!isEditing && (
-            <AsterButton
+            <Button
               onClick={() => {
                 setIsEditing(true);
                 scrollToTop(window.innerHeight * 0.3);
               }}
             >
               Edit
-            </AsterButton>
+            </Button>
           )}
         </div>
       </div>

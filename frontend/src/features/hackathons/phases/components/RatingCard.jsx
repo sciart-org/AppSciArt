@@ -1,6 +1,6 @@
-import StarRating from "../../../../components/buttons/StarRating";
-import ImageRenderer from "../../../../components/ImageRenderer";
-import Seed from "../../../../components/sciartProducts/Seed";
+import StarRating from "../../../../components/ui/StarRating";
+import ImageRenderer from "../../../../components/ui/ImageRenderer";
+import Seed from "../../../../components/domain/products/Seed";
 import logoSeedBlack from "../../../../assets/logoSeedBlack.png";
 
 export default function RatingCard({ item, setRatingItems }) {

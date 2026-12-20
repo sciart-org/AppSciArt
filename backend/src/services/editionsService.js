@@ -17,13 +17,15 @@ export async function getEditions (userId, states) {
 }
 
 export async function createEdition (editionBody) {
-  const { name, year, shortDescription, longDescription, driveLink } = editionBody
+  const { name, year, shortDescription, longDescription, driveLink, primaryColor, secondaryColor } = editionBody
   const createdEdition = await Edition.create({
     name,
     year,
     shortDescription,
     longDescription,
-    driveLink
+    driveLink,
+    primaryColor,
+    secondaryColor
   })
   return createdEdition
 }
@@ -39,13 +41,13 @@ export async function updateEdition (editionId, body) {
   const edition = await EditionsRepository.getMinimalEdition(editionId, { role: ROLES.STAFF })
   errorThrower(!checkExists(edition), 'Edition not found', 404)
 
-  const { name, year, logo, shortDescription, longDescription } = body
+  const { name, year, logo, shortDescription, longDescription, primaryColor, secondaryColor } = body
 
   if (name) {
     await validateEditionNameUnique(name, editionId)
   }
 
-  const editionBody = { name, year, shortDescription, longDescription }
+  const editionBody = { name, year, shortDescription, longDescription, primaryColor, secondaryColor }
 
   if (Object.values(editionBody).some(v => v !== undefined)) {
     await edition.update(editionBody)

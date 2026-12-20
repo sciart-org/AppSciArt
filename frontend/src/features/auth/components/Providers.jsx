@@ -31,7 +31,7 @@ const OrUseGoogleText = () => {
       <p
         style={{
           flex: 1,
-          color: "var(--aster-dark-gray)",
+          color: "var(--color-border-strong)",
           margin: "auto 0",
         }}
       >

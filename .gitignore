@@ -39,6 +39,7 @@ backend/coverage
 docs/*
 !docs/diagrams/
 !docs/project/
+!docs/legal/
 docs/memoir
 
 node_modules

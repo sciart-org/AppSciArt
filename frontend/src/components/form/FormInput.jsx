@@ -1,9 +1,8 @@
 import "./form.css";
-import "../buttons/AsterButton.css";
 import { toCamelCase } from "../../utils/commonUtils";
-import ImageRenderer from "../ImageRenderer";
+import ImageRenderer from "../ui/ImageRenderer";
 import { PiEyeClosedBold, PiEyeBold } from "react-icons/pi";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 const InputComponent = ({
   name,
@@ -35,14 +34,14 @@ const InputComponent = ({
 
   if (type === "image") {
     return (
-      <div style={{ display: "flex", margin: "1rem 0", ...style }}>
-        <label className="aster-button image-picker-label">
+      <div className="image-picker" style={style}>
+        <label className="image-picker__button">
           {value instanceof File ? "Change file" : "Choose file"}
           <input
             type="file"
             name={toCamelCase(name)}
             accept="image/*"
-            style={{ display: "none" }}
+            className="visually-hidden"
             {...props}
           />
         </label>
@@ -112,21 +111,21 @@ const InputComponent = ({
 };
 
 export default function FormInput(props) {
-  const { name, required, style } = props;
+  const { name, required, style, id } = props;
+  const generatedId = useId();
+  const inputId = id ?? generatedId;
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        ...style,
-      }}
-    >
-      <div style={{ display: "flex" }}>
-        <h3 style={{ margin: 0 }}>{name}</h3>
-        {required && <span style={{ color: "red", marginLeft: "3px" }}>*</span>}
-      </div>
-      <InputComponent {...props} />
+    <div className="form-field" style={style}>
+      <label className="form-field__label" htmlFor={inputId}>
+        {name}
+        {required && (
+          <span className="form-field__required" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
+      <InputComponent {...props} id={inputId} />
     </div>
   );
 }

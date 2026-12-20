@@ -9,6 +9,7 @@ import { settle, trackAppQueries } from './appWork.js'
 import { failIfServerCrashedUnnoticed, forgetServerCrashes, recordServerCrashes } from './crashes.js'
 import { restoreEmailDelivery } from './fakes/emailDelivery.js'
 import { restoreDriveAccess } from './fakes/driveStore.js'
+import { restoreDriveRootFolder } from './driveRootFolder.js'
 import { socketMatchers } from './matchers.js'
 
 expect.extend(socketMatchers)
@@ -35,6 +36,7 @@ afterEach(async () => {
     forgetServerCrashes()
     restoreEmailDelivery()
     restoreDriveAccess()
+    await restoreDriveRootFolder()
   }
 })
 

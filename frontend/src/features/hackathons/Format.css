@@ -1,11 +1,16 @@
 .format-container {
-  width: fit-content;
+  width: min(100%, var(--content-width));
   margin-inline: auto;
+  padding-inline: var(--space-s);
 }
 
 .format-container > h2,
 .format-container > h3 {
   text-align: start;
+}
+
+.format-container > .long-text {
+  padding-inline: 0;
 }
 
 .text-image-container {

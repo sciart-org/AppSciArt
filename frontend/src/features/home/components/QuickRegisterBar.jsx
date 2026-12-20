@@ -1,7 +1,8 @@
 import { useState } from "react";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Button from "../../../components/ui/Button";
 import useFetcher from "../../../utils/useFetcher";
-import { showSuccessMessage } from "../../../components/messages/Message";
+import { showSuccessMessage } from "../../../components/ui/Message";
+import styles from "./QuickRegisterBar.module.css";
 
 export default function QuickRegisterBar() {
   const [email, setEmail] = useState("");
@@ -38,20 +39,18 @@ export default function QuickRegisterBar() {
         collaborating with minds from diverse disciplines to bring innovative
         ideas to life?
       </h2>
-      <div style={{ display: "flex", justifyContent: "center" }}>
+      <div className={styles.bar}>
         <input
+          aria-label="Email"
           placeholder="Enter your email here..."
-          type={"text"}
-          style={{ width: "30rem", padding: "0.5rem" }}
+          type={"email"}
+          className={styles.email}
           value={email}
           onChange={handleInputChange}
         />
-        <AsterButton
-          style={{ marginLeft: "1rem", width: "9rem" }}
-          onClick={handleSubmit}
-        >
-          <text>Join now!</text>
-        </AsterButton>
+        <Button variant="primary" onClick={handleSubmit}>
+          Join now!
+        </Button>
       </div>
     </div>
   );

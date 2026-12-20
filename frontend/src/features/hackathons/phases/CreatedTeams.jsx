@@ -1,16 +1,16 @@
 import { useContext, useState } from "react";
-import ParticipantList from "../components/ParticipantList";
-import AsterButton from "../../../components/buttons/AsterButton";
+import ParticipantList from "../../../components/domain/ParticipantList";
+import Button from "../../../components/ui/Button";
 import "./phases.css";
 import SeedResources from "../../products/components/SeedResources";
 import { DiagramGallery } from "../components/diagramming/DiagramGallery";
-import CreationProcessHeader from "../../../components/CreationProcessHeader";
+import CreationProcessHeader from "../../../components/domain/CreationProcessHeader";
 import { HackathonContext } from "../components/HackathonContext";
-import RenderUrl from "../../../components/RenderUrl";
+import RenderUrl from "../../../components/domain/RenderUrl";
 import ConfirmDeliveryModal from "./components/ConfirmDeliveryModal";
 import DeliverButton from "./components/DeliverButton";
 import useFetcher from "../../../utils/useFetcher";
-import RedirectButton from "../../../components/buttons/RedirectButton";
+import RedirectButton from "../../../components/ui/RedirectButton";
 import FormInput from "../../../components/form/FormInput";
 
 export default function CreatedTeams() {
@@ -30,14 +30,14 @@ export default function CreatedTeams() {
   const seed = participation?.teamFlower?.seed;
 
   if (!isPhaseActive) {
-    return <h2>This phase is not active</h2>;
+    return <h1>This phase is not active</h1>;
   }
 
   if (justEntered) {
     return (
       <>
         <h2 style={{ whiteSpace: "pre-line" }}>
-          You will be assigned a team based on you ratings!
+          You will be assigned a team based on your ratings!
           {"\n"}These will be as interdisciplinary as possible.
         </h2>
         <h3
@@ -61,14 +61,15 @@ export default function CreatedTeams() {
             justifyContent: "center",
           }}
         />
-        <AsterButton
+        <Button
           style={{ marginTop: "2rem" }}
+          variant="primary"
           onClick={() => {
             setJustEntered(false);
           }}
         >
           <p>Enter co-creation team</p>
-        </AsterButton>
+        </Button>
       </>
     );
   }
@@ -143,7 +144,7 @@ export default function CreatedTeams() {
           url={participation?.teamFlower?.template}
           style={{
             height: "90vh",
-            border: "solid 1px var(--aster-dark-gray)",
+            border: "solid 1px var(--color-border-strong)",
             borderRadius: "1rem",
             width: "85vw",
             marginInline: "auto",
@@ -159,12 +160,12 @@ export default function CreatedTeams() {
       <h3>Additional information</h3>
       <p>Seed: {seed?.title}</p>
       <SeedResources seed={seed} isHorizontal includePdf />
-      <AsterButton
+      <Button
         onClick={() => setShowMap(!showMap)}
         style={{ margin: "1rem", width: "10rem" }}
       >
         {showMap ? "Hide" : "Show"} maps
-      </AsterButton>
+      </Button>
       <DiagramGallery
         showMap={showMap}
         seedId={participation?.teamFlower?.seed?.id}

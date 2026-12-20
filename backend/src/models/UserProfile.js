@@ -64,12 +64,15 @@ export const UserProfile = sequelize.define(
     },
     sites: {
       type: DataTypes.ARRAY(DataTypes.STRING)
+    },
+    termsAcceptedAt: {
+      type: DataTypes.DATE
     }
   },
   {
     defaultScope: {
       attributes: {
-        exclude: ['authId']
+        exclude: ['authId', 'termsAcceptedAt']
       }
     },
     scopes: {

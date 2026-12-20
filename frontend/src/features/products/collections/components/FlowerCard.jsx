@@ -1,11 +1,17 @@
-import AsterButton from "../../../../components/buttons/AsterButton";
+import Button from "../../../../components/ui/Button";
+import ImageRenderer from "../../../../components/ui/ImageRenderer";
+import logoFlowerBlack from "../../../../assets/logoFlowerBlack.png";
 
 export default function FlowerCard({ item: flower }) {
   return (
     <div className="collection-item">
-      <h2>{flower?.title}</h2>
+      <h2>{flower?.title || "Untitled flower"}</h2>
       <div>
-        <img src={flower?.mainImage} />
+        <ImageRenderer
+          image={flower?.mainImage}
+          placeholder={logoFlowerBlack}
+          height={"18rem"}
+        />
       </div>
       <div className="collection-item-details">
         <h4>Authors</h4>
@@ -19,7 +25,7 @@ export default function FlowerCard({ item: flower }) {
         <h4>Original seed</h4>
         <p>{flower?.seed?.title}</p>
       </div>
-      <AsterButton to={`/flowers/${flower?.id}`}>See more</AsterButton>
+      <Button to={`/flowers/${flower?.id}`}>See more</Button>
     </div>
   );
 }

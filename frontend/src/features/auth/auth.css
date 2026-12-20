@@ -9,13 +9,13 @@
   width: 24vw;
 }
 
-.register-form > .aster-button {
+.register-form > :is(button, a) {
   margin-top: 2.5rem;
 }
 
 .sign-up-icon-button {
   background: none;
-  border: 0.1em solid var(--aster-dark-gray);
+  border: 0.1em solid var(--color-border-strong);
   border-radius: 50%;
   padding: 0.5em;
   cursor: pointer;
@@ -68,7 +68,7 @@
   border: none;
   padding: 0.25rem 0.5rem;
   font: inherit;
-  color: var(--aster-darker-gray);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 

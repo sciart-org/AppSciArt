@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import useFetcher from "../../utils/useFetcher";
-import Loading from "../../components/messages/Loading";
-import EditionCard from "../../components/cards/EditionCard";
-import AdminCreateButton from "../../components/buttons/AdminCreateButton";
+import Loading from "../../components/ui/Loading";
+import EditionCard from "./components/EditionCard";
+import AdminCreateButton from "../../components/domain/AdminCreateButton";
 import "./Editions.css";
+import EmptyState from "../../components/ui/EmptyState";
 
 export default function Editions() {
   const [editions, setEditions] = useState([]);
@@ -47,7 +48,7 @@ export default function Editions() {
       <>
         <Header />
         <AdminCreateButton entity="Edition" />
-        <p className="empty-search">No editions found.</p>
+        <EmptyState>No editions found.</EmptyState>
       </>
     );
   }
@@ -62,7 +63,7 @@ export default function Editions() {
         {ongoingEditions.length > 0 ? (
           ongoingEditions.map((e) => <EditionCard edition={e} />)
         ) : (
-          <p className="empty-search">No editions found.</p>
+          <EmptyState>No editions found.</EmptyState>
         )}
 
         <h2>Previous editions</h2>
@@ -70,7 +71,7 @@ export default function Editions() {
         {publishedEditions.length > 0 ? (
           publishedEditions.map((e) => <EditionCard edition={e} />)
         ) : (
-          <p className="empty-search">No editions found.</p>
+          <EmptyState>No editions found.</EmptyState>
         )}
       </div>
     </div>

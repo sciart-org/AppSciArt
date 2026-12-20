@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import JoinForm from "./components/JoinForm.jsx";
 import HackathonDescription from "./components/HackathonDescription.jsx";
-import AsterButton from "../../components/buttons/AsterButton.jsx";
+import Button from "../../components/ui/Button.jsx";
 import JoinSuccess from "./components/JoinSuccess.jsx";
 import useFetcher from "../../utils/useFetcher.js";
 import { itemsToUpperCase, scrollToTop } from "../../utils/commonUtils.js";
-import Loading from "../../components/messages/Loading.jsx";
-import HackathonCard from "../../components/cards/HackathonCard.jsx";
+import Loading from "../../components/ui/Loading.jsx";
+import HackathonCard from "../../components/domain/HackathonCard.jsx";
 
 export default function JoinHackathon() {
   const [loading, setLoading] = useState(true);
@@ -57,7 +57,7 @@ export default function JoinHackathon() {
     return (
       <div style={{ height: "100%", alignContent: "center" }}>
         <p>You are already enrolled to this hackathon</p>
-        <AsterButton to={"/hackathons"}>Go back</AsterButton>
+        <Button to={"/hackathons"}>Go back</Button>
       </div>
     );
   }

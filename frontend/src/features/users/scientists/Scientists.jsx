@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import useFetcher from "../../../utils/useFetcher";
-import Loading from "../../../components/messages/Loading";
-import AsterButton from "../../../components/buttons/AsterButton";
+import Loading from "../../../components/ui/Loading";
+import Button from "../../../components/ui/Button";
 import { CiEdit } from "react-icons/ci";
 import "../users.css";
 import InvitationModal from "./InvitationModal";
 import EditScientistModal from "./EditScientistModal";
-import AsterTable from "../../../components/AsterTable";
-import AsterLink from "../../../components/buttons/AsterLink";
+import Table from "../../../components/ui/Table";
+import TextLink from "../../../components/ui/TextLink";
 
 export default function Scientists() {
   const [scientists, setScientists] = useState([]);
@@ -48,13 +48,13 @@ export default function Scientists() {
       label: "Actions",
       width: "4rem",
       render: (s) => (
-        <AsterLink
+        <TextLink
           onClick={() => setEditingScientist(s)}
           aria-label="Edit scientist"
           style={{ display: "flex", justifyContent: "center" }}
         >
           <CiEdit size="1.5rem" color="black" />
-        </AsterLink>
+        </TextLink>
       ),
     },
   ];
@@ -84,13 +84,13 @@ export default function Scientists() {
         scientist={editingScientist}
       />
       <h1>Scientists</h1>
-      <AsterButton
+      <Button
         style={{ marginBottom: "2rem" }}
         onClick={() => setShowInviteModal(true)}
       >
         Invite scientist
-      </AsterButton>
-      <AsterTable
+      </Button>
+      <Table
         columns={scientistsColumns}
         data={scientists}
         emptyMessage="No scientists found."

@@ -53,6 +53,18 @@
     "UC-003 · IRQ-005 · announced edition details have no catalogue link",
     "UC-003 · IRQ-005 · closed edition details have no catalogue link"
   ],
+  "B15": [
+    "UC-003 · IRQ-005 · guest sees the colours of an edition that has them",
+    "UC-003 · IRQ-005 · participant sees the colours of an edition that has them",
+    "UC-003 · IRQ-005 · designer sees the colours of an edition that has them",
+    "UC-003 · IRQ-005 · facilitator sees the colours of an edition that has them",
+    "UC-003 · IRQ-005 · administrator sees the colours of an edition that has them",
+    "UC-003 · IRQ-005 · guest sees no colours for an edition without them",
+    "UC-003 · IRQ-005 · participant sees no colours for an edition without them",
+    "UC-003 · IRQ-005 · designer sees no colours for an edition without them",
+    "UC-003 · IRQ-005 · facilitator sees no colours for an edition without them",
+    "UC-003 · IRQ-005 · administrator sees no colours for an edition without them"
+  ],
   "B11": [
     "UC-003 · guest sees the published fruits of an edition that is announced",
     "UC-003 · guest sees the published fruits of an edition that is closed",
