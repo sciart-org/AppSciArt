@@ -18,8 +18,13 @@ import {
 const LINK = /^https?:\/\/\S+$/
 
 const ALLOWED_EDITION_DETAILS_FIELDS = [
-  'id', 'state', 'name', 'year', 'logo', 'shortDescription', 'longDescription', 'fruits', 'catalogLink'
+  'id', 'state', 'name', 'year', 'logo', 'shortDescription', 'longDescription', 'fruits', 'catalogLink',
+  'primaryColor', 'secondaryColor'
 ]
+
+const EDITION_COLOURS = { primaryColor: '#4b1aa0', secondaryColor: '#f2a6d8' }
+
+const NO_COLOURS = { primaryColor: null, secondaryColor: null }
 
 const ALLOWED_STAFF_EDITION_DETAILS_FIELDS = [...ALLOWED_EDITION_DETAILS_FIELDS, 'driveLink']
 
@@ -71,7 +76,7 @@ const detailsOf = async (api, edition) => {
 }
 
 describe('UC-003 · edition details', () => {
-  let notAnnounced, incomplete, otherPublished, otherEditionFruit
+  let notAnnounced, incomplete, otherPublished, otherEditionFruit, coloured, uncoloured
   const editions = {}
   const publishedFruits = {}
   const unpublishedFruits = {}
@@ -109,6 +114,8 @@ describe('UC-003 · edition details', () => {
       longDescription: 'The full description of the published edition topic'
     })
     otherPublished = await aPublishedEdition({ name: 'Other published', year: 2023 })
+    coloured = await anAnnouncedEdition({ name: 'Coloured', year: 2022, ...EDITION_COLOURS })
+    uncoloured = await anAnnouncedEdition({ name: 'Uncoloured', year: 2021 })
 
     for (const label of EDITION_STATES) {
       await fruitsFor(label, editions[label])
@@ -251,6 +258,25 @@ describe('UC-003 · edition details', () => {
       const details = await detailsOf(asGuest(), editions[label])
 
       expect(details.catalogLink ?? null).toBeNull()
+    })
+
+    it.each(ACTORS)('UC-003 · IRQ-005 · %s sees the colours of an edition that has them', async (_actor, client) => {
+      const api = await client()
+
+      const details = await detailsOf(api, coloured)
+
+      expect({ primaryColor: details.primaryColor, secondaryColor: details.secondaryColor }).toEqual(EDITION_COLOURS)
+    })
+
+    it.each(ACTORS)('UC-003 · IRQ-005 · %s sees no colours for an edition without them', async (_actor, client) => {
+      const api = await client()
+
+      const details = await detailsOf(api, uncoloured)
+
+      expect({
+        primaryColor: details.primaryColor ?? null,
+        secondaryColor: details.secondaryColor ?? null
+      }).toEqual(NO_COLOURS)
     })
   })
 

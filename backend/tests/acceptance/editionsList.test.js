@@ -13,7 +13,17 @@ import {
   fieldsOutsideAllowed
 } from '../support/index.js'
 
-const ALLOWED_EDITION_LIST_FIELDS = ['id', 'state', 'name', 'year', 'shortDescription', 'logo', 'fruitLogo']
+const ALLOWED_EDITION_LIST_FIELDS = [
+  'id',
+  'state',
+  'name',
+  'year',
+  'shortDescription',
+  'logo',
+  'fruitLogo',
+  'primaryColor',
+  'secondaryColor'
+]
 
 const ALLOWED_STAFF_EDITION_LIST_FIELDS = [...ALLOWED_EDITION_LIST_FIELDS, 'driveLink']
 
@@ -40,6 +50,21 @@ const STAFF_ROLES = [
   ['facilitator', () => facilitator(1)],
   ['administrator', () => administrator(1)]
 ]
+
+const EDITION_COLOURS = { primaryColor: '#4b1aa0', secondaryColor: '#f2a6d8' }
+
+const EVERY_ROLE = [
+  ['guest', async () => asGuest()],
+  ['participant', () => as(participant(1))],
+  ['designer', () => as(designer(1))],
+  ['facilitator', () => as(facilitator(1))],
+  ['administrator', () => as(administrator(1))]
+]
+
+const coloursOf = (edition) => ({
+  primaryColor: edition.primaryColor ?? null,
+  secondaryColor: edition.secondaryColor ?? null
+})
 
 describe('UC-002 · when no edition is publicly visible', () => {
   it('UC-002 · guest gets an empty list when no edition exists', async () => {
@@ -266,5 +291,36 @@ describe('UC-002 · when editions in every state exist', () => {
       expect(listed.shortDescription ?? null).toBeNull()
       expect(listed.logo ?? null).toBeNull()
     })
+  })
+})
+
+describe('UC-002 · edition colours', () => {
+  let coloured, uncoloured
+
+  beforeAll(async () => {
+    coloured = await anAnnouncedEdition({ name: 'Coloured', year: 2029, ...EDITION_COLOURS })
+    uncoloured = await anAnnouncedEdition({ name: 'Uncoloured', year: 2030 })
+  })
+
+  it.each(EVERY_ROLE)('UC-002 · %s sees primaryColor and secondaryColor equal to the edition\'s colours', async (_role, clientOf) => {
+    const api = await clientOf()
+
+    const res = await api.get('/editions')
+
+    expect(res.status).toBe(200)
+    expect(idsOf(res.body)).toContain(coloured.id)
+    const listed = res.body.find((edition) => edition.id === coloured.id)
+    expect(coloursOf(listed)).toEqual(EDITION_COLOURS)
+  })
+
+  it.each(EVERY_ROLE)('UC-002 · %s sees primaryColor and secondaryColor absent or null for an edition without colours', async (_role, clientOf) => {
+    const api = await clientOf()
+
+    const res = await api.get('/editions')
+
+    expect(res.status).toBe(200)
+    expect(idsOf(res.body)).toContain(uncoloured.id)
+    const listed = res.body.find((edition) => edition.id === uncoloured.id)
+    expect(coloursOf(listed)).toEqual({ primaryColor: null, secondaryColor: null })
   })
 })

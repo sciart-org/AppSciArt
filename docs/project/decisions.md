@@ -102,6 +102,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-088 | 2026-12-07 | Environments | The Google Drive root folder moves from the `DRIVE_FOLDER_ID` env variable to the `DRIVE_FOLDER_ID` row of `app_configs`. The app reads it on every edition creation, so a change in Supabase Studio applies without a redeploy. ([details](#d-088)) | — | in force |
 | D-089 | 2026-12-04 | Hosting | The backend is served from its own subdomains, `api.appsciart.ovh` (production) and `api.pre.appsciart.ovh` (pre-production), as custom domains of the Render services. It is not served under `appsciart.ovh/api` through a Netlify proxy. The docs site is served from `docs.appsciart.ovh` (GitHub Pages, domain verified in the organisation). ([details](#d-089)) | — | in force |
 | D-090 | 2026-12-18 | Architecture | Frontend code is organised as `app/` (shell and routes), `components/` (shared: `ui/`, `form/`, `layout/`, `domain/`) and `features/<domain>/` (pages and parts used only there); shared code never imports from features. Styles come from design tokens (`styles/tokens.css`, CSS custom properties) with a fluid type scale, components use CSS Modules, and modals use the native `<dialog>`. ([details](#d-090)) | — | in force |
+| D-095 | 2026-12-20 | Architecture | Editions get two optional colours from their cover, `primaryColor` (lettering) and `secondaryColor` (background), stored as `#rrggbb`. Staff set them when creating or modifying an edition. Every role gets them in the edition list and details, like the logo. The newest active edition with both colours themes the site; the frontend picks it from `GET /editions`, with no endpoint of its own. Only the two colours are stored: every other shade is derived, chosen by contrast. ([details](#d-095)) | — | in force |
 
 ## Details
 
@@ -751,3 +752,21 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
   - [Utopia](https://utopia.fyi/) (2021, guides 2023–2024): fluid `clamp()` type steps instead of breakpoints.
   - [MDN, `<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) (2025): `showModal()` gives
     Escape, focus and an inert background.
+
+### D-095
+- Why: each edition already has its own look on its cover. Two stored colours are all staff enter; everything else
+  is generated, so a new edition needs no design work.
+- Rules: each colour is optional on its own, and the site is themed only when both are set; values are stored
+  lowercase; every role sees them, since every visitor sees the theme. How the theme is built: `CLAUDE.md`,
+  "Edition theme".
+- Not adopted: a `/editions/active` endpoint (Home already loads the list; user's call); storing a full palette
+  (12+ values per edition for staff to enter); colours extracted from the logo image (unreliable, needs a Drive
+  fetch); one global theme in `app_configs` (the colours belong to each edition).
+- Sources: all derive every colour role from one seed colour, so only the seeds are stored.
+  - [Material Design 3, dynamic color](https://m3.material.io/styles/color/dynamic/user-generated-source) (Google,
+    2021, docs read 2026-12): roles mapped from tones of a source colour.
+  - [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) (docs
+    2023–2025): 12-step scales, one job per step.
+  - [Adobe Leonardo](https://leonardocolor.io/) (2020, maintained 2024): colours generated to reach a target contrast.
+  - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C, 2023): 4.5:1 for text, 3:1 for large text and graphics.
+  - [CSS Color 4, `oklch()`](https://www.w3.org/TR/css-color-4/#ok-lab) (W3C, 2025): perceptually even lightness.
