@@ -2178,19 +2178,20 @@
       "project": "public",
       "parent": "P3",
       "title": "Real-data seeder for production",
-      "body": "Seeder in `seeders/production/` that loads a real hackathon in CLOSED / PREPARING: the project's real editions, seeds, evaluators and participants. Data is read from a gitignored file (a tracked example documents the shape). Idempotent: a re-run never duplicates or deletes. Participants get user profiles without accounts (D-052, D-053).\n\nEmails are stored lowercase (#348): the model normalises them on every write, and lookups compare the lowercased value exactly. Raw inserts (`bulkInsert`) skip the model, so the seeder lowercases emails itself.",
+      "body": "Seeder in `seeders/production/` that loads the real data of past and current editions (D-097): editions, each past one with a FINISHED hackathon, seeds and their scientists, flowers, fruits, their authors and their Drive folders; later, staff and the next edition's hackathon. Data is read from a gitignored file (a tracked example documents the shape). Idempotent: a re-run never duplicates or deletes. Past authors get user profiles with a name and no email or account (D-098).\n\nEmails are stored lowercase (#348): the model normalises them on every write, and lookups compare the lowercased value exactly. Raw inserts (`bulkInsert`) skip the model, so the seeder lowercases emails itself.",
       "phase": "3",
       "kind": "Foundation",
       "status": "Todo",
       "ref": "3.12",
       "commits": "8327c47, 2c13f38",
       "labels": [
-        "hackathon-prod"
+        "hackathon-prod",
+        "real-data"
       ],
       "milestone": "v1.0.0",
       "issueNumber": 279,
       "itemId": "PVTI_lADODEgGw84BoNdFzhGj3vw",
-      "synced": "c02e8f720fb52b82"
+      "synced": "b4501155d2ecc516"
     },
     {
       "key": "3.13",
@@ -2273,7 +2274,7 @@
       "project": "public",
       "parent": "P4",
       "title": "Link and unlink accounts with user profiles",
-      "body": "Staff link an auth account with a user profile, or unlink it, matched by email. A profile created before its owner signs up (e.g. past participants loaded by the production seeder) is claimed when they sign up. New requirement, pending in the SRS (D-053).",
+      "body": "Staff link an auth account with a user profile, or unlink it. A profile created before its owner signs up is claimed: matched by email when it has one (D-053), chosen by staff when it has none, like past authors loaded from the catalogues (D-098). New requirement, pending in the SRS.",
       "phase": "4",
       "kind": "Feature",
       "status": "Todo",
@@ -2285,7 +2286,7 @@
       "milestone": null,
       "issueNumber": 280,
       "itemId": "PVTI_lADODEgGw84BoNdFzhGj37c",
-      "synced": "95a8e8c519e9f5d2"
+      "synced": "18ea304fed889f4f"
     },
     {
       "key": "T31",
@@ -3041,6 +3042,139 @@
       "issueNumber": 360,
       "itemId": "PVTI_lADODEgGw84BoNdFzhTNMus",
       "synced": "ee5ec8461f36a087"
+    },
+    {
+      "key": "4.15",
+      "project": "public",
+      "parent": "P4",
+      "title": "Hide likes until they are implemented",
+      "body": "The like button on seed details only changes the screen and stores nothing (likes are 4.2). Hide it until likes are built (D-097).",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "4.15",
+      "commits": "",
+      "labels": [
+        "real-data"
+      ],
+      "milestone": null,
+      "issueNumber": 366,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhT8NtM",
+      "synced": "ffd0c6723d31f260"
+    },
+    {
+      "key": "4.16",
+      "project": "public",
+      "parent": "P4",
+      "title": "Decide who sees flowers and what each role sees",
+      "body": "Re-decide flower visibility before the past editions are loaded (D-097): whether everybody sees flowers or only staff, and which fields each role gets. Today's rule: published flowers for everybody, unpublished ones for staff, the team and the hackathon's evaluators (D-042, D-043, D-046). The answer goes into the UC-006 and UC-007 clarifications; the flower list and details then follow it.",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "4.16",
+      "commits": "",
+      "labels": [
+        "real-data"
+      ],
+      "milestone": null,
+      "issueNumber": 367,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhT8N9g",
+      "synced": "beffca10cde46f51"
+    },
+    {
+      "key": "4.17",
+      "project": "public",
+      "parent": "P4",
+      "title": "Main image and image folder for flowers and fruits",
+      "body": "Flowers and fruits each get a main image and a Drive folder with more images, like seeds (UC-007, D-097). Backend reads them from the product's Drive folder; the collection cards and detail pages show them. Covers #265 (flowers have no `mainImage`).",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "4.17",
+      "commits": "",
+      "labels": [
+        "real-data"
+      ],
+      "milestone": null,
+      "issueNumber": 368,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhT8OOs",
+      "synced": "979120f210d0faa6"
+    },
+    {
+      "key": "4.18",
+      "project": "public",
+      "parent": "P4",
+      "title": "User profiles without email for past authors",
+      "body": "Past authors are loaded from the catalogues as user profiles with a name and no email or account (D-098). The email column becomes optional; code that looks users up by email handles profiles without one; sign-up never claims them. Staff link them to an account by choosing the profile (4.7).",
+      "phase": "4",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "4.18",
+      "commits": "",
+      "labels": [
+        "real-data"
+      ],
+      "milestone": null,
+      "issueNumber": 369,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhT8Of0",
+      "synced": "4efed0e086e5b6ef"
+    },
+    {
+      "key": "3.20",
+      "project": "public",
+      "parent": "P3",
+      "title": "Privacy policy: past authors loaded from the catalogues",
+      "body": "Add a section to the privacy policy (Spanish and English) on past authors whose names come from the ASTER+S catalogues: what is stored (name and part in each work), the source, the lawful ground, and how to object and be removed (D-098). Before their names reach production.",
+      "phase": "3",
+      "kind": "Foundation",
+      "status": "Todo",
+      "ref": "3.20",
+      "commits": "",
+      "labels": [
+        "real-data"
+      ],
+      "milestone": null,
+      "issueNumber": 370,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhT8O0M",
+      "synced": "aa5e796a13260a32"
+    },
+    {
+      "key": "5d.1",
+      "project": "public",
+      "parent": "P5",
+      "title": "Fruits: from development to publication",
+      "body": "Fruit create, develop, submit, review, reopen and publish, the curator's vision and exhibition images (UC-074, UC-075, UC-071, UC-081, UC-079, UC-077, UC-076; D-097). Today only listing and details work; the rest are placeholders. Check first whether the funding decision (UC-069) and continuing in the team (UC-073) must come before. Gets its own plan.",
+      "phase": "5d",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "5d.1",
+      "commits": "",
+      "labels": [
+        "real-data"
+      ],
+      "milestone": null,
+      "issueNumber": 371,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhT8PDU",
+      "synced": "24ceb879e3b6f58e"
+    },
+    {
+      "key": "5d.2",
+      "project": "public",
+      "parent": "P5",
+      "title": "Team budgets",
+      "body": "Funded teams manage a budget while developing their fruit (D-097). The SRS only mentions budgets as a spreadsheet teams deliver, so ASTER+S specifies the feature first.",
+      "phase": "5d",
+      "kind": "Feature",
+      "status": "Todo",
+      "ref": "5d.2",
+      "commits": "",
+      "labels": [
+        "real-data"
+      ],
+      "milestone": null,
+      "issueNumber": 372,
+      "itemId": "PVTI_lADODEgGw84BoNdFzhT8PSw",
+      "synced": "edf73e6e03df9cb2"
     }
   ]
 }

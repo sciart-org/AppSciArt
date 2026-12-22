@@ -75,7 +75,7 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-050 | 2026-11-03 | Tooling | Seed data is organised by purpose, not by environment: one sample dataset (`seeders/sample/`, built from shared factories, real Drive folders) for development and pre-production, rebuilt with `db:reset`; production gets no sample data. ([details](#d-050)) | — | partly superseded by D-052 |
 | D-051 | 2026-11-03 | Priority | Hackathon MVP order changed on meeting day: a local walkthrough found and fixed the flow bugs, and the journey test moves to after the meeting. ([details](#d-051)) | D-049 (milestone order) | in force |
 | D-052 | 2026-11-06 | Priority | Hackathon in production: a real hackathon runs from CLOSED / PREPARING to FINISHED in production, loaded by a real-data seeder whose data stays out of the repo. Every fix ships with a test that reproduces it. ([details](#d-052)) | D-049 (cut order), D-050 (no data in production) | partly superseded by D-056 |
-| D-053 | 2026-11-06 | Requirement | Future requirement, not scheduled now: staff link and unlink an auth account with a user profile (matched by email), so profiles created before their owners sign up get claimed by them. ([details](#d-053)) | — | in force |
+| D-053 | 2026-11-06 | Requirement | Future requirement, not scheduled now: staff link and unlink an auth account with a user profile (matched by email), so profiles created before their owners sign up get claimed by them. ([details](#d-053)) | — | partly superseded by D-098 (matching by email) |
 | D-054 | 2026-11-08 | Docs | The project docs get a Docusaurus site in `website/` that reads `docs/project/` and `docs/diagrams/` in place (allowlist, plain Markdown), is built on every pull request that touches them, and is deployed to GitHub Pages from `develop`. ([details](#d-054)) | — | partly superseded by D-059 |
 | D-055 | 2026-11-08 | Branching | Short-lived branches from `develop`, merged by pull request and deleted once merged. CI runs lint, the frontend build and the full backend suite on every pull request; a committed baseline of passing tests makes any regression, or any new pass left unrecorded, fail the check. ([details](#d-055)) | D-004 (git-flow), D-007, D-009 (flow) | in force |
 | D-056 | 2026-11-08 | Priority | Hackathon in production, re-planned: no real hackathon to load yet, so production gets staff and, when known, the next edition's hackathon from the seeder. New order: CI, security fixes, journey test, seeder, ops, checklist and deploy; PLANNED → CLOSED is a stretch goal. ([details](#d-056)) | D-052 (order, seeder scope) | partly superseded by D-078 (order, gate) |
@@ -92,8 +92,8 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-072 | 2026-11-24 | Architecture | A request's response reaches the client only after its transaction has committed; if the commit fails, the client gets a `500` instead. Handlers keep calling `res.send`: the controller wrapper holds the finished response until the commit. ([details](#d-072)) | — | in force |
 | D-074 | 2026-11-27 | Architecture | Each ongoing hackathon has three kinds of real-time rooms: a participants room (everyone who entered: participants, evaluators and staff), a management room (evaluators and staff) and one room per exploring group's map (its members, plus staff and evaluators watching it). A socket is in one hackathon's rooms at a time. Cluster rooms are removed. ([details](#d-074)) | — | in force |
 | D-075 | 2026-11-24 | Requirement | A participant enrolled in the ongoing hackathon can view the presenting flower (UC-055), assisting or not. The SRS precondition "the participant is assisting" was wrong: assistance is only an indicator for staff (UC-057, D-049). | — | in force |
-| D-078 | 2026-11-27 | Priority | First production deploy as soon as possible: before it, only the security fixes for the flow, a staff-only production seeder, the walkthrough checklist on pre-production as its gate, and the production env check. The journey test, the database backups, the next-edition seeder block, `.env.example` and the rest of the hardening move after it, each with the point it must be done by. ([details](#d-078)) | D-056 (order, gate) | partly superseded by D-079 (staff seeder) |
-| D-079 | 2026-11-27 | Priority | The staff seeder (#279) moves after the first production deploy: the user creates the staff accounts in production by hand, and the production env check confirms no sample account is there. Done before the next hackathon, with its next-edition block. | D-078 (before-deploy list) | in force |
+| D-078 | 2026-11-27 | Priority | First production deploy as soon as possible: before it, only the security fixes for the flow, a staff-only production seeder, the walkthrough checklist on pre-production as its gate, and the production env check. The journey test, the database backups, the next-edition seeder block, `.env.example` and the rest of the hardening move after it, each with the point it must be done by. ([details](#d-078)) | D-056 (order, gate) | partly superseded by D-079 (staff seeder), D-097 (after-deploy order) |
+| D-079 | 2026-11-27 | Priority | The staff seeder (#279) moves after the first production deploy: the user creates the staff accounts in production by hand, and the production env check confirms no sample account is there. Done before the next hackathon, with its next-edition block. | D-078 (before-deploy list) | partly superseded by D-097 (seeder scope) |
 | D-080 | 2026-11-27 | Architecture | Conceptual maps and flowers store the hackathon they belong to (`hackathonId`). Every lookup by hackathon filters on it instead of going through the seed, which can be in several hackathons (D-063). Done after the first deploy, before two hackathons share a seed. ([details](#d-080)) | — | in force |
 | D-081 | 2026-11-30 | Docs | Answers about requirements (who may, when, what a response holds) go only into `clarifications/`, each section naming who answered and when; their history is git. Only answers that force a design choice costly to reverse also get a row. ([details](#d-081)) | the product owner answer part of D-068 | in force |
 | D-082 | 2026-11-30 | Testing | Access rules are tested only in each use case's brief (a guest case and a wrong-role case per restricted operation); no separate RBAC matrix. Plan §4.10 becomes a checklist that every restricted operation has both cases in some brief. ([details](#d-082)) | — | in force |
@@ -108,6 +108,8 @@ Append-only log of project decisions, numbered `D-nnn` in date order.
 | D-094 | 2026-12-20 | Legal | The accessibility statement (D-091) rests on a self-assessment following the OAW simplified monitoring method (UNE-EN 301549:2022): a sample of representative screens, checked with axe-core and by hand (keyboard, visible focus, reflow at 320px, contrast, forms, page titles and language). The results are kept in `docs/legal/accessibility-assessment.md`; failures are listed in the statement and tracked as board items. Repeated at least once a year. ([details](#d-094)) | — | in force |
 | D-095 | 2026-12-20 | Architecture | Editions get two optional colours from their cover, `primaryColor` (lettering) and `secondaryColor` (background), stored as `#rrggbb`. Staff set them when creating or modifying an edition. Every role gets them in the edition list and details, like the logo. The newest active edition with both colours themes the site; the frontend picks it from `GET /editions`, with no endpoint of its own. Only the two colours are stored: every other shade is derived, chosen by contrast. ([details](#d-095)) | — | in force |
 | D-096 | 2026-12-20 | Legal | Each user profile stores when its owner accepted the terms of use (`termsAcceptedAt`), set when the account is created. Only the date is kept: the accepted version is the one in force on that date (the terms' git history, D-093), and no IP address or browser data is kept. ([details](#d-096)) | — | in force |
+| D-097 | 2026-12-22 | Priority | Production gets the real data of past and current editions next: editions with their seeds, flowers and fruits, authors and images, loaded by a production seeder whose data stays out of the repo, after the product pages and decisions it needs. Then fruits, from development to publication, and team budgets. Database backups come last of these, before any real hackathon. The remaining legal tasks, the testers' guide, the journey test and the rest of the after-deploy list follow. ([details](#d-097)) | D-078 and D-079 (after-deploy order, seeder scope) | in force |
+| D-098 | 2026-12-22 | Architecture | A user profile's email is optional: past authors are loaded from the catalogues as profiles with a name and no email or account. Only the name and their part in each work are stored. Staff link such a profile to an account by choosing it, since there is no email to match. Emails stay unique and lowercase when present. ([details](#d-098)) | D-053 (matching by email) | in force |
 
 ## Details
 
@@ -872,3 +874,46 @@ Answers for the Hackathon MVP flow. They go into per-UC files in `clarifications
     (2020)
   - Mastodon, [TermsOfService entity](https://docs.joinmastodon.org/entities/TermsOfService/) (4.4, 2025): terms
     kept as dated versions
+
+### D-097
+- Source: user, 2026-12-22. Steps and their items: `roadmap.md`, "Real data in production".
+- Order:
+
+| # | Block | Holds |
+|---|---|---|
+| 1 | Real data in production | Prerequisites (Drive error fix, production Drive back on its earlier account and root folder), profiles without email (D-098), product images, the data file, who sees flowers, a privacy-policy section on past authors, then the seeder on pre-production and production. Several of these run in parallel (roadmap) |
+| 2 | Fruits and team budgets | Fruits from development to publication (Phase 5d); team budgets once ASTER+S specifies them |
+| 3 | Database backups #237 | Before any real hackathon (sign-ups) |
+| 4 | The rest | Remaining legal tasks (3.19), the testers' guide (3.15), the journey test (#218), the rest of D-078's list |
+
+- Why: ASTER+S wants the platform to show its past editions; their seeds, flowers and fruits are public already in
+  the catalogues.
+- Backups: the seeded data can be loaded again from its file, so it needs no backup; data entered by real users
+  does (D-078's deadline stands).
+- Not adopted: keeping D-078's order (legal tasks and the testers' guide first): the user's call.
+
+### D-098
+- Why: the catalogues give past authors' names only, and an email is not needed to credit an author. Data
+  minimisation (GDPR art. 5.1.c) argues against looking emails up just to fill a column.
+- How: `user_profiles.email` becomes nullable. Code that looks users up by email handles profiles without one;
+  sign-up never claims them, staff link them (4.7). The SRS item "Email" (users authenticate with it) still holds for
+  accounts.
+- Lawful ground (to confirm with the University's Data Protection Officer in the processing form):
+  - The University is a public body, so its ground is a task in the public interest (art. 6.1.e), spreading
+    research and culture; ASTER+S, a private association, would rely on legitimate interest (art. 6.1.f).
+  - The names are public already in the catalogues, and authors have a right to be named on their work (Spanish
+    intellectual property law, TRLPI art. 14.3).
+  - Information duty (art. 14): a privacy-policy section on past authors naming the catalogues as the source;
+    individual notice is not required without contact details (art. 14.5.b, disproportionate effort).
+  - Objection (art. 21): a past author is removed on request.
+- Not adopted:
+  - A separate table of credited authors outside user profiles: two ways to be an author, and flowers and fruits
+    would need reworking.
+  - Placeholder emails: fake data, and a risk of emailing strangers.
+- Sources: authors kept apart from accounts, with the name as the only required field:
+  - [DataCite Metadata Schema 4.5, Creator](https://datacite-metadata-schema.readthedocs.io/en/4.5/properties/creator/)
+    (2024): name required; identifier and affiliation optional.
+  - [Linked Art, Actor](https://linked-art.netlify.app/model/actor/) (Getty and partners, current): a work's
+    production is carried out by a Person record, not an account.
+  - EDPB (WP29), [Guidelines on transparency, WP260 rev.01](https://www.edpb.europa.eu/system/files/2023-09/wp260rev01_en.pdf)
+    (adopted by the EDPB, current): Article 14 exceptions, disproportionate effort.
