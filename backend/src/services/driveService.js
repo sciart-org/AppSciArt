@@ -15,6 +15,17 @@ const driveReauthRequiredError = () => Object.assign(new Error(DRIVE_REAUTH_REQU
 
 const isDriveReauthRequired = (error) => error.driveReauthRequired === true
 
+const googleErrorWithoutRequest = (googleError) => {
+  const error = new Error(googleError.message)
+  if (googleError.code !== undefined) error.code = googleError.code
+  if (googleError.status !== undefined) error.status = googleError.status
+  if (googleError.response) {
+    const { status, data } = googleError.response
+    error.response = { status, data: { error: data?.error, error_description: data?.error_description } }
+  }
+  return error
+}
+
 const driveRootFolderMissingError = () => Object.assign(new Error(DRIVE_ROOT_FOLDER_MISSING_MESSAGE),
   { status: SERVICE_UNAVAILABLE, expose: true })
 
@@ -44,10 +55,10 @@ const drive = new Proxy({}, {
           } catch (retryError) {
             if (isExpiredGrant(retryError)) throw driveReauthRequiredError()
             console.error('Drive retry error:', { message: retryError.message, status: retryError.response?.status })
-            throw retryError
+            throw googleErrorWithoutRequest(retryError)
           }
         }
-        throw error
+        throw googleErrorWithoutRequest(error)
       }
     }
   })

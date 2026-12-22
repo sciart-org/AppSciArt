@@ -745,6 +745,7 @@
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · the production log of a quick registration > PROD-CONFIG · the production log of a quick registration has no database query lines",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · the production log of a quick registration > PROD-CONFIG · the production log of a quick registration has no line with the registered address",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · the production log when Google refuses the Drive sign-in > PROD-CONFIG · creating an edition while Google refuses the Drive sign-in is answered with a 500",
+  "tests/acceptance/productionConfig.test.js > PROD-CONFIG · the production log when Google refuses the Drive sign-in > PROD-CONFIG · the server log has no line with the Drive client secret after Google refuses the Drive sign-in",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · unexpected errors in production > PROD-CONFIG · a hackathon that does not exist is answered with a 404",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · unexpected errors in production > PROD-CONFIG · a hackathon that does not exist is not turned into the generic error",
   "tests/acceptance/productionConfig.test.js > PROD-CONFIG · unexpected errors in production > PROD-CONFIG · an unexpected error body has only the generic error and its error ID",
