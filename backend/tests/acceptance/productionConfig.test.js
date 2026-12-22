@@ -50,6 +50,10 @@ const LOG_WINDOW = 2000
 
 const HELPER_START_LINE_PREFIX = 'productionApp:'
 
+const REFUSED_DRIVE_ACCESS = 'refused'
+
+const DRIVE_CLIENT_SECRET = 'drive-client-secret-of-the-production-test'
+
 const serverLinesOf = (output) =>
   output.split('\n').filter((line) => line.trim() !== '' && !line.startsWith(HELPER_START_LINE_PREFIX))
 
@@ -742,6 +746,41 @@ describe('PROD-CONFIG · the production log of a quick registration', () => {
     const log = await logOfQuickRegistration(app, email)
 
     expect({ linesWithTheAddress: linesContaining(log, email) }).toEqual({ linesWithTheAddress: [] })
+  })
+})
+
+describe('PROD-CONFIG · the production log when Google refuses the Drive sign-in', () => {
+  let app
+
+  beforeAll(async () => {
+    app = await productionApp({
+      frontendUrl: FRONTEND_URL,
+      driveAccess: REFUSED_DRIVE_ACCESS,
+      env: { GOOGLE_CLIENT_SECRET: DRIVE_CLIENT_SECRET }
+    })
+  })
+
+  afterAll(async () => {
+    await app?.stop()
+  })
+
+  it('PROD-CONFIG · creating an edition while Google refuses the Drive sign-in is answered with a 500', async () => {
+    const api = await app.as(designer(1))
+
+    const res = await api.post('/editions').send({ name: 'Drive sign-in refused status', year: 2031 })
+
+    expect(res.status).toBe(500)
+  })
+
+  it('PROD-CONFIG · the server log has no line with the Drive client secret after Google refuses the Drive sign-in', async () => {
+    const api = await app.as(designer(1))
+    const logStart = app.output().length
+
+    const res = await api.post('/editions').send({ name: 'Drive sign-in refused log', year: 2031 })
+    await expect.poll(() => app.output().slice(logStart)).toContain(res.body.errorId)
+
+    expect({ linesWithTheSecret: linesContaining(app.output().slice(logStart), DRIVE_CLIENT_SECRET) })
+      .toEqual({ linesWithTheSecret: [] })
   })
 })
 

@@ -1,12 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { fakesLoadedByApp, importFromSrc } from '../support/native.js'
 import { driveFiles, restoreDriveAccess, revokeDriveAccess } from '../support/index.js'
-import { resetDrive } from '../support/fakes/driveStore.js'
+import { refuseDriveAccess, resetDrive } from '../support/fakes/driveStore.js'
 
 const appDriveClient = async () => {
   const { loadDriveAuthConfig } = await importFromSrc('config/drive.js')
   return loadDriveAuthConfig()
 }
+
+const CLIENT_SECRET = 'client-secret-of-the-infra-test'
 
 const EXPIRED_GRANT = { response: expect.objectContaining({ status: 400, data: expect.objectContaining({ error: 'invalid_grant' }) }) }
 
@@ -26,6 +28,27 @@ describe('fake third-party services', () => {
     revokeDriveAccess()
 
     await expect(client.files.list({})).rejects.toMatchObject(EXPIRED_GRANT)
+  })
+
+  it("while Drive access is refused, the app's Drive client fails with Google's token request, credentials included", async () => {
+    vi.stubEnv('GOOGLE_CLIENT_SECRET', CLIENT_SECRET)
+    const client = await appDriveClient()
+    vi.unstubAllEnvs()
+    refuseDriveAccess()
+
+    const error = await client.files.list({}).catch((failure) => failure)
+
+    expect(error.response).toMatchObject({ status: 401, data: { error: 'unauthorized_client' } })
+    expect(error.config.data).toContain(`client_secret=${CLIENT_SECRET}`)
+  })
+
+  it('restoreDriveAccess() ends a refused Drive access', async () => {
+    const client = await appDriveClient()
+    refuseDriveAccess()
+
+    restoreDriveAccess()
+
+    await expect(client.files.list({})).resolves.toBeDefined()
   })
 
   it('Drive access works again in the next test without restoring it by hand', async () => {
