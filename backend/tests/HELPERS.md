@@ -199,7 +199,9 @@ with `NODE_ENV=production`, the way `npm start` runs it.
 Options:
 - `frontendUrl`: the `FRONTEND_URL` it runs with. Default `https://sciart.example.org`; `null` starts it without one.
 - `driveAccess`: `'revoked'` starts it with its Drive access expired, as `revokeDriveAccess()` does for the main
-  app. The main app's helpers don't reach the instance.
+  app. `'refused'` starts it with Google refusing its Drive sign-in (e.g. a revoked client secret): every Drive
+  call fails with a 401, and the error carries the token request the app sent, credentials included, as Google's
+  client does. The main app's helpers don't reach the instance.
 - `env`: other environment variables, e.g. `{ BACKEND_URL: '…' }`. `null` removes one.
 - Everything else comes from the testing environment: the local Supabase stack and database, fake Google and Resend.
 

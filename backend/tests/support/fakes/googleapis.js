@@ -1,17 +1,25 @@
-import { driveApi } from './driveStore.js'
+import { driveApi, driveCredentials } from './driveStore.js'
 import { markFakeLoadedByApp } from '../native.js'
 
 markFakeLoadedByApp('googleapis')
 
-class NoOpOAuth2 {
-  setCredentials () {}
+class FakeOAuth2 {
+  constructor (clientId, clientSecret) {
+    driveCredentials.clientId = clientId
+    driveCredentials.clientSecret = clientSecret
+  }
+
+  setCredentials ({ refresh_token: refreshToken } = {}) {
+    driveCredentials.refreshToken = refreshToken
+  }
+
   on () {}
   generateAuthUrl () { return 'https://accounts.google.com/o/oauth2/fake' }
   async getToken () { return { tokens: {} } }
 }
 
 export const google = {
-  auth: { OAuth2: NoOpOAuth2 },
+  auth: { OAuth2: FakeOAuth2 },
   drive: () => driveApi
 }
 

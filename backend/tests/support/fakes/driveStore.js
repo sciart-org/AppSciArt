@@ -6,11 +6,16 @@ export const DOCUMENT_MIME = 'application/vnd.google-apps.document'
 export const PNG_MIME = 'image/png'
 
 export const REVOKED_DRIVE_ACCESS = 'revoked'
+export const REFUSED_DRIVE_ACCESS = 'refused'
+
+const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token'
 
 const filesById = stateSharedWithApp('driveFiles', () => new Map())
 const driveAccess = stateSharedWithApp('driveAccess', () => ({
-  revoked: process.env.FAKE_DRIVE_ACCESS === REVOKED_DRIVE_ACCESS
+  revoked: process.env.FAKE_DRIVE_ACCESS === REVOKED_DRIVE_ACCESS,
+  refused: process.env.FAKE_DRIVE_ACCESS === REFUSED_DRIVE_ACCESS
 }))
+export const driveCredentials = stateSharedWithApp('driveCredentials', () => ({}))
 
 const newDriveId = () => randomBytes(24).toString('base64url').slice(0, 33)
 
@@ -28,10 +33,28 @@ const expiredGrantError = () => {
   return error
 }
 
-const refusingWhileRevoked = (methods) => Object.fromEntries(Object.entries(methods).map(([name, method]) => [
+const tokenRequestBody = () => new URLSearchParams({
+  refresh_token: driveCredentials.refreshToken ?? '',
+  client_id: driveCredentials.clientId ?? '',
+  client_secret: driveCredentials.clientSecret ?? '',
+  grant_type: 'refresh_token'
+}).toString()
+
+const refusedClientError = () => {
+  const body = tokenRequestBody()
+  const config = { method: 'POST', url: GOOGLE_TOKEN_URL, data: body, body }
+  const error = new Error('unauthorized_client')
+  error.code = '401'
+  error.config = config
+  error.response = { status: 401, config, data: { error: 'unauthorized_client', error_description: 'Unauthorized' } }
+  return error
+}
+
+const refusingWithoutAccess = (methods) => Object.fromEntries(Object.entries(methods).map(([name, method]) => [
   name,
   async (...args) => {
     if (driveAccess.revoked) throw expiredGrantError()
+    if (driveAccess.refused) throw refusedClientError()
     return method(...args)
   }
 ]))
@@ -115,12 +138,17 @@ const unguardedDriveApi = {
 }
 
 export const driveApi = Object.fromEntries(
-  Object.entries(unguardedDriveApi).map(([resource, methods]) => [resource, refusingWhileRevoked(methods)])
+  Object.entries(unguardedDriveApi).map(([resource, methods]) => [resource, refusingWithoutAccess(methods)])
 )
 
 export const revokeDriveAccess = () => { driveAccess.revoked = true }
 
-export const restoreDriveAccess = () => { driveAccess.revoked = false }
+export const refuseDriveAccess = () => { driveAccess.refused = true }
+
+export const restoreDriveAccess = () => {
+  driveAccess.revoked = false
+  driveAccess.refused = false
+}
 
 export const resetDrive = () => {
   filesById.clear()
