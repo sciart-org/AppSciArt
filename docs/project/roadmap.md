@@ -12,6 +12,63 @@ Drafted 2026-10-17. Per-item status and commits live on the [production roadmap 
 - ~~0.4 Fast-forward `develop` to `bachelor_thesis_submision`~~ replaced by `release/v1.0.0` (D-007), itself replaced by short-lived branches (D-055)
 - Not in Phase 0: push (ask first), release merge to `main` (after Phases 1–2), deleting the local `.env.old_development`
 
+## Real data in production (D-097)
+Production shows the past and current editions with their seeds, flowers and fruits, then fruits and team budgets
+are built. Each step is planned in its own session. Tracks run in parallel; inside a track, steps go in order.
+
+- [x] Drive error fix (tracked privately)
+- [x] Production Drive back on its earlier Google account and root folder
+
+**Track A: the seeder path** (priority 1, the critical path)
+1. [ ] User profiles without email for past authors (D-098, #369): nullable email, lookups by email
+2. [ ] Flowers and fruits: a main image plus a Drive folder with more images, like seeds (UC-007, #368, #265)
+3. [ ] Seeder #279 in `seeders/production/`, idempotent: past editions (`PUBLISHED`, catalogue link), each with a
+   `FINISHED` hackathon holding the authors' participations; seeds, flowers, fruits and their Drive folders; the
+   current edition's seeds. Needs A1, A2 and the data file (B1)
+4. [ ] Run on pre-production, check the product pages, then production. Needs C1 and the privacy-policy section (D1)
+
+**Track B: data** (priority 1, no code; starts now)
+1. [ ] Data file (gitignored) from the catalogues and seed files in `TEMP_FILES/`: editions, seeds and their
+   scientists, flowers, fruits, authors, images; reviewed by the user. Its shape follows A1 and A2
+
+**Track C: product pages** (priority 1; done before A4)
+1. [ ] Decide who sees flowers and what each role sees (#367): re-decides D-042/D-043/D-046; then the flower lists
+   and details follow it. Touches the same flower code as A2: not in parallel with it
+2. [ ] Hide likes until they are implemented (#366): independent, any time
+3. [ ] Product response bugs that affect what is shown (#264–#273), where the pages need them: after A2
+
+**Track D: legal** (priority 1; done before A4)
+1. [ ] Privacy policy: section on past authors loaded from the catalogues (D-098, #370)
+
+**Track E: fruits and team budgets** (priority 2)
+1. [ ] Questions to ASTER+S, sent now so answers arrive in time: team budget specification; whether the funding
+   decision (UC-069) and continuing in the team (UC-073) come before fruits; rights to show past works online
+2. [ ] Fruits: develop, submit, review, reopen, publish, curator's vision, exhibition images (#371; UC-074, UC-075,
+   UC-071, UC-081, UC-079, UC-077, UC-076). After A2 (fruit images) and E1; can start while A3–A4 run
+3. [ ] Team budgets (#372): after ASTER+S's specification
+
+**Track F: backups** (priority 3; independent, any time)
+1. [ ] Database backups #237 (D-077): before any real hackathon
+
+Then the rest of the after-deploy list below (3.19, 3.15, #218, …).
+
+| Step | Waits for | Can run alongside |
+|---|---|---|
+| A1 profiles without email | — | B1, C2, D1, E1, F1 |
+| A2 product images | — | A1, B1, D1, E1, F1 (not C1) |
+| C1 who sees flowers | the decision | A1, B1, D1, E1, F1 (not A2) |
+| A3 seeder | A1, A2, B1 | C3, D1, E2, F1 |
+| A4 pre-production, then production | A3, C1, D1 | E2, F1 |
+| E2 fruits | A2, E1 | A3, A4, F1 |
+| E3 team budgets | ASTER+S's specification | anything |
+
+- Parallel sessions work on separate branches from `develop`; each takes its decision number when it records one
+  (next free when it commits), and merges `develop` in before its PR.
+- Open: production Drive stays on a personal Google account for now, while 3.19 moves it to an organisation's
+  Workspace account before any edition with real participants. Past authors' works are real data: confirm the
+  order with the Data Protection Officer form.
+- Verify: seeder re-run changes nothing; product pages show the seeded editions for guests, participants and staff.
+
 ## Hackathon in production (D-052, D-056, D-078, D-079)
 The flow CLOSED / PREPARING → FINISHED is ready in production. Listed in work order; every fix ships with a test
 that reproduces it. First deploy as soon as possible (D-078).
@@ -31,7 +88,7 @@ Before the deploy:
   - Staff accounts (D-079) not created at the deploy (user's call); none exist in production yet
   - Released security fixes listed in #352 (D-060)
 
-After the deploy, each before its deadline (D-078):
+After the deploy, each before its deadline (D-078), after the real data above (D-097):
 - [ ] 3.15 First testers' guide: check in production that every feature it describes works and can be used
   there, then write the guide and an email with it: right after the deploy
 - [ ] Drive root folder in `app_configs`, changeable at runtime (D-088, #354, code done): verified on pre-production first, then
@@ -47,7 +104,8 @@ After the deploy, each before its deadline (D-078):
 - [ ] Journey test #218, CLOSED / PREPARING → FINISHED (`testing/plan.md` §4.9b): before the next release
 - [ ] DB backup #237 (D-077): before real participants' data reaches production
 - [ ] Seeder #279 in `seeders/production/` (D-079): staff (data in a gitignored file, idempotent) and the
-  next-edition and hackathon block, or PLANNED → CLOSED (#225): before the next hackathon
+  next-edition and hackathon block, or PLANNED → CLOSED (#225): before the next hackathon. The past editions'
+  real data come first, in "Real data in production" (D-097)
 - [ ] #323: open conceptual maps are stored so a restart loses nothing (D-010): before the next hackathon
 - [ ] Maps and flowers store their hackathon (D-080): before two hackathons share a seed
 - [ ] Other walkthrough findings: #335, #336, #337, #340, #342 (bugs); #338, #339, #341 (to decide)
@@ -105,7 +163,7 @@ Tracked privately; described here only once released, in one issue per productio
 - [ ] UC-011 withdraw (BRU-020, FRQ-006)
 - [ ] UC-030/045 delete edition/hackathon (BRU-003/013, FRQ-012)
 - [ ] UC-027 role management (FRQ-002); UC-028 delete user + data export (NFRQ-009)
-- [ ] Staff link and unlink accounts with user profiles by email (D-053)
+- [ ] Staff link and unlink accounts with user profiles (D-053); profiles without email are linked by choosing them (D-098)
 - [ ] Non-binary gender option (D-061)
 - [ ] Private, temporary rating notes per seed (D-062)
 - [ ] Seed numbers per edition; groups and teams take their seed's number (D-063)
